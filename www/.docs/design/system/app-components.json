@@ -1,0 +1,212 @@
+{
+  "site_header": {
+    "description": "Шапка NORDSHIFT на публичных страницах: вход в каталог, поиск и действия покупателя.",
+    "parts": ["service_message", "logo", "catalog_trigger", "main_navigation", "search", "account", "favorites", "comparison", "cart_counter", "mobile_menu_trigger"],
+    "variants": ["desktop", "mobile"],
+    "states": ["default", "menu_open", "search_open"]
+  },
+  "catalog_menu": {
+    "description": "Навигация по трём направлениям ассортимента и вложенным категориям.",
+    "parts": ["snowmobiles", "equipment", "spare_parts", "subcategories", "brand_links", "close"],
+    "variants": ["desktop_panel", "mobile_drawer"],
+    "states": ["closed", "open", "subcategory_selected"]
+  },
+  "storefront_hero": {
+    "description": "Первый промоблок главной страницы с сезонным предложением и переходом в каталог.",
+    "parts": ["image", "heading", "description", "catalog_link", "previous", "next", "slide_indicators", "playback_toggle"],
+    "variants": ["single_offer", "multiple_offers"],
+    "states": ["default", "slide_selected", "paused"]
+  },
+  "category_tile": {
+    "description": "Переход из ряда категорий главной страницы к разделу ассортимента.",
+    "parts": ["image", "title", "category_link"],
+    "variants": ["snowmobile_type", "equipment_category", "spare_parts_category"],
+    "states": ["default", "hover", "focus"]
+  },
+  "product_card": {
+    "description": "Товар в каталоге, подборке или рекомендациях с данными, соответствующими типу товара.",
+    "parts": ["image", "title", "brand", "key_specs", "condition", "price", "previous_price", "availability", "product_badges", "rating", "review_count", "favorites_action", "comparison_action", "purchase_action"],
+    "variants": ["snowmobile", "equipment", "spare_part"],
+    "states": ["default", "in_favorites", "in_comparison", "in_cart", "preorder", "out_of_stock"]
+  },
+  "product_collection": {
+    "description": "Товарная секция витрины с заголовком, подборкой и ссылкой на полную выдачу.",
+    "parts": ["heading", "catalog_link", "product_cards", "previous", "next"],
+    "variants": ["best_sellers", "new_arrivals", "sale", "related_products"],
+    "states": ["default", "loading", "empty"]
+  },
+  "promotion_banner": {
+    "description": "Промежуточный блок акции на главной или в каталоге; условия берутся из реального предложения.",
+    "parts": ["image", "title", "offer_description", "conditions", "catalog_link"],
+    "variants": ["seasonal_offer", "category_offer"],
+    "states": ["active", "ended"]
+  },
+  "benefits_strip": {
+    "description": "Ряд преимуществ сервиса между промоблоком и отзывами на главной странице.",
+    "parts": ["heading", "items", "item_icon", "item_title", "item_description", "details_link"],
+    "variants": ["storefront"],
+    "states": ["default"]
+  },
+  "review_card": {
+    "description": "Отзыв покупателя в товаре или секции отзывов главной страницы.",
+    "parts": ["author", "avatar", "rating", "date", "text", "product_link", "photos", "moderation_status"],
+    "variants": ["storefront_excerpt", "product_review"],
+    "states": ["published", "pending_moderation", "expanded"]
+  },
+  "newsletter_form": {
+    "description": "Форма подписки над футером из структурного референса; канал, согласие и обработка уточняются до реализации.",
+    "parts": ["heading", "description", "email", "consent", "privacy_link", "submit", "feedback"],
+    "variants": ["footer"],
+    "states": ["default", "submitting", "success", "error"]
+  },
+  "site_footer": {
+    "description": "Нижняя навигация магазина с контактами и информацией для покупателя.",
+    "parts": ["logo", "catalog_links", "information_links", "contacts", "social_links", "payment_methods", "legal_links", "copyright"],
+    "variants": ["desktop", "mobile"],
+    "states": ["default"]
+  },
+  "brand_card": {
+    "description": "Переход на страницу производителя с количеством доступных товаров.",
+    "parts": ["logo", "name", "product_count", "brand_link"],
+    "variants": ["storefront", "brand_directory"],
+    "states": ["default", "hover", "focus"]
+  },
+  "search_panel": {
+    "description": "Поиск товаров по названию, марке, модели, артикулу или OEM-номеру.",
+    "parts": ["query", "clear", "submit", "suggestions", "category_matches", "product_matches", "all_results_link", "feedback"],
+    "variants": ["header", "catalog"],
+    "states": ["empty", "typing", "loading", "results", "no_results", "error"]
+  },
+  "catalog_filters": {
+    "description": "Подбор товаров с отдельным составом параметров для техники, экипировки и запчастей.",
+    "parts": ["category", "brand", "model", "condition", "snowmobile_type", "year_range", "mileage_range", "price_range", "engine_volume", "engine_cycle", "power", "track_width", "cooling_type", "psm", "gender_age", "size", "color", "temperature_range", "waterproof_rating", "breathability_rating", "insulation", "garage_selector", "assembly", "manufacturer", "selected_filters", "all_parameters", "apply", "reset", "result_count"],
+    "variants": ["snowmobiles", "equipment", "spare_parts"],
+    "states": ["default", "changed", "applied", "loading", "no_results"]
+  },
+  "catalog_toolbar": {
+    "description": "Управление товарной выдачей и доступ к сохранению поиска.",
+    "parts": ["result_count", "sort", "view_mode", "mobile_filters_trigger", "selected_filters", "clear_filters", "save_search"],
+    "variants": ["desktop", "mobile"],
+    "states": ["default", "filtered", "loading"]
+  },
+  "garage_selector": {
+    "description": "Выбор марки, модели и года снегохода для подбора совместимых запчастей.",
+    "parts": ["brand", "model", "year", "saved_vehicles", "vehicle_name", "apply", "save_vehicle", "remove_vehicle", "feedback"],
+    "variants": ["catalog_fitment", "account_garage"],
+    "states": ["empty", "brand_selected", "model_selected", "vehicle_selected", "saved", "error"]
+  },
+  "product_gallery": {
+    "description": "Фотографии и видеообзоры в карточке товара.",
+    "parts": ["main_media", "thumbnails", "media_counter", "previous", "next", "zoom_trigger", "video_trigger", "close"],
+    "variants": ["embedded", "fullscreen"],
+    "states": ["image_selected", "video_selected", "loading", "media_unavailable"]
+  },
+  "product_purchase_panel": {
+    "description": "Основные сведения о товаре, наличие, выбор варианта и действие покупки.",
+    "parts": ["title", "brand", "article", "rating", "review_count", "condition", "price", "previous_price", "availability", "configuration", "variant_selector", "quantity", "purchase_action", "favorites_action", "comparison_action", "delivery_summary"],
+    "variants": ["snowmobile", "equipment", "spare_part"],
+    "states": ["available", "variant_required", "in_cart", "preorder", "out_of_stock"]
+  },
+  "specification_table": {
+    "description": "Характеристики товара с единицами измерения и группировкой по типу ассортимента.",
+    "parts": ["heading", "groups", "parameter_name", "parameter_value", "unit", "expand"],
+    "variants": ["snowmobile", "equipment", "spare_part"],
+    "states": ["collapsed", "expanded", "value_unavailable"]
+  },
+  "equipment_selector": {
+    "description": "Выбор размера и цвета экипировки с таблицей размеров и наличием по вариантам.",
+    "parts": ["size_options", "color_options", "selected_variant", "variant_availability", "size_guide_trigger", "size_guide_table", "measurement_instructions"],
+    "variants": ["clothing", "helmet", "boots", "gloves"],
+    "states": ["unselected", "selected", "unavailable_variant", "size_guide_open"]
+  },
+  "compatibility_panel": {
+    "description": "Совместимость детали с выбранной техникой и перечень подходящих моделей; результат опирается на данные каталога.",
+    "parts": ["article", "oem_numbers", "selected_vehicle", "compatibility_result", "compatible_models", "vehicle_selector", "help_link"],
+    "variants": ["product_details", "catalog_summary"],
+    "states": ["vehicle_required", "compatible", "incompatible", "unknown"]
+  },
+  "used_snowmobile_report": {
+    "description": "Сведения о технике с пробегом; состав проверки и документов уточняется в бизнес-логике.",
+    "parts": ["year", "mileage", "condition_description", "defects", "defect_photos", "documents", "inspection_date", "inspection_results"],
+    "variants": ["summary", "full_report"],
+    "states": ["data_available", "data_incomplete", "inspection_not_available"]
+  },
+  "cart_item": {
+    "description": "Товар в корзине с выбранным вариантом, количеством и актуальным наличием.",
+    "parts": ["image", "title", "article", "selected_variant", "unit_price", "quantity", "line_total", "availability", "favorites_action", "remove", "feedback"],
+    "variants": ["snowmobile", "equipment", "spare_part"],
+    "states": ["default", "updating", "price_changed", "quantity_limited", "out_of_stock"]
+  },
+  "cart_summary": {
+    "description": "Итоги корзины или заказа с раздельным показом товаров, скидки и доставки.",
+    "parts": ["item_count", "subtotal", "discount", "delivery_cost", "total", "checkout_action", "feedback"],
+    "variants": ["cart", "checkout"],
+    "states": ["default", "recalculating", "delivery_not_calculated", "empty"]
+  },
+  "checkout_form": {
+    "description": "Оформление заказа: получатель, адрес, доставка, оплата и итоговая проверка данных.",
+    "parts": ["contact_name", "phone", "email", "region", "address", "saved_addresses", "delivery_options", "delivery_cost", "delivery_estimate", "payment_options", "invoice_details", "comment", "consent", "order_summary", "submit", "feedback"],
+    "variants": ["guest", "registered_customer"],
+    "states": ["default", "calculating_delivery", "validation_error", "submitting", "submission_error", "success"]
+  },
+  "order_card": {
+    "description": "Состав и состояние заказа в личном кабинете покупателя.",
+    "parts": ["order_number", "date", "status", "items", "total", "payment_status", "delivery_summary", "details_link"],
+    "variants": ["history_summary", "order_details"],
+    "states": ["placed", "processing", "shipped", "completed", "cancelled"]
+  },
+  "order_timeline": {
+    "description": "История обработки заказа и данные отслеживания доставки при подключённой интеграции.",
+    "parts": ["events", "event_title", "event_date", "event_description", "carrier", "tracking_number", "tracking_link", "feedback"],
+    "variants": ["order_details"],
+    "states": ["processing", "in_transit", "delivered", "tracking_unavailable"]
+  },
+  "comparison_table": {
+    "description": "Сравнение товаров одного типа по цене и характеристикам.",
+    "parts": ["products", "product_links", "prices", "parameter_groups", "parameter_values", "differences_toggle", "remove_product", "purchase_actions", "feedback"],
+    "variants": ["snowmobiles", "equipment", "spare_parts"],
+    "states": ["empty", "single_product", "multiple_products", "differences_only"]
+  },
+  "saved_search": {
+    "description": "Сохранённые параметры подбора техники и настройка уведомлений о новых предложениях.",
+    "parts": ["name", "parameters", "result_count", "search_link", "notification_toggle", "save", "rename", "remove", "feedback"],
+    "variants": ["catalog_action", "account_item"],
+    "states": ["unsaved", "saved", "notifications_enabled", "notifications_disabled", "error"]
+  },
+  "starter_kit": {
+    "description": "Подборка техники и снаряжения для начала катания с переходами к отдельным товарам.",
+    "parts": ["title", "description", "products", "selected_variants", "selection_actions", "total", "purchase_action", "feedback"],
+    "variants": ["beginner_kit", "related_products"],
+    "states": ["default", "variant_required", "partially_available", "in_cart"]
+  },
+  "expert_request": {
+    "description": "Запрос помощи в выборе снегохода, экипировки или совместимой запчасти.",
+    "parts": ["heading", "request_type", "product_context", "vehicle_context", "question", "name", "phone", "email", "consent", "submit", "feedback"],
+    "variants": ["snowmobile_selection", "equipment_selection", "parts_compatibility"],
+    "states": ["default", "validation_error", "submitting", "success", "error"]
+  },
+  "account_profile": {
+    "description": "Контактные данные покупателя и сохранённые адреса в личном кабинете.",
+    "parts": ["name", "phone", "email", "saved_addresses", "address_editor", "save", "feedback"],
+    "variants": ["personal_details", "address_book"],
+    "states": ["default", "editing", "validation_error", "saving", "saved"]
+  },
+  "product_review_form": {
+    "description": "Отправка покупателем оценки и отзыва о товаре с последующей модерацией.",
+    "parts": ["product_context", "rating", "review_text", "photos", "submit", "feedback"],
+    "variants": ["new_review"],
+    "states": ["default", "validation_error", "submitting", "pending_moderation", "error"]
+  },
+  "admin_product_editor": {
+    "description": "Товарные поля админки NORDSHIFT без кабинетов сторонних продавцов.",
+    "parts": ["title", "category", "brand", "article", "oem_numbers", "description", "specifications", "variants", "prices", "stock", "preorder", "photos", "video_links", "compatible_vehicles", "used_vehicle_report", "publication_status", "save", "feedback"],
+    "variants": ["snowmobile", "equipment", "spare_part"],
+    "states": ["new", "editing", "validation_error", "saving", "saved"]
+  },
+  "admin_order_panel": {
+    "description": "Рабочий блок обработки заказа администратором магазина.",
+    "parts": ["order_number", "created_at", "customer", "items", "totals", "payment", "delivery", "current_status", "status_control", "status_history", "save", "feedback"],
+    "variants": ["order_details"],
+    "states": ["default", "status_changed", "saving", "saved", "error"]
+  }
+}

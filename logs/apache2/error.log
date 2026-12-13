@@ -1,0 +1,16 @@
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.27.0.3. Set the 'ServerName' directive globally to suppress this message
+[Wed Oct 21 20:29:56.781613 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.36 configured -- resuming normal operations
+[Wed Oct 21 20:29:56.781723 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Wed Oct 21 20:33:22.706451 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.27.0.3. Set the 'ServerName' directive globally to suppress this message
+[Wed Oct 21 20:33:34.434775 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.36 configured -- resuming normal operations
+[Wed Oct 21 20:33:34.434868 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.29.0.3. Set the 'ServerName' directive globally to suppress this message
+[Mon Nov 23 23:25:23.610429 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.36 configured -- resuming normal operations
+[Mon Nov 23 23:25:23.610574 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Tue Nov 24 00:05:26.903457 2026] [authz_core:error] [pid 178:tid 178] [client 192.168.65.1:19774] AH01630: client denied by server configuration: /var/www/html/storage/backups/backup-20261124-020510-c16b0c96.zip
+[Tue Nov 24 00:05:26.922283 2026] [authz_core:error] [pid 27:tid 27] [client 192.168.65.1:24522] AH01630: client denied by server configuration: /var/www/html/storage/backups/.htaccess
+[Tue Nov 24 01:01:03.133548 2026] [authz_core:error] [pid 483:tid 483] [client 192.168.65.1:45818] AH01630: client denied by server configuration: /var/www/html/storage/logs/errors-2026-11-24.log
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.19.0.2. Set the 'ServerName' directive globally to suppress this message
+[Sun Dec 13 16:32:35.176035 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.36 configured -- resuming normal operations
+[Sun Dec 13 16:32:35.176610 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'

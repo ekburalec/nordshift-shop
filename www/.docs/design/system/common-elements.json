@@ -1,0 +1,44 @@
+{
+  "headings": { "levels": ["h1", "h2", "h3", "h4"] },
+  "text": { "variants": ["body", "lead", "small", "muted", "link"] },
+  "buttons": {
+    "types": ["primary", "secondary", "ghost", "danger", "link"],
+    "sizes": ["small", "medium", "large"],
+    "states": ["default", "hover", "active", "focus", "disabled", "loading"],
+    "modifiers": ["fullWidth", "withIcon", "iconOnly"]
+  },
+  "form_elements": {
+    "inputs": ["text", "email", "password", "number", "textarea"],
+    "select": ["basic", "search_suggestion", "multi_select"],
+    "controls": ["checkbox", "radio", "toggle"],
+    "sliders": ["single_range", "double_range"],
+    "special": ["tags_input", "counter_input", "file_dropzone", "color_picker_dots", "size_badges"],
+    "states": ["default", "focus", "filled", "error", "disabled"]
+  },
+  "badges_chips": {
+    "badge": ["sm", "md", "lg"],
+    "chip": ["default", "removable"],
+    "counter_badge": ["default", "dot"]
+  },
+  "icons": { "sizes": ["xs", "sm", "md", "lg", "xl"] },
+  "divider": { "variants": ["horizontal", "vertical", "with_label"] },
+  "avatar": {
+    "sizes": ["xs", "sm", "md", "lg", "xl"],
+    "variants": ["image", "initials", "placeholder"]
+  },
+  "tooltip": { "positions": ["top", "right", "bottom", "left"] },
+  "modal": {
+    "sizes": ["sm", "md", "lg", "full"],
+    "parts": ["header", "body", "footer", "close"]
+  },
+  "notification": {
+    "toast": { "variants": ["success", "warning", "error", "info"] },
+    "alert": { "variants": ["success", "warning", "error", "info"], "dismissible": true }
+  },
+  "pagination": { "variants": ["numbered", "prev_next", "load_more"] },
+  "breadcrumbs": { "variants": ["default"] },
+  "tabs": { "variants": ["underline", "pills"], "sizes": ["sm", "md"], "withIcons": true },
+  "accordion": { "variants": ["single", "multiple"] },
+  "skeleton": { "variants": ["text", "avatar", "card", "table_row"] },
+  "auth_forms": { "forms": ["login", "register", "forgot_password"] }
+}

@@ -1,0 +1,55 @@
+{
+  "typography": {
+    "fonts": {
+      "primary": "\"Golos Text\", \"Segoe UI\", Arial, sans-serif",
+      "accent": "\"Roboto Condensed\", \"Arial Narrow\", Arial, sans-serif",
+      "secondary": "\"Golos Text\", \"Segoe UI\", Arial, sans-serif"
+    },
+    "sizes": {
+      "xs": "0.75rem", "sm": "0.875rem", "base": "1rem", "lg": "1.125rem",
+      "xl": "1.25rem", "2xl": "1.5rem", "3xl": "2rem", "4xl": "3rem", "display": "4.5rem"
+    },
+    "weights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700, "extrabold": 800 },
+    "lineHeights": { "tight": "1.05", "heading": "1.2", "normal": "1.5", "relaxed": "1.65" },
+    "letterSpacing": { "tight": "-0.025em", "normal": "0", "wide": "0.08em" }
+  },
+  "colors": {
+    "light": {
+      "background": { "page": "#F5F5F6", "surface": "#FAFAFC", "muted": "#EDEDF0" },
+      "text": { "primary": "#151518", "secondary": "#44444D", "muted": "#62626A", "inverse": "#FAFAFC" },
+      "accent": { "base": "#D90D16", "hover": "#BB0B13", "active": "#A00910", "soft": "#FDE9EA" },
+      "secondary_accent": { "base": "#BB0B13", "hover": "#A00910", "soft": "#FDE9EA" },
+      "semantic": { "success": "#187148", "warning": "#8C5700", "error": "#B42318", "info": "#205CA2" },
+      "border": { "base": "#D8D8DC", "strong": "#85858E", "muted": "#E8E8EC", "focus": "#A00910" },
+      "brand": { "background": "#111113", "text": "#FAFAFC", "muted": "#B9B9C2", "border": "#34343A" }
+    },
+    "dark": {
+      "background": { "page": "#111113", "surface": "#1C1C20", "muted": "#27272D" },
+      "text": { "primary": "#F5F5F7", "secondary": "#C6C6CE", "muted": "#A2A2AD", "inverse": "#FAFAFC" },
+      "accent": { "base": "#E01B25", "hover": "#CB131D", "active": "#B60E17", "soft": "#3A171D" },
+      "secondary_accent": { "base": "#FF737B", "hover": "#FF9298", "soft": "#3A171D" },
+      "semantic": { "success": "#66D6A2", "warning": "#F4C069", "error": "#FF9A91", "info": "#8CBFFF" },
+      "border": { "base": "#45454F", "strong": "#858592", "muted": "#303038", "focus": "#FF737B" },
+      "brand": { "background": "#111113", "text": "#FAFAFC", "muted": "#B9B9C2", "border": "#34343A" }
+    },
+    "product": { "sale": "#D90D16", "new": "#187148", "hit": "#1F2735", "outOfStock": "#62626A" }
+  },
+  "spacing": {
+    "0": "0", "1": "0.25rem", "2": "0.5rem", "3": "0.75rem", "4": "1rem",
+    "5": "1.25rem", "6": "1.5rem", "8": "2rem", "10": "2.5rem", "12": "3rem",
+    "16": "4rem", "20": "5rem", "24": "6rem"
+  },
+  "borderRadius": {
+    "none": "0", "sm": "6px", "md": "10px", "lg": "14px", "xl": "16px", "2xl": "24px", "full": "9999px",
+    "button": "9999px", "card": "14px", "badge": "6px", "input": "10px", "image": "10px"
+  },
+  "shadows": {
+    "xs": "0 1px 2px rgb(21 21 24 / 0.04)",
+    "sm": "0 2px 8px rgb(21 21 24 / 0.06)",
+    "md": "0 6px 20px rgb(21 21 24 / 0.08)",
+    "lg": "0 12px 32px rgb(21 21 24 / 0.10)",
+    "xl": "0 20px 48px rgb(21 21 24 / 0.14)",
+    "card": "0 4px 16px rgb(21 21 24 / 0.08)"
+  },
+  "transitions": { "fast": "120ms ease-out", "normal": "180ms ease-out", "slow": "240ms ease-out" }
+}

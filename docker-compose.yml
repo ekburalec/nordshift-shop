@@ -1,0 +1,27 @@
+services:
+  webserver:
+    build:
+      context: .
+    container_name: "${COMPOSE_PROJECT_NAME}-web"
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT}:80"
+    volumes:
+      - ${DOCUMENT_ROOT}:/var/www/html:rw
+      - ${PHP_INI}:/usr/local/etc/php/php.ini
+      - ${VHOSTS_DIR}:/etc/apache2/sites-enabled
+      - ${LOG_DIR}:/var/log/apache2
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Заглушка SMTP для локальной разработки: принимает письма и
+  # показывает их в веб-интерфейсе, наружу ничего не отправляет.
+  # Из контейнера сайта: хост mailpit, порт 1025.
+  mailpit:
+    image: axllent/mailpit
+    container_name: "${COMPOSE_PROJECT_NAME}-mailpit"
+    restart: unless-stopped
+    ports:
+      # Слева — порт на Mac из .env, справа — порт веб-интерфейса внутри
+      # контейнера (у Mailpit всегда 8025, менять его не нужно).
+      - "${MAILPIT_UI_PORT}:8025"
