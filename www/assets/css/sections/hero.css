@@ -1,0 +1,27 @@
+.hero {
+	display: grid;
+	gap: var(--space-6);
+	padding: var(--space-10);
+	border-radius: var(--radius-xl);
+	background: var(--color-brand-background);
+	color: var(--color-brand-text);
+	@media (max-width: 599px) {
+		padding: var(--space-6);
+	}
+}
+
+.hero__title {
+	max-width: 14ch;
+	font-family: var(--font-accent);
+	font-style: italic;
+	font-weight: var(--weight-extrabold);
+	font-size: var(--text-4xl);
+	line-height: var(--leading-tight);
+	@media (max-width: 599px) {
+		font-size: 2.5rem;
+	}
+}
+
+.hero__description {
+	color: var(--color-brand-muted);
+}

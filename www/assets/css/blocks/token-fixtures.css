@@ -1,0 +1,518 @@
+.token--palette-polar-night .token__swatch {
+	background: var(--color-palette-polar-night);
+}
+
+.token--palette-night-elevated .token__swatch {
+	background: var(--color-palette-night-elevated);
+}
+
+.token--palette-snow-storm .token__swatch {
+	background: var(--color-palette-snow-storm);
+}
+
+.token--palette-frost-white .token__swatch {
+	background: var(--color-palette-frost-white);
+}
+
+.token--palette-clear-ice .token__swatch {
+	background: var(--color-palette-clear-ice);
+}
+
+.token--palette-deep-arctic .token__swatch {
+	background: var(--color-palette-deep-arctic);
+}
+
+.token--palette-signal-orange .token__swatch {
+	background: var(--color-palette-signal-orange);
+}
+
+.token--background-page .token__light {
+	background: var(--swatch-light-background-page);
+}
+
+.token--background-page .token__dark {
+	background: var(--swatch-dark-background-page);
+}
+
+.token--background-surface .token__light {
+	background: var(--swatch-light-background-surface);
+}
+
+.token--background-surface .token__dark {
+	background: var(--swatch-dark-background-surface);
+}
+
+.token--background-muted .token__light {
+	background: var(--swatch-light-background-muted);
+}
+
+.token--background-muted .token__dark {
+	background: var(--swatch-dark-background-muted);
+}
+
+.token--text-primary .token__light {
+	background: var(--swatch-light-text-primary);
+}
+
+.token--text-primary .token__dark {
+	background: var(--swatch-dark-text-primary);
+}
+
+.token--text-secondary .token__light {
+	background: var(--swatch-light-text-secondary);
+}
+
+.token--text-secondary .token__dark {
+	background: var(--swatch-dark-text-secondary);
+}
+
+.token--text-muted .token__light {
+	background: var(--swatch-light-text-muted);
+}
+
+.token--text-muted .token__dark {
+	background: var(--swatch-dark-text-muted);
+}
+
+.token--text-inverse .token__light {
+	background: var(--swatch-light-text-inverse);
+}
+
+.token--text-inverse .token__dark {
+	background: var(--swatch-dark-text-inverse);
+}
+
+.token--text-on-accent .token__light {
+	background: var(--swatch-light-text-on-accent);
+}
+
+.token--text-on-accent .token__dark {
+	background: var(--swatch-dark-text-on-accent);
+}
+
+.token--accent-base .token__light {
+	background: var(--swatch-light-accent-base);
+}
+
+.token--accent-base .token__dark {
+	background: var(--swatch-dark-accent-base);
+}
+
+.token--accent-hover .token__light {
+	background: var(--swatch-light-accent-hover);
+}
+
+.token--accent-hover .token__dark {
+	background: var(--swatch-dark-accent-hover);
+}
+
+.token--accent-active .token__light {
+	background: var(--swatch-light-accent-active);
+}
+
+.token--accent-active .token__dark {
+	background: var(--swatch-dark-accent-active);
+}
+
+.token--accent-soft .token__light {
+	background: var(--swatch-light-accent-soft);
+}
+
+.token--accent-soft .token__dark {
+	background: var(--swatch-dark-accent-soft);
+}
+
+.token--secondary-accent-base .token__light {
+	background: var(--swatch-light-secondary-accent-base);
+}
+
+.token--secondary-accent-base .token__dark {
+	background: var(--swatch-dark-secondary-accent-base);
+}
+
+.token--secondary-accent-hover .token__light {
+	background: var(--swatch-light-secondary-accent-hover);
+}
+
+.token--secondary-accent-hover .token__dark {
+	background: var(--swatch-dark-secondary-accent-hover);
+}
+
+.token--secondary-accent-soft .token__light {
+	background: var(--swatch-light-secondary-accent-soft);
+}
+
+.token--secondary-accent-soft .token__dark {
+	background: var(--swatch-dark-secondary-accent-soft);
+}
+
+.token--secondary-accent-border .token__light {
+	background: var(--swatch-light-secondary-accent-border);
+}
+
+.token--secondary-accent-border .token__dark {
+	background: var(--swatch-dark-secondary-accent-border);
+}
+
+.token--semantic-success .token__light {
+	background: var(--swatch-light-semantic-success);
+}
+
+.token--semantic-success .token__dark {
+	background: var(--swatch-dark-semantic-success);
+}
+
+.token--semantic-warning .token__light {
+	background: var(--swatch-light-semantic-warning);
+}
+
+.token--semantic-warning .token__dark {
+	background: var(--swatch-dark-semantic-warning);
+}
+
+.token--semantic-error .token__light {
+	background: var(--swatch-light-semantic-error);
+}
+
+.token--semantic-error .token__dark {
+	background: var(--swatch-dark-semantic-error);
+}
+
+.token--semantic-info .token__light {
+	background: var(--swatch-light-semantic-info);
+}
+
+.token--semantic-info .token__dark {
+	background: var(--swatch-dark-semantic-info);
+}
+
+.token--border-base .token__light {
+	background: var(--swatch-light-border-base);
+}
+
+.token--border-base .token__dark {
+	background: var(--swatch-dark-border-base);
+}
+
+.token--border-strong .token__light {
+	background: var(--swatch-light-border-strong);
+}
+
+.token--border-strong .token__dark {
+	background: var(--swatch-dark-border-strong);
+}
+
+.token--border-muted .token__light {
+	background: var(--swatch-light-border-muted);
+}
+
+.token--border-muted .token__dark {
+	background: var(--swatch-dark-border-muted);
+}
+
+.token--border-focus .token__light {
+	background: var(--swatch-light-border-focus);
+}
+
+.token--border-focus .token__dark {
+	background: var(--swatch-dark-border-focus);
+}
+
+.token--brand-background .token__light {
+	background: var(--swatch-light-brand-background);
+}
+
+.token--brand-background .token__dark {
+	background: var(--swatch-dark-brand-background);
+}
+
+.token--brand-elevated .token__light {
+	background: var(--swatch-light-brand-elevated);
+}
+
+.token--brand-elevated .token__dark {
+	background: var(--swatch-dark-brand-elevated);
+}
+
+.token--brand-text .token__light {
+	background: var(--swatch-light-brand-text);
+}
+
+.token--brand-text .token__dark {
+	background: var(--swatch-dark-brand-text);
+}
+
+.token--brand-muted .token__light {
+	background: var(--swatch-light-brand-muted);
+}
+
+.token--brand-muted .token__dark {
+	background: var(--swatch-dark-brand-muted);
+}
+
+.token--brand-border .token__light {
+	background: var(--swatch-light-brand-border);
+}
+
+.token--brand-border .token__dark {
+	background: var(--swatch-dark-brand-border);
+}
+
+.token--product-sale .token__swatch {
+	background: var(--color-product-sale);
+}
+
+.token--product-new .token__swatch {
+	background: var(--color-product-new);
+}
+
+.token--product-hit .token__swatch {
+	background: var(--color-product-hit);
+}
+
+.token--product-out-of-stock .token__swatch {
+	background: var(--color-product-out-of-stock);
+}
+
+.token--font-primary {
+	font-family: "Golos Text", "Segoe UI", Arial, sans-serif;
+}
+
+.token--font-accent {
+	font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+	font-style: italic;
+	font-weight: 800;
+}
+
+.token--font-secondary {
+	font-family: "Golos Text", "Segoe UI", Arial, sans-serif;
+}
+
+.token--size-xs {
+	font-size: var(--text-xs);
+	line-height: var(--leading-heading);
+}
+
+.token--size-sm {
+	font-size: var(--text-sm);
+	line-height: var(--leading-heading);
+}
+
+.token--size-base {
+	font-size: var(--text-base);
+	line-height: var(--leading-heading);
+}
+
+.token--size-lg {
+	font-size: var(--text-lg);
+	line-height: var(--leading-heading);
+}
+
+.token--size-xl {
+	font-size: var(--text-xl);
+	line-height: var(--leading-heading);
+}
+
+.token--size-2xl {
+	font-size: var(--text-2xl);
+	line-height: var(--leading-heading);
+}
+
+.token--size-3xl {
+	font-size: var(--text-3xl);
+	line-height: var(--leading-heading);
+}
+
+.token--size-4xl {
+	font-size: var(--text-4xl);
+	line-height: var(--leading-heading);
+}
+
+.token--size-display {
+	font-size: var(--text-display);
+	line-height: var(--leading-heading);
+}
+
+.token--weight-regular {
+	font-weight: var(--weight-regular);
+}
+
+.token--weight-medium {
+	font-weight: var(--weight-medium);
+}
+
+.token--weight-semibold {
+	font-weight: var(--weight-semibold);
+}
+
+.token--weight-bold {
+	font-weight: var(--weight-bold);
+}
+
+.token--weight-extrabold {
+	font-weight: var(--weight-extrabold);
+}
+
+.token--leading-tight {
+	line-height: var(--leading-tight);
+}
+
+.token--leading-heading {
+	line-height: var(--leading-heading);
+}
+
+.token--leading-normal {
+	line-height: var(--leading-normal);
+}
+
+.token--leading-relaxed {
+	line-height: var(--leading-relaxed);
+}
+
+.token--tracking-tight {
+	letter-spacing: var(--tracking-tight);
+}
+
+.token--tracking-normal {
+	letter-spacing: var(--tracking-normal);
+}
+
+.token--tracking-wide {
+	letter-spacing: var(--tracking-wide);
+}
+
+.token--space-0 {
+	width: var(--space-0);
+}
+
+.token--space-1 {
+	width: var(--space-1);
+}
+
+.token--space-2 {
+	width: var(--space-2);
+}
+
+.token--space-3 {
+	width: var(--space-3);
+}
+
+.token--space-4 {
+	width: var(--space-4);
+}
+
+.token--space-5 {
+	width: var(--space-5);
+}
+
+.token--space-6 {
+	width: var(--space-6);
+}
+
+.token--space-8 {
+	width: var(--space-8);
+}
+
+.token--space-10 {
+	width: var(--space-10);
+}
+
+.token--space-12 {
+	width: var(--space-12);
+}
+
+.token--space-16 {
+	width: var(--space-16);
+}
+
+.token--space-20 {
+	width: var(--space-20);
+}
+
+.token--space-24 {
+	width: var(--space-24);
+}
+
+.token--radius-none {
+	border-radius: var(--radius-none);
+}
+
+.token--radius-sm {
+	border-radius: var(--radius-sm);
+}
+
+.token--radius-md {
+	border-radius: var(--radius-md);
+}
+
+.token--radius-lg {
+	border-radius: var(--radius-lg);
+}
+
+.token--radius-xl {
+	border-radius: var(--radius-xl);
+}
+
+.token--radius-2xl {
+	border-radius: var(--radius-2xl);
+}
+
+.token--radius-full {
+	border-radius: var(--radius-full);
+}
+
+.token--radius-button {
+	border-radius: var(--radius-button);
+}
+
+.token--radius-card {
+	border-radius: var(--radius-card);
+}
+
+.token--radius-badge {
+	border-radius: var(--radius-badge);
+}
+
+.token--radius-input {
+	border-radius: var(--radius-input);
+}
+
+.token--radius-image {
+	border-radius: var(--radius-image);
+}
+
+.token--shadow-xs {
+	box-shadow: var(--shadow-xs);
+}
+
+.token--shadow-sm {
+	box-shadow: var(--shadow-sm);
+}
+
+.token--shadow-md {
+	box-shadow: var(--shadow-md);
+}
+
+.token--shadow-lg {
+	box-shadow: var(--shadow-lg);
+}
+
+.token--shadow-xl {
+	box-shadow: var(--shadow-xl);
+}
+
+.token--shadow-card {
+	box-shadow: var(--shadow-card);
+}
+
+.token--transition-fast {
+	transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.token--transition-normal {
+	transition: background-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.token--transition-slow {
+	transition: background-color var(--transition-slow), transform var(--transition-slow);
+}

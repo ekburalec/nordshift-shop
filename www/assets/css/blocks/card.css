@@ -1,0 +1,15 @@
+.card {
+	padding: var(--space-5);
+	background: var(--color-surface);
+	border: var(--border-width) solid var(--color-border);
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-card);
+}
+
+.card__title {
+	margin-bottom: var(--space-3);
+}
+
+.card__body {
+	color: var(--color-text-secondary);
+}

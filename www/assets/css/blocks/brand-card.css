@@ -1,0 +1,26 @@
+.brand-card {
+	display: grid;
+	gap: var(--space-3);
+	max-width: 360px;
+	padding: var(--space-5);
+	border: var(--border-width) solid var(--color-border);
+	border-radius: var(--radius-card);
+	background: var(--color-surface);
+}
+
+.brand-card__logo {
+	font-size: var(--text-3xl);
+}
+
+.brand-card__product-count {
+	color: var(--color-text-muted);
+}
+
+.brand-card--hover {
+	border-color: var(--color-text-muted);
+}
+
+.brand-card--focus {
+	outline: var(--focus-width) solid var(--color-focus);
+	outline-offset: var(--focus-width);
+}

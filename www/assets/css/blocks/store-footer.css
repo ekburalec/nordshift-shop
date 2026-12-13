@@ -1,0 +1,29 @@
+.store-footer {
+	display: grid;
+	grid-template-columns: repeat(2,minmax(0,1fr));
+	gap: var(--space-6);
+	padding: var(--space-6);
+	background: var(--color-brand-elevated);
+	color: var(--color-brand-text);
+	border-radius: var(--radius-xl);
+	@media (max-width: 599px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.store-footer--mobile {
+	grid-template-columns: 1fr;
+	max-width: 420px;
+}
+
+.store-footer .nav__link {
+	color: var(--color-brand-text);
+}
+
+.store-footer__logo {
+	font-size: var(--text-2xl);
+}
+
+.store-footer__contacts, .store-footer__social-links, .store-footer__payment-methods, .store-footer__legal-links, .store-footer__copyright {
+	color: var(--color-brand-muted);
+}

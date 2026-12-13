@@ -15,9 +15,28 @@ import { initCopyLink } from './modules/copy-link.js';
 import { initSmtpForm } from './modules/smtp-form.js';
 import { initNavCurrent } from './modules/nav-current.js';
 
-initThemeToggle();
-initConfirmSubmit();
-initPasswordToggle();
-initCopyLink();
-initSmtpForm();
-initNavCurrent();
+import { initModal } from './modules/modal.js';
+import { initTabs } from './modules/tabs.js';
+import { initAccordion } from './modules/accordion.js';
+import { initDsSidebar } from './modules/ds-sidebar.js';
+import { initDsTheme } from './modules/ds-theme.js';
+import { initNotify } from './modules/notify.js';
+import { initDsControls } from './modules/ds-controls.js';
+import { initDsCarousel } from './modules/ds-carousel.js';
+
+document.addEventListener('DOMContentLoaded', () => {
+	initThemeToggle();
+	initConfirmSubmit();
+	initPasswordToggle();
+	initCopyLink();
+	initSmtpForm();
+	initNavCurrent();
+	initModal();
+	initTabs();
+	initAccordion();
+	initDsSidebar();
+	initDsTheme();
+	initNotify();
+	initDsControls();
+	initDsCarousel();
+});

@@ -10,6 +10,12 @@
 3. `/prototype-init` → `prototypes/*.html` — прототипы страниц
 4. `/prototype-map-init` → `.docs/product/prototype-map.md` — карта прототипов
 
+Витрина UI создана: `ui/ui.html`, `ui/general.html`, `ui/app-components.html`.
+Она подключает общие `assets/` в корне проекта через `../../assets/`,
+как задано сценарием `/design-system-init`. Описание действующего оформления —
+`../.docs/design/system/design-system.md`, карта — `../.docs/product/prototype-map.md`.
+Структура `prototypes/assets/` ниже относится к будущим прототипам отдельных страниц.
+
 ## Структура
 
 ```

@@ -1,0 +1,19 @@
+.nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.nav__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--control-hit);
+	padding: var(--space-2);
+	color: var(--color-text-secondary);
+}
+
+.nav__current {
+	color: var(--color-text-muted);
+	padding: var(--space-2);
+}

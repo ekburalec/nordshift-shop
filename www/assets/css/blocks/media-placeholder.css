@@ -1,0 +1,17 @@
+.media-placeholder {
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: var(--space-3);
+	min-height: var(--space-24);
+	padding: var(--space-5);
+	border-radius: var(--radius-image);
+	background: var(--color-background-muted);
+	color: var(--color-text-muted);
+	text-align: center;
+	font-size: var(--text-sm);
+}
+
+.media-placeholder--large {
+	min-height: calc(var(--space-24) * 2);
+}

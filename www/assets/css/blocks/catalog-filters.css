@@ -1,0 +1,10 @@
+.catalog-filters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
+	gap: var(--space-5);
+	padding-block: var(--space-5);
+}
+
+.catalog-filters__selected-filters, .catalog-filters__all-parameters, .catalog-filters__result-count, .catalog-filters__state {
+	grid-column: 1 / -1;
+}

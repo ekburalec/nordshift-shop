@@ -1,0 +1,105 @@
+.ds-sidebar {
+	padding: var(--space-8) var(--space-4);
+	background: var(--color-surface);
+	border-right: var(--border-width) solid var(--color-border);
+	@media (max-width: 899px) {
+		padding: var(--space-3) var(--space-4);
+		border-right: 0;
+		border-bottom: var(--border-width) solid var(--color-border);
+		display: grid;
+		grid-template-columns: minmax(0,1fr) auto;
+		align-items: center;
+		gap: var(--space-2);
+	}
+}
+
+.ds-sidebar__title {
+	display: block;
+	color: var(--color-text-primary);
+	text-decoration: none;
+	font-weight: var(--weight-bold);
+	font-size: var(--text-lg);
+	line-height: var(--leading-heading);
+	padding: var(--space-3);
+	min-height: var(--control-hit);
+}
+
+.ds-sidebar__subtitle {
+	display: block;
+	margin-top: var(--space-2);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-regular);
+	color: var(--color-text-muted);
+}
+
+.ds-sidebar__toggle {
+	display: none;
+	min-height: var(--control-hit);
+	padding: var(--space-2) var(--space-3);
+	background: var(--color-background-muted);
+	color: var(--color-text-primary);
+	border: var(--border-width) solid var(--color-border);
+	border-radius: var(--radius-input);
+}
+
+.ds-sidebar--collapsible .ds-sidebar__toggle {
+	@media (max-width: 899px) {
+		display: block;
+	}
+}
+
+.ds-sidebar__panel {
+	display: grid;
+	gap: var(--space-6);
+	margin-top: var(--space-6);
+	@media (max-width: 899px) {
+		grid-column: 1 / -1;
+		max-height: 65vh;
+		overflow-y: auto;
+		margin-top: 0;
+	}
+}
+
+.ds-sidebar__group {
+	display: flex;
+	flex-direction: column;
+}
+
+.ds-sidebar__group + .ds-sidebar__group {
+	border-top: var(--border-width) solid var(--color-border);
+	padding-top: var(--space-4);
+}
+
+.ds-sidebar__link {
+	display: flex;
+	align-items: center;
+	min-height: var(--control-hit);
+	padding: var(--space-2) var(--space-3);
+	color: var(--color-text-secondary);
+	text-decoration: none;
+	border-radius: var(--radius-sm);
+	font-size: var(--text-sm);
+}
+
+.ds-sidebar__link:hover {
+	background: var(--color-background-muted);
+	color: var(--color-text-primary);
+}
+
+.ds-sidebar__link--active {
+	background: var(--color-secondary-accent-soft);
+	color: var(--color-accent-text);
+	font-weight: var(--weight-semibold);
+}
+
+.ds-sidebar--collapsible .ds-sidebar__panel {
+	@media (max-width: 899px) {
+		display: none;
+	}
+}
+
+.ds-sidebar--expanded .ds-sidebar__panel {
+	@media (max-width: 899px) {
+		display: grid;
+	}
+}

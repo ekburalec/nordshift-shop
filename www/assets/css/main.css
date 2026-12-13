@@ -1,21 +1,14 @@
-/*
-Единая точка сборки стилей. Порядок обязателен:
-base → layouts → blocks → sections → utils.
-
-Каждый BEM-блок — отдельный файл в blocks/.
-Стили конкретной страницы — отдельный файл в sections/.
-*/
-
-/* Base */
+/* Local stylesheet entry point. Keep dependencies in base → layouts → blocks → sections → utils order. */
+/* base */
 @import "./base/fonts.css";
 @import "./base/vars.css";
 @import "./base/reset.css";
 @import "./base/base.css";
 
-/* Layouts */
+/* layouts */
 @import "./layouts/container.css";
 
-/* Blocks */
+/* blocks */
 @import "./blocks/button.css";
 @import "./blocks/input.css";
 @import "./blocks/form.css";
@@ -50,12 +43,74 @@ base → layouts → blocks → sections → utils.
 @import "./blocks/log-table.css";
 @import "./blocks/log-filter.css";
 @import "./blocks/log-entry.css";
+@import "./blocks/field.css";
+@import "./blocks/ds-layout.css";
+@import "./blocks/ds-sidebar.css";
+@import "./blocks/ds-section.css";
+@import "./blocks/ds-intro.css";
+@import "./blocks/token.css";
+@import "./blocks/icon.css";
+@import "./blocks/badge.css";
+@import "./blocks/chip.css";
+@import "./blocks/card.css";
+@import "./blocks/modal.css";
+@import "./blocks/toast.css";
+@import "./blocks/nav.css";
+@import "./blocks/tabs.css";
+@import "./blocks/accordion.css";
+@import "./blocks/avatar.css";
+@import "./blocks/tooltip.css";
+@import "./blocks/divider.css";
+@import "./blocks/skeleton.css";
+@import "./blocks/special-input.css";
+@import "./blocks/auth-form.css";
+@import "./blocks/type-sample.css";
+@import "./blocks/store-header.css";
+@import "./blocks/catalog-menu.css";
+@import "./blocks/storefront-hero.css";
+@import "./blocks/category-tile.css";
+@import "./blocks/product-card.css";
+@import "./blocks/product-collection.css";
+@import "./blocks/promotion-banner.css";
+@import "./blocks/benefits-strip.css";
+@import "./blocks/review-card.css";
+@import "./blocks/newsletter-form.css";
+@import "./blocks/store-footer.css";
+@import "./blocks/brand-card.css";
+@import "./blocks/catalog-filters.css";
+@import "./blocks/catalog-toolbar.css";
+@import "./blocks/product-gallery.css";
+@import "./blocks/product-purchase-panel.css";
+@import "./blocks/specification-table.css";
+@import "./blocks/cart-item.css";
+@import "./blocks/cart-summary.css";
+@import "./blocks/order-timeline.css";
+@import "./blocks/comparison-table.css";
+@import "./blocks/search-panel.css";
+@import "./blocks/garage-selector.css";
+@import "./blocks/equipment-selector.css";
+@import "./blocks/compatibility-panel.css";
+@import "./blocks/used-snowmobile-report.css";
+@import "./blocks/checkout-form.css";
+@import "./blocks/order-card.css";
+@import "./blocks/saved-search.css";
+@import "./blocks/starter-kit.css";
+@import "./blocks/expert-request.css";
+@import "./blocks/account-profile.css";
+@import "./blocks/product-review-form.css";
+@import "./blocks/admin-product-editor.css";
+@import "./blocks/admin-order-panel.css";
+@import "./blocks/media-placeholder.css";
+@import "./blocks/component-feedback.css";
+@import "./blocks/token-fixtures.css";
 
-/* Sections */
+/* sections */
 @import "./sections/auth.css";
 @import "./sections/backups.css";
 @import "./sections/logs.css";
+@import "./sections/hero.css";
 
-/* Utils */
+/* utils */
 @import "./utils/meta.css";
 @import "./utils/visually-hidden.css";
+@import "./utils/utils.css";

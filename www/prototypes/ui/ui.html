@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Цвет, типографика и геометрия NORDSHIFT. Точные значения из variables.json и их применение в интерфейсе.">
+		<title>Визуальные токены — Дизайн-система NORDSHIFT</title>
+		<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+		<link rel="stylesheet" href="../../assets/css/main.css">
+	</head>
+	<body data-ds-page>
+		<div class="ds-layout">
+			<aside class="ds-layout__sidebar ds-sidebar" id="ds-sidebar" data-ds-sidebar>
+				<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+				<a class="ds-sidebar__title" href="ui.html">NORDSHIFT<span class="ds-sidebar__subtitle">Дизайн-система</span></a>
+				<button class="ds-sidebar__toggle" type="button" aria-expanded="true" aria-controls="ds-sidebar-panel" data-ds-toggle>Разделы</button>
+				<div class="ds-sidebar__panel" id="ds-sidebar-panel">
+					<nav class="ds-sidebar__group" aria-label="Страницы дизайн-системы">
+						<a class="ds-sidebar__link ds-sidebar__link--active" href="ui.html" aria-current="page">Токены</a>
+						<a class="ds-sidebar__link" href="general.html">Общие элементы</a>
+						<a class="ds-sidebar__link" href="app-components.html">Компоненты приложения</a>
+					</nav>
+					<nav class="ds-sidebar__group" aria-label="Разделы страницы">
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#colors" data-ds-anchor>Цвета</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#typography" data-ds-anchor>Типографика</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#spacing" data-ds-anchor>Отступы</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#borderRadius" data-ds-anchor>Радиусы</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#shadows" data-ds-anchor>Тени</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#transitions" data-ds-anchor>Переходы</a>
+					</nav>
+				</div>
+			</aside>
+			<main class="ds-layout__main" id="main-content">
+				<header class="ds-intro">
+					<div class="ds-intro__head">
+						<h1 class="ds-intro__title">Визуальные токены</h1>
+						<button class="btn btn--secondary " type="button" data-ds-theme aria-pressed="false">Тёмная тема</button>
+					</div>
+					<p class="ds-intro__description">Цвет, типографика и геометрия NORDSHIFT. Точные значения из variables.json и их применение в интерфейсе.</p>
+					<div class="ds-intro__sample dark-mode">
+						<p class="ds-intro__display">Твой маршрут начинается здесь</p>
+						<p class="ds-intro__caption">Полярная ночь · Лёд · Сигнальный оранжевый</p>
+						<a class="btn btn--primary ds-intro__action" href="general.html#buttons">Посмотреть элементы</a>
+					</div>
+				</header>
+				<section class="ds-section" id="colors">
+					<h2 class="ds-section__heading">Цвета</h2>
+					<p class="ds-section__description">В каждой паре слева светлая тема, справа тёмная. Палитры показаны одновременно.</p>
+					<h3 class="ds-section__subheading">Основная палитра из референса</h3>
+					<div class="token__palette">
+						<div class="token token--palette-polar-night">
+							<div class="token__swatch"></div>
+							<span class="token__name">Polar Night</span>
+							<span class="token__value">Основной тёмный<br>#2E3440</span>
+							<code class="token__value">colors.palette.polarNight<br>--color-palette-polar-night</code>
+						</div>
+						<div class="token token--palette-night-elevated">
+							<div class="token__swatch"></div>
+							<span class="token__name">Night Elevated</span>
+							<span class="token__value">Карточки тёмной темы и футер<br>#3B4252</span>
+							<code class="token__value">colors.palette.nightElevated<br>--color-palette-night-elevated</code>
+						</div>
+						<div class="token token--palette-snow-storm">
+							<div class="token__swatch"></div>
+							<span class="token__name">Snow Storm</span>
+							<span class="token__value">Основной светлый фон<br>#ECEFF4</span>
+							<code class="token__value">colors.palette.snowStorm<br>--color-palette-snow-storm</code>
+						</div>
+						<div class="token token--palette-frost-white">
+							<div class="token__swatch"></div>
+							<span class="token__name">Frost White</span>
+							<span class="token__value">Светлые поверхности и разделители<br>#D8DEE9</span>
+							<code class="token__value">colors.palette.frostWhite<br>--color-palette-frost-white</code>
+						</div>
+						<div class="token token--palette-clear-ice">
+							<div class="token__swatch"></div>
+							<span class="token__name">Clear Ice</span>
+							<span class="token__value">Холодный акцент<br>#88C0D0</span>
+							<code class="token__value">colors.palette.clearIce<br>--color-palette-clear-ice</code>
+						</div>
+						<div class="token token--palette-deep-arctic">
+							<div class="token__swatch"></div>
+							<span class="token__name">Deep Arctic</span>
+							<span class="token__value">Ссылки и второстепенные кнопки<br>#5E81AC</span>
+							<code class="token__value">colors.palette.deepArctic<br>--color-palette-deep-arctic</code>
+						</div>
+						<div class="token token--palette-signal-orange">
+							<div class="token__swatch"></div>
+							<span class="token__name">Signal Orange</span>
+							<span class="token__value">Главный акцент CTA<br>#FF6B1A</span>
+							<code class="token__value">colors.palette.signalOrange<br>--color-palette-signal-orange</code>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">colors.light / colors.dark · background</h3>
+					<div class="token__palette">
+						<div class="token token--background-page">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">background.page</span>
+							<span class="token__value">light #ECEFF4<br>dark #2E3440</span>
+							<code class="token__value">--color-background-page</code>
+						</div>
+						<div class="token token--background-surface">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">background.surface</span>
+							<span class="token__value">light #ECEFF4<br>dark #3B4252</span>
+							<code class="token__value">--color-background-surface</code>
+						</div>
+						<div class="token token--background-muted">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">background.muted</span>
+							<span class="token__value">light #D8DEE9<br>dark #3E4656</span>
+							<code class="token__value">--color-background-muted</code>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">colors.light / colors.dark · text</h3>
+					<div class="token__palette">
+						<div class="token token--text-primary">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">text.primary</span>
+							<span class="token__value">light #2E3440<br>dark #ECEFF4</span>
+							<code class="token__value">--color-text-primary</code>
+						</div>
+						<div class="token token--text-secondary">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">text.secondary</span>
+							<span class="token__value">light #3B4252<br>dark #D8DEE9</span>
+							<code class="token__value">--color-text-secondary</code>
+						</div>
+						<div class="token token--text-muted">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">text.muted</span>
+							<span class="token__value">light #515D70<br>dark #B8C2D3</span>
+							<code class="token__value">--color-text-muted</code>
+						</div>
+						<div class="token token--text-inverse">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">text.inverse</span>
+							<span class="token__value">light #ECEFF4<br>dark #ECEFF4</span>
+							<code class="token__value">--color-text-inverse</code>
+						</div>
+						<div class="token token--text-on-accent">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">text.on_accent</span>
+							<span class="token__value">light #242A34<br>dark #242A34</span>
+							<code class="token__value">--color-text-on-accent</code>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">colors.light / colors.dark · accent</h3>
+					<div class="token__palette">
+						<div class="token token--accent-base">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">accent.base</span>
+							<span class="token__value">light #FF6B1A<br>dark #FF6B1A</span>
+							<code class="token__value">--color-accent-base</code>
+						</div>
+						<div class="token token--accent-hover">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">accent.hover</span>
+							<span class="token__value">light #FF803B<br>dark #FF803B</span>
+							<code class="token__value">--color-accent-hover</code>
+						</div>
+						<div class="token token--accent-active">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">accent.active</span>
+							<span class="token__value">light #F7610D<br>dark #F7610D</span>
+							<code class="token__value">--color-accent-active</code>
+						</div>
+						<div class="token token--accent-soft">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">accent.soft</span>
+							<span class="token__value">light #F5E3D9<br>dark #4D3B37</span>
+							<code class="token__value">--color-accent-soft</code>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">colors.light / colors.dark · secondary_accent</h3>
+					<div class="token__palette">
+						<div class="token token--secondary-accent-base">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">secondary_accent.base</span>
+							<span class="token__value">light #385578<br>dark #88C0D0</span>
+							<code class="token__value">--color-secondary-accent-base</code>
+						</div>
+						<div class="token token--secondary-accent-hover">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">secondary_accent.hover</span>
+							<span class="token__value">light #2E4664<br>dark #A0D1DE</span>
+							<code class="token__value">--color-secondary-accent-hover</code>
+						</div>
+						<div class="token token--secondary-accent-soft">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">secondary_accent.soft</span>
+							<span class="token__value">light #DDE9EE<br>dark #3E4656</span>
+							<code class="token__value">--color-secondary-accent-soft</code>
+						</div>
+						<div class="token token--secondary-accent-border">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">secondary_accent.border</span>
+							<span class="token__value">light #5E81AC<br>dark #88C0D0</span>
+							<code class="token__value">--color-secondary-accent-border</code>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">colors.light / colors.dark · semantic</h3>
+					<div class="token__palette">
+						<div class="token token--semantic-success">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">semantic.success</span>
+							<span class="token__value">light #187148<br>dark #66D6A2</span>
+							<code class="token__value">--color-semantic-success</code>
+						</div>
+						<div class="token token--semantic-warning">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">semantic.warning</span>
+							<span class="token__value">light #8C5700<br>dark #F4C069</span>
+							<code class="token__value">--color-semantic-warning</code>
+						</div>
+						<div class="token token--semantic-error">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">semantic.error</span>
+							<span class="token__value">light #B42318<br>dark #FF9A91</span>
+							<code class="token__value">--color-semantic-error</code>
+						</div>
+						<div class="token token--semantic-info">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">semantic.info</span>
+							<span class="token__value">light #385578<br>dark #88C0D0</span>
+							<code class="token__value">--color-semantic-info</code>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">colors.light / colors.dark · border</h3>
+					<div class="token__palette">
+						<div class="token token--border-base">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">border.base</span>
+							<span class="token__value">light #D8DEE9<br>dark #596579</span>
+							<code class="token__value">--color-border-base</code>
+						</div>
+						<div class="token token--border-strong">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">border.strong</span>
+							<span class="token__value">light #5E81AC<br>dark #8696AE</span>
+							<code class="token__value">--color-border-strong</code>
+						</div>
+						<div class="token token--border-muted">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">border.muted</span>
+							<span class="token__value">light #E2E6EE<br>dark #434C5E</span>
+							<code class="token__value">--color-border-muted</code>
+						</div>
+						<div class="token token--border-focus">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">border.focus</span>
+							<span class="token__value">light #5E81AC<br>dark #88C0D0</span>
+							<code class="token__value">--color-border-focus</code>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">colors.light / colors.dark · brand</h3>
+					<div class="token__palette">
+						<div class="token token--brand-background">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">brand.background</span>
+							<span class="token__value">light #2E3440<br>dark #2E3440</span>
+							<code class="token__value">--color-brand-background</code>
+						</div>
+						<div class="token token--brand-elevated">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">brand.elevated</span>
+							<span class="token__value">light #3B4252<br>dark #3B4252</span>
+							<code class="token__value">--color-brand-elevated</code>
+						</div>
+						<div class="token token--brand-text">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">brand.text</span>
+							<span class="token__value">light #ECEFF4<br>dark #ECEFF4</span>
+							<code class="token__value">--color-brand-text</code>
+						</div>
+						<div class="token token--brand-muted">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">brand.muted</span>
+							<span class="token__value">light #D8DEE9<br>dark #D8DEE9</span>
+							<code class="token__value">--color-brand-muted</code>
+						</div>
+						<div class="token token--brand-border">
+							<div class="token__pair">
+								<div class="token__swatch token__light"></div>
+								<div class="token__swatch token__dark"></div>
+							</div>
+							<span class="token__name">brand.border</span>
+							<span class="token__value">light #5E81AC<br>dark #5E81AC</span>
+							<code class="token__value">--color-brand-border</code>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">colors.product</h3>
+					<div class="token__palette">
+						<div class="token token--product-sale">
+							<div class="token__swatch"></div>
+							<span class="token__name">colors.product.sale</span>
+							<span class="token__value">#FF6B1A</span>
+							<code class="token__value">--color-product-sale</code>
+						</div>
+						<div class="token token--product-new">
+							<div class="token__swatch"></div>
+							<span class="token__name">colors.product.new</span>
+							<span class="token__value">#187148</span>
+							<code class="token__value">--color-product-new</code>
+						</div>
+						<div class="token token--product-hit">
+							<div class="token__swatch"></div>
+							<span class="token__name">colors.product.hit</span>
+							<span class="token__value">#2E3440</span>
+							<code class="token__value">--color-product-hit</code>
+						</div>
+						<div class="token token--product-out-of-stock">
+							<div class="token__swatch"></div>
+							<span class="token__name">colors.product.outOfStock</span>
+							<span class="token__value">#515D70</span>
+							<code class="token__value">--color-product-out-of-stock</code>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="typography">
+					<h2 class="ds-section__heading">Типографика</h2>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.fonts.primary · &quot;Golos Text&quot;, &quot;Segoe UI&quot;, Arial, sans-serif</h3>
+						<p class="token__specimen token--font-primary">Снегоходы, экипировка и запчасти. Aa Бб 0123456789</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.fonts.accent · &quot;Roboto Condensed&quot;, &quot;Arial Narrow&quot;, Arial, sans-serif</h3>
+						<p class="token__specimen token--font-accent">Снегоходы, экипировка и запчасти. Aa Бб 0123456789</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.fonts.secondary · &quot;Golos Text&quot;, &quot;Segoe UI&quot;, Arial, sans-serif</h3>
+						<p class="token__specimen token--font-secondary">Снегоходы, экипировка и запчасти. Aa Бб 0123456789</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.sizes.xs · 0.75rem · --text-xs</h3>
+						<p class="token__specimen token--size-xs">По свежему снегу</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.sizes.sm · 0.875rem · --text-sm</h3>
+						<p class="token__specimen token--size-sm">По свежему снегу</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.sizes.base · 1rem · --text-base</h3>
+						<p class="token__specimen token--size-base">По свежему снегу</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.sizes.lg · 1.125rem · --text-lg</h3>
+						<p class="token__specimen token--size-lg">По свежему снегу</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.sizes.xl · 1.25rem · --text-xl</h3>
+						<p class="token__specimen token--size-xl">По свежему снегу</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.sizes.2xl · 1.5rem · --text-2xl</h3>
+						<p class="token__specimen token--size-2xl">По свежему снегу</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.sizes.3xl · 2rem · --text-3xl</h3>
+						<p class="token__specimen token--size-3xl">По свежему снегу</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.sizes.4xl · 3rem · --text-4xl</h3>
+						<p class="token__specimen token--size-4xl">По свежему снегу</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.sizes.display · 4.5rem · --text-display</h3>
+						<p class="token__specimen token--size-display">По свежему снегу</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.weights.regular · 400 · --weight-regular</h3>
+						<p class="token--weight-regular">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.weights.medium · 500 · --weight-medium</h3>
+						<p class="token--weight-medium">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.weights.semibold · 600 · --weight-semibold</h3>
+						<p class="token--weight-semibold">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.weights.bold · 700 · --weight-bold</h3>
+						<p class="token--weight-bold">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.weights.extrabold · 800 · --weight-extrabold</h3>
+						<p class="token--weight-extrabold">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.lineHeights.tight · 1.05 · --leading-tight</h3>
+						<p class="token--leading-tight">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.lineHeights.heading · 1.2 · --leading-heading</h3>
+						<p class="token--leading-heading">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.lineHeights.normal · 1.5 · --leading-normal</h3>
+						<p class="token--leading-normal">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.lineHeights.relaxed · 1.65 · --leading-relaxed</h3>
+						<p class="token--leading-relaxed">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.letterSpacing.tight · -0.025em · --tracking-tight</h3>
+						<p class="token--tracking-tight">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.letterSpacing.normal · 0 · --tracking-normal</h3>
+						<p class="token--tracking-normal">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">typography.letterSpacing.wide · 0.08em · --tracking-wide</h3>
+						<p class="token--tracking-wide">Подберите снаряжение для своего маршрута.<br>Заголовки, характеристики и навигация.</p>
+					</div>
+				</section>
+				<section class="ds-section" id="spacing">
+					<h2 class="ds-section__heading">Отступы</h2>
+					<div class="token__scale">
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.0</code>
+								<span class="token__value">0 · --space-0</span>
+							</div>
+							<div class="token__bar token--space-0"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.1</code>
+								<span class="token__value">0.25rem · --space-1</span>
+							</div>
+							<div class="token__bar token--space-1"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.2</code>
+								<span class="token__value">0.5rem · --space-2</span>
+							</div>
+							<div class="token__bar token--space-2"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.3</code>
+								<span class="token__value">0.75rem · --space-3</span>
+							</div>
+							<div class="token__bar token--space-3"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.4</code>
+								<span class="token__value">1rem · --space-4</span>
+							</div>
+							<div class="token__bar token--space-4"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.5</code>
+								<span class="token__value">1.25rem · --space-5</span>
+							</div>
+							<div class="token__bar token--space-5"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.6</code>
+								<span class="token__value">1.5rem · --space-6</span>
+							</div>
+							<div class="token__bar token--space-6"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.8</code>
+								<span class="token__value">2rem · --space-8</span>
+							</div>
+							<div class="token__bar token--space-8"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.10</code>
+								<span class="token__value">2.5rem · --space-10</span>
+							</div>
+							<div class="token__bar token--space-10"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.12</code>
+								<span class="token__value">3rem · --space-12</span>
+							</div>
+							<div class="token__bar token--space-12"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.16</code>
+								<span class="token__value">4rem · --space-16</span>
+							</div>
+							<div class="token__bar token--space-16"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.20</code>
+								<span class="token__value">5rem · --space-20</span>
+							</div>
+							<div class="token__bar token--space-20"></div>
+						</div>
+						<div class="token__scale-row">
+							<div>
+								<code>spacing.24</code>
+								<span class="token__value">6rem · --space-24</span>
+							</div>
+							<div class="token__bar token--space-24"></div>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="borderRadius">
+					<h2 class="ds-section__heading">Радиусы</h2>
+					<div class="token__palette">
+						<div class="token">
+							<div class="token__shape token--radius-none"></div>
+							<span class="token__name">borderRadius.none</span>
+							<span class="token__value">0</span>
+							<code class="token__value">--radius-none</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-sm"></div>
+							<span class="token__name">borderRadius.sm</span>
+							<span class="token__value">6px</span>
+							<code class="token__value">--radius-sm</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-md"></div>
+							<span class="token__name">borderRadius.md</span>
+							<span class="token__value">10px</span>
+							<code class="token__value">--radius-md</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-lg"></div>
+							<span class="token__name">borderRadius.lg</span>
+							<span class="token__value">14px</span>
+							<code class="token__value">--radius-lg</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-xl"></div>
+							<span class="token__name">borderRadius.xl</span>
+							<span class="token__value">16px</span>
+							<code class="token__value">--radius-xl</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-2xl"></div>
+							<span class="token__name">borderRadius.2xl</span>
+							<span class="token__value">24px</span>
+							<code class="token__value">--radius-2xl</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-full"></div>
+							<span class="token__name">borderRadius.full</span>
+							<span class="token__value">9999px</span>
+							<code class="token__value">--radius-full</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-button"></div>
+							<span class="token__name">borderRadius.button</span>
+							<span class="token__value">9999px</span>
+							<code class="token__value">--radius-button</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-card"></div>
+							<span class="token__name">borderRadius.card</span>
+							<span class="token__value">14px</span>
+							<code class="token__value">--radius-card</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-badge"></div>
+							<span class="token__name">borderRadius.badge</span>
+							<span class="token__value">6px</span>
+							<code class="token__value">--radius-badge</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-input"></div>
+							<span class="token__name">borderRadius.input</span>
+							<span class="token__value">10px</span>
+							<code class="token__value">--radius-input</code>
+						</div>
+						<div class="token">
+							<div class="token__shape token--radius-image"></div>
+							<span class="token__name">borderRadius.image</span>
+							<span class="token__value">10px</span>
+							<code class="token__value">--radius-image</code>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="shadows">
+					<h2 class="ds-section__heading">Тени</h2>
+					<div class="token__palette">
+						<div class="token">
+							<div class="token__shadow token--shadow-xs"></div>
+							<span class="token__name">shadows.xs</span>
+							<span class="token__value">0 1px 2px rgb(46 52 64 / 0.04)</span>
+							<code class="token__value">--shadow-xs</code>
+						</div>
+						<div class="token">
+							<div class="token__shadow token--shadow-sm"></div>
+							<span class="token__name">shadows.sm</span>
+							<span class="token__value">0 2px 8px rgb(46 52 64 / 0.06)</span>
+							<code class="token__value">--shadow-sm</code>
+						</div>
+						<div class="token">
+							<div class="token__shadow token--shadow-md"></div>
+							<span class="token__name">shadows.md</span>
+							<span class="token__value">0 6px 20px rgb(46 52 64 / 0.08)</span>
+							<code class="token__value">--shadow-md</code>
+						</div>
+						<div class="token">
+							<div class="token__shadow token--shadow-lg"></div>
+							<span class="token__name">shadows.lg</span>
+							<span class="token__value">0 12px 32px rgb(46 52 64 / 0.10)</span>
+							<code class="token__value">--shadow-lg</code>
+						</div>
+						<div class="token">
+							<div class="token__shadow token--shadow-xl"></div>
+							<span class="token__name">shadows.xl</span>
+							<span class="token__value">0 20px 48px rgb(46 52 64 / 0.14)</span>
+							<code class="token__value">--shadow-xl</code>
+						</div>
+						<div class="token">
+							<div class="token__shadow token--shadow-card"></div>
+							<span class="token__name">shadows.card</span>
+							<span class="token__value">0 4px 16px rgb(46 52 64 / 0.08)</span>
+							<code class="token__value">--shadow-card</code>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="transitions">
+					<h2 class="ds-section__heading">Переходы</h2>
+					<p class="ds-section__description">При сокращении движения анимация отключена.</p>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">transitions.fast · 120ms ease-out · --transition-fast</h3>
+						<button class="token__transition token--transition-fast" type="button">Наведите или перейдите клавишей Tab</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">transitions.normal · 180ms ease-out · --transition-normal</h3>
+						<button class="token__transition token--transition-normal" type="button">Наведите или перейдите клавишей Tab</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">transitions.slow · 240ms ease-out · --transition-slow</h3>
+						<button class="token__transition token--transition-slow" type="button">Наведите или перейдите клавишей Tab</button>
+					</div>
+				</section>
+			</main>
+		</div>
+		<script type="module" src="../../assets/js/main.js"></script>
+	</body>
+</html>

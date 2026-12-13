@@ -1,0 +1,18 @@
+.category-tile {
+	max-width: 300px;
+	display: grid;
+	gap: var(--space-3);
+	background: var(--color-surface);
+	padding: var(--space-4);
+	border-radius: var(--radius-2xl);
+	border: var(--border-width) solid var(--color-border);
+}
+
+.category-tile--hover {
+	border-color: var(--color-text-muted);
+}
+
+.category-tile--focus {
+	outline: var(--focus-width) solid var(--color-focus);
+	outline-offset: var(--focus-width);
+}

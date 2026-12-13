@@ -1,0 +1,16 @@
+.auth-form {
+	display: grid;
+	gap: var(--space-5);
+	width: 100%;
+	max-width: 420px;
+}
+
+.auth-form__title {
+	margin-bottom: var(--space-2);
+}
+
+.auth-form__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+}

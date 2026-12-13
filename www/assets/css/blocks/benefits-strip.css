@@ -1,0 +1,21 @@
+.benefits-strip {
+	display: grid;
+	gap: var(--space-5);
+	border-block: var(--border-width) solid var(--color-border);
+	padding-block: var(--space-6);
+}
+
+.benefits-strip__items {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--space-3);
+}
+
+.benefits-strip__item-description, .benefits-strip__items .nav__link {
+	grid-column: 2;
+}
+
+.benefits-strip__item-title {
+	font-size: var(--text-lg);
+	margin: 0;
+}

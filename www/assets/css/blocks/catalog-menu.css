@@ -1,0 +1,12 @@
+.catalog-menu {
+	display: grid;
+	gap: var(--space-4);
+	padding: var(--space-5);
+	background: var(--color-surface);
+	border: var(--border-width) solid var(--color-border);
+	border-radius: var(--radius-xl);
+}
+
+.catalog-menu--mobile-drawer {
+	max-width: 360px;
+}

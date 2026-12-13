@@ -1,0 +1,22 @@
+.promotion-banner {
+	display: grid;
+	gap: var(--space-4);
+	padding: var(--space-8);
+	border-radius: var(--radius-xl);
+	background: var(--color-brand-background);
+	color: var(--color-brand-text);
+	@media (max-width: 599px) {
+		padding: var(--space-4);
+	}
+}
+
+.promotion-banner__title {
+	font-family: var(--font-accent);
+	font-style: italic;
+	font-size: var(--text-3xl);
+	font-weight: var(--weight-extrabold);
+}
+
+.promotion-banner__conditions {
+	color: var(--color-brand-muted);
+}

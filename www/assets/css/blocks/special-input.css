@@ -1,0 +1,75 @@
+.special-input {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.special-input__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.special-input__counter {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	width: max-content;
+	max-width: 100%;
+}
+
+.special-input__number {
+	width: var(--space-20);
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.special-input__dropzone {
+	display: grid;
+	grid-template-columns: minmax(0,1fr);
+	min-width: 0;
+	gap: var(--space-3);
+	padding: var(--space-6);
+	border: var(--border-width) dashed var(--color-border-strong);
+	border-radius: var(--radius-input);
+}
+
+.special-input__dropzone input {
+	width: 100%;
+	min-width: 0;
+}
+
+.special-input__options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.special-input__option {
+	min-width: var(--control-hit);
+	min-height: var(--control-hit);
+	display: grid;
+	place-items: center;
+	padding: var(--space-2);
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+	border: var(--border-width) solid var(--color-border-strong);
+	border-radius: var(--radius-input);
+}
+
+.special-input__option[aria-pressed="true"] {
+	border-color: var(--color-focus);
+	outline: var(--focus-width) solid var(--color-focus);
+	outline-offset: var(--focus-width);
+}
+
+.special-input__dot {
+	width: var(--space-6);
+	height: var(--space-6);
+	border-radius: var(--radius-full);
+	background: var(--color-brand-background);
+	border: var(--border-width) solid var(--color-border-strong);
+}
+
+.special-input__dot--orange {
+	background: var(--color-product-sale);
+}

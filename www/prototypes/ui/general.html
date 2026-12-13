@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Универсальные элементы интерфейса из common-elements.json. Примеры доступны для проверки мышью и клавиатурой.">
+		<title>Общие элементы — Дизайн-система NORDSHIFT</title>
+		<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+		<link rel="stylesheet" href="../../assets/css/main.css">
+	</head>
+	<body data-ds-page>
+		<div class="ds-layout">
+			<aside class="ds-layout__sidebar ds-sidebar" id="ds-sidebar" data-ds-sidebar>
+				<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+				<a class="ds-sidebar__title" href="ui.html">NORDSHIFT<span class="ds-sidebar__subtitle">Дизайн-система</span></a>
+				<button class="ds-sidebar__toggle" type="button" aria-expanded="true" aria-controls="ds-sidebar-panel" data-ds-toggle>Разделы</button>
+				<div class="ds-sidebar__panel" id="ds-sidebar-panel">
+					<nav class="ds-sidebar__group" aria-label="Страницы дизайн-системы">
+						<a class="ds-sidebar__link" href="ui.html">Токены</a>
+						<a class="ds-sidebar__link ds-sidebar__link--active" href="general.html" aria-current="page">Общие элементы</a>
+						<a class="ds-sidebar__link" href="app-components.html">Компоненты приложения</a>
+					</nav>
+					<nav class="ds-sidebar__group" aria-label="Разделы страницы">
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#typography" data-ds-anchor>Типографика</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#buttons" data-ds-anchor>Кнопки</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#form-elements" data-ds-anchor>Поля ввода</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#special-inputs" data-ds-anchor>Специальные элементы форм</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#badges-chips" data-ds-anchor>Бейджи и чипы</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#icons" data-ds-anchor>Иконки</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#divider" data-ds-anchor>Разделители</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#avatar" data-ds-anchor>Аватары</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#tooltip" data-ds-anchor>Тултипы</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#modal" data-ds-anchor>Модальные окна</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#notification" data-ds-anchor>Уведомления</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#pagination" data-ds-anchor>Пагинация</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#breadcrumbs" data-ds-anchor>Навигация</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#tabs" data-ds-anchor>Табы</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#accordion" data-ds-anchor>Аккордеон</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#skeleton" data-ds-anchor>Скелетоны</a>
+						<a class="ds-sidebar__link ds-sidebar__link--sub" href="#auth-forms" data-ds-anchor>Формы авторизации</a>
+					</nav>
+				</div>
+			</aside>
+			<main class="ds-layout__main" id="main-content">
+				<header class="ds-intro">
+					<div class="ds-intro__head">
+						<h1 class="ds-intro__title">Общие элементы</h1>
+						<button class="btn btn--secondary " type="button" data-ds-theme aria-pressed="false">Тёмная тема</button>
+					</div>
+					<p class="ds-intro__description">Универсальные элементы интерфейса из common-elements.json. Примеры доступны для проверки мышью и клавиатурой.</p>
+				</header>
+				<section class="ds-section" id="typography">
+					<h2 class="ds-section__heading">Типографика</h2>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">headings.levels.h1</h3>
+						<p class="type-sample type-sample--h1">Снаряжение для зимних маршрутов</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">headings.levels.h2</h3>
+						<p class="type-sample type-sample--h2">Снаряжение для зимних маршрутов</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">headings.levels.h3</h3>
+						<p class="type-sample type-sample--h3">Снаряжение для зимних маршрутов</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">headings.levels.h4</h3>
+						<p class="type-sample type-sample--h4">Снаряжение для зимних маршрутов</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">text.variants.body</h3>
+						<p class="type-sample type-sample--body">Подберите размер и проверьте характеристики перед покупкой.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">text.variants.lead</h3>
+						<p class="type-sample type-sample--lead">Подберите размер и проверьте характеристики перед покупкой.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">text.variants.small</h3>
+						<p class="type-sample type-sample--small">Подберите размер и проверьте характеристики перед покупкой.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">text.variants.muted</h3>
+						<p class="type-sample type-sample--muted">Подберите размер и проверьте характеристики перед покупкой.</p>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">text.variants.link</h3>
+						<a href="#buttons">Подобрать экипировку</a>
+					</div>
+				</section>
+				<section class="ds-section" id="buttons">
+					<h2 class="ds-section__heading">Кнопки</h2>
+					<p class="ds-section__description">Строки состояний показывают default, hover, active, focus, disabled и loading для каждого типа.</p>
+					<h3 class="ds-section__subheading">primary</h3>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">default</h3>
+							<button class="btn btn--primary btn--default" type="button" data-notify="Пример кнопки primary: default"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">hover</h3>
+							<button class="btn btn--primary btn--hover" type="button" data-notify="Пример кнопки primary: hover"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">active</h3>
+							<button class="btn btn--primary btn--active" type="button" data-notify="Пример кнопки primary: active"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">focus</h3>
+							<button class="btn btn--primary btn--focus" type="button" data-notify="Пример кнопки primary: focus"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">disabled</h3>
+							<button class="btn btn--primary btn--disabled" type="button" disabled><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">loading</h3>
+							<button class="btn btn--primary btn--loading" type="button" disabled aria-busy="true"><span class="btn__spinner" aria-hidden="true"></span>Добавляем</button>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">secondary</h3>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">default</h3>
+							<button class="btn btn--secondary btn--default" type="button" data-notify="Пример кнопки secondary: default"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">hover</h3>
+							<button class="btn btn--secondary btn--hover" type="button" data-notify="Пример кнопки secondary: hover"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">active</h3>
+							<button class="btn btn--secondary btn--active" type="button" data-notify="Пример кнопки secondary: active"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">focus</h3>
+							<button class="btn btn--secondary btn--focus" type="button" data-notify="Пример кнопки secondary: focus"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">disabled</h3>
+							<button class="btn btn--secondary btn--disabled" type="button" disabled><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">loading</h3>
+							<button class="btn btn--secondary btn--loading" type="button" disabled aria-busy="true"><span class="btn__spinner" aria-hidden="true"></span>Добавляем</button>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">ghost</h3>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">default</h3>
+							<button class="btn btn--ghost btn--default" type="button" data-notify="Пример кнопки ghost: default"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">hover</h3>
+							<button class="btn btn--ghost btn--hover" type="button" data-notify="Пример кнопки ghost: hover"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">active</h3>
+							<button class="btn btn--ghost btn--active" type="button" data-notify="Пример кнопки ghost: active"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">focus</h3>
+							<button class="btn btn--ghost btn--focus" type="button" data-notify="Пример кнопки ghost: focus"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">disabled</h3>
+							<button class="btn btn--ghost btn--disabled" type="button" disabled><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">loading</h3>
+							<button class="btn btn--ghost btn--loading" type="button" disabled aria-busy="true"><span class="btn__spinner" aria-hidden="true"></span>Добавляем</button>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">danger</h3>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">default</h3>
+							<button class="btn btn--danger btn--default" type="button" data-notify="Пример кнопки danger: default"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">hover</h3>
+							<button class="btn btn--danger btn--hover" type="button" data-notify="Пример кнопки danger: hover"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">active</h3>
+							<button class="btn btn--danger btn--active" type="button" data-notify="Пример кнопки danger: active"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">focus</h3>
+							<button class="btn btn--danger btn--focus" type="button" data-notify="Пример кнопки danger: focus"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">disabled</h3>
+							<button class="btn btn--danger btn--disabled" type="button" disabled><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">loading</h3>
+							<button class="btn btn--danger btn--loading" type="button" disabled aria-busy="true"><span class="btn__spinner" aria-hidden="true"></span>Добавляем</button>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">link</h3>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">default</h3>
+							<button class="btn btn--link btn--default" type="button" data-notify="Пример кнопки link: default"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">hover</h3>
+							<button class="btn btn--link btn--hover" type="button" data-notify="Пример кнопки link: hover"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">active</h3>
+							<button class="btn btn--link btn--active" type="button" data-notify="Пример кнопки link: active"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">focus</h3>
+							<button class="btn btn--link btn--focus" type="button" data-notify="Пример кнопки link: focus"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">disabled</h3>
+							<button class="btn btn--link btn--disabled" type="button" disabled><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> В корзину</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">loading</h3>
+							<button class="btn btn--link btn--loading" type="button" disabled aria-busy="true"><span class="btn__spinner" aria-hidden="true"></span>Добавляем</button>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">Размеры и модификаторы</h3>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">primary / small</h3>
+							<button class="btn btn--primary btn--small" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">primary / medium</h3>
+							<button class="btn btn--primary btn--medium" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">primary / large</h3>
+							<button class="btn btn--primary btn--large" type="button" >Выбрать</button>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">primary / fullWidth</h3>
+						<button class="btn btn--primary btn--full-width" type="button" >Показать товары</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">primary / withIcon</h3>
+						<button class="btn btn--primary btn--with-icon" type="button" ><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>В корзину</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">primary / iconOnly</h3>
+						<button class="btn btn--primary btn--icon-only" type="button" aria-label="Добавить в избранное">
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5Z"/>
+							</svg>
+						</button>
+					</div>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">secondary / small</h3>
+							<button class="btn btn--secondary btn--small" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">secondary / medium</h3>
+							<button class="btn btn--secondary btn--medium" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">secondary / large</h3>
+							<button class="btn btn--secondary btn--large" type="button" >Выбрать</button>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">secondary / fullWidth</h3>
+						<button class="btn btn--secondary btn--full-width" type="button" >Показать товары</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">secondary / withIcon</h3>
+						<button class="btn btn--secondary btn--with-icon" type="button" ><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>В корзину</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">secondary / iconOnly</h3>
+						<button class="btn btn--secondary btn--icon-only" type="button" aria-label="Добавить в избранное">
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5Z"/>
+							</svg>
+						</button>
+					</div>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">ghost / small</h3>
+							<button class="btn btn--ghost btn--small" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">ghost / medium</h3>
+							<button class="btn btn--ghost btn--medium" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">ghost / large</h3>
+							<button class="btn btn--ghost btn--large" type="button" >Выбрать</button>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">ghost / fullWidth</h3>
+						<button class="btn btn--ghost btn--full-width" type="button" >Показать товары</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">ghost / withIcon</h3>
+						<button class="btn btn--ghost btn--with-icon" type="button" ><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>В корзину</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">ghost / iconOnly</h3>
+						<button class="btn btn--ghost btn--icon-only" type="button" aria-label="Добавить в избранное">
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5Z"/>
+							</svg>
+						</button>
+					</div>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">danger / small</h3>
+							<button class="btn btn--danger btn--small" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">danger / medium</h3>
+							<button class="btn btn--danger btn--medium" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">danger / large</h3>
+							<button class="btn btn--danger btn--large" type="button" >Выбрать</button>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">danger / fullWidth</h3>
+						<button class="btn btn--danger btn--full-width" type="button" >Показать товары</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">danger / withIcon</h3>
+						<button class="btn btn--danger btn--with-icon" type="button" ><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>В корзину</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">danger / iconOnly</h3>
+						<button class="btn btn--danger btn--icon-only" type="button" aria-label="Добавить в избранное">
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5Z"/>
+							</svg>
+						</button>
+					</div>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">link / small</h3>
+							<button class="btn btn--link btn--small" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">link / medium</h3>
+							<button class="btn btn--link btn--medium" type="button" >Выбрать</button>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">link / large</h3>
+							<button class="btn btn--link btn--large" type="button" >Выбрать</button>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">link / fullWidth</h3>
+						<button class="btn btn--link btn--full-width" type="button" >Показать товары</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">link / withIcon</h3>
+						<button class="btn btn--link btn--with-icon" type="button" ><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>В корзину</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">link / iconOnly</h3>
+						<button class="btn btn--link btn--icon-only" type="button" aria-label="Добавить в избранное">
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M20.8 4.6a5.3 5.3 0 0 0-7.5 0L12 6l-1.3-1.4a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-8.9a5.3 5.3 0 0 0 0-7.5Z"/>
+							</svg>
+						</button>
+					</div>
+				</section>
+				<section class="ds-section" id="form-elements">
+					<h2 class="ds-section__heading">Поля ввода</h2>
+					<h3 class="ds-section__subheading">text</h3>
+					<div class="ds-section__grid">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">text / default</h3>
+							<div class="field">
+								<label class="field__label" for="field-1">Название</label>
+								<input class="input" type="text" id="field-1" name="field-1" data-part="" autocomplete="off" value="" placeholder="Название">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">text / focus</h3>
+							<div class="field">
+								<label class="field__label" for="field-2">Название</label>
+								<input class="input input--focus" type="text" id="field-2" name="field-2" data-part="" autocomplete="off" value="" placeholder="Название">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">text / filled</h3>
+							<div class="field">
+								<label class="field__label" for="field-3">Название</label>
+								<input class="input" type="text" id="field-3" name="field-3" data-part="" autocomplete="off" value="Снегоход" placeholder="Название">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">text / error</h3>
+							<div class="field">
+								<label class="field__label" for="field-4">Название</label>
+								<input class="input" type="text" id="field-4" name="field-4" data-part="" aria-invalid="true" aria-describedby="field-4-error" autocomplete="off" value="Снегоход" placeholder="Название">
+								<span class="field__error" id="field-4-error" role="alert">Проверьте значение поля «Название».</span>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">text / disabled</h3>
+							<div class="field">
+								<label class="field__label" for="field-5">Название</label>
+								<input class="input" type="text" id="field-5" name="field-5" data-part="" disabled autocomplete="off" value="" placeholder="Название">
+							</div>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">email</h3>
+					<div class="ds-section__grid">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">email / default</h3>
+							<div class="field">
+								<label class="field__label" for="field-6">Email</label>
+								<input class="input" type="email" id="field-6" name="field-6" data-part="" autocomplete="email" value="" placeholder="Email">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">email / focus</h3>
+							<div class="field">
+								<label class="field__label" for="field-7">Email</label>
+								<input class="input input--focus" type="email" id="field-7" name="field-7" data-part="" autocomplete="email" value="" placeholder="Email">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">email / filled</h3>
+							<div class="field">
+								<label class="field__label" for="field-8">Email</label>
+								<input class="input" type="email" id="field-8" name="field-8" data-part="" autocomplete="email" value="demo@example.test" placeholder="Email">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">email / error</h3>
+							<div class="field">
+								<label class="field__label" for="field-9">Email</label>
+								<input class="input" type="email" id="field-9" name="field-9" data-part="" aria-invalid="true" aria-describedby="field-9-error" autocomplete="email" value="demo@example.test" placeholder="Email">
+								<span class="field__error" id="field-9-error" role="alert">Проверьте значение поля «Email».</span>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">email / disabled</h3>
+							<div class="field">
+								<label class="field__label" for="field-10">Email</label>
+								<input class="input" type="email" id="field-10" name="field-10" data-part="" disabled autocomplete="email" value="" placeholder="Email">
+							</div>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">password</h3>
+					<div class="ds-section__grid">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">password / default</h3>
+							<div class="field">
+								<label class="field__label" for="field-11">Пароль</label>
+								<input class="input" type="password" id="field-11" name="field-11" data-part="" autocomplete="current-password" value="" placeholder="Пароль">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">password / focus</h3>
+							<div class="field">
+								<label class="field__label" for="field-12">Пароль</label>
+								<input class="input input--focus" type="password" id="field-12" name="field-12" data-part="" autocomplete="current-password" value="" placeholder="Пароль">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">password / filled</h3>
+							<div class="field">
+								<label class="field__label" for="field-13">Пароль</label>
+								<input class="input" type="password" id="field-13" name="field-13" data-part="" autocomplete="current-password" value="Снегоход" placeholder="Пароль">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">password / error</h3>
+							<div class="field">
+								<label class="field__label" for="field-14">Пароль</label>
+								<input class="input" type="password" id="field-14" name="field-14" data-part="" aria-invalid="true" aria-describedby="field-14-error" autocomplete="current-password" value="Снегоход" placeholder="Пароль">
+								<span class="field__error" id="field-14-error" role="alert">Проверьте значение поля «Пароль».</span>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">password / disabled</h3>
+							<div class="field">
+								<label class="field__label" for="field-15">Пароль</label>
+								<input class="input" type="password" id="field-15" name="field-15" data-part="" disabled autocomplete="current-password" value="" placeholder="Пароль">
+							</div>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">number</h3>
+					<div class="ds-section__grid">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">number / default</h3>
+							<div class="field">
+								<label class="field__label" for="field-16">Количество</label>
+								<input class="input" type="number" id="field-16" name="field-16" data-part="" autocomplete="off" value="" placeholder="Количество">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">number / focus</h3>
+							<div class="field">
+								<label class="field__label" for="field-17">Количество</label>
+								<input class="input input--focus" type="number" id="field-17" name="field-17" data-part="" autocomplete="off" value="" placeholder="Количество">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">number / filled</h3>
+							<div class="field">
+								<label class="field__label" for="field-18">Количество</label>
+								<input class="input" type="number" id="field-18" name="field-18" data-part="" autocomplete="off" value="4" placeholder="Количество">
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">number / error</h3>
+							<div class="field">
+								<label class="field__label" for="field-19">Количество</label>
+								<input class="input" type="number" id="field-19" name="field-19" data-part="" aria-invalid="true" aria-describedby="field-19-error" autocomplete="off" value="4" placeholder="Количество">
+								<span class="field__error" id="field-19-error" role="alert">Проверьте значение поля «Количество».</span>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">number / disabled</h3>
+							<div class="field">
+								<label class="field__label" for="field-20">Количество</label>
+								<input class="input" type="number" id="field-20" name="field-20" data-part="" disabled autocomplete="off" value="" placeholder="Количество">
+							</div>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">textarea</h3>
+					<div class="ds-section__grid">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">textarea / default</h3>
+							<div class="field">
+								<label class="field__label" for="field-21">Комментарий</label>
+								<textarea class="input" id="field-21" name="field-21" data-part="" rows="3"></textarea>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">textarea / focus</h3>
+							<div class="field">
+								<label class="field__label" for="field-22">Комментарий</label>
+								<textarea class="input input--focus" id="field-22" name="field-22" data-part="" rows="3"></textarea>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">textarea / filled</h3>
+							<div class="field">
+								<label class="field__label" for="field-23">Комментарий</label>
+								<textarea class="input" id="field-23" name="field-23" data-part="" rows="3">Снегоход</textarea>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">textarea / error</h3>
+							<div class="field">
+								<label class="field__label" for="field-24">Комментарий</label>
+								<textarea class="input" id="field-24" name="field-24" data-part="" aria-invalid="true" aria-describedby="field-24-error" rows="3">Снегоход</textarea>
+								<span class="field__error" id="field-24-error" role="alert">Проверьте значение поля «Комментарий».</span>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">textarea / disabled</h3>
+							<div class="field">
+								<label class="field__label" for="field-25">Комментарий</label>
+								<textarea class="input" id="field-25" name="field-25" data-part="" disabled rows="3"></textarea>
+							</div>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">select.basic</h3>
+						<div class="field">
+							<label class="field__label" for="field-26">Производитель</label>
+							<input class="input" type="basic" id="field-26" name="field-26" data-part="" autocomplete="off" value="" placeholder="Производитель">
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">select.search_suggestion</h3>
+						<div class="field">
+							<label class="field__label" for="field-27">Производитель</label>
+							<input class="input" id="field-27" name="field-27" data-part="" list="field-27-list" autocomplete="off" value="">
+							<datalist id="field-27-list">
+								<option value="BRP"></option>
+								<option value="Yamaha"></option>
+								<option value="Stels"></option>
+							</datalist>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">select.multi_select</h3>
+						<div class="field">
+							<label class="field__label" for="field-28">Производитель</label>
+							<select class="input" id="field-28" name="field-28" data-part="" multiple>
+								<option>Выберите бренд</option>
+								<option>BRP</option>
+								<option>Yamaha</option>
+								<option>Stels</option>
+							</select>
+						</div>
+					</div>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">controls.checkbox</h3>
+							<div class="field">
+								<label class="field__control" for="control-29"><input id="control-29" name="control-29" type="checkbox" checked data-part="">Есть в наличии</label>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">controls.radio</h3>
+							<div class="field">
+								<label class="field__control" for="control-30"><input id="control-30" name="control-30" type="radio" checked data-part="">Самовывоз</label>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">controls.toggle</h3>
+							<div class="field">
+								<label class="field__control" for="control-31"><input id="control-31" name="control-31" type="checkbox" class="field__toggle" role="switch" checked data-part="">Уведомлять о поступлении</label>
+							</div>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">sliders.single_range</h3>
+						<div class="field">
+							<label for="range-32">Цена до, тыс. ₽</label>
+							<input class="field__range" id="range-32" type="range" min="0" max="1000" value="400">
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">sliders.double_range</h3>
+						<div class="field" data-range-pair>
+							<label for="range-33">Цена от, тыс. ₽</label>
+							<input class="field__range" id="range-33" type="range" min="0" max="1000" value="200">
+							<label for="range-34">Цена до, тыс. ₽</label>
+							<input class="field__range" id="range-34" type="range" min="0" max="1000" value="800">
+							<output for="range-33 range-34">200–800 тыс. ₽</output>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="special-inputs">
+					<h2 class="ds-section__heading">Специальные элементы форм</h2>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">special.tags_input</h3>
+						<div class="special-input">
+							<label for="tags-35">Бренды — введите название и нажмите Enter</label>
+							<div class="special-input__tags">
+								<span class="chip">BRP</span>
+							</div>
+							<input class="input" id="tags-35" data-tags-input autocomplete="off">
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">special.counter_input</h3>
+						<div class="special-input" data-part="quantity">
+							<label for="quantity-36">Количество</label>
+							<div class="special-input__counter" data-counter>
+								<button class="btn btn--secondary btn--icon" type="button" data-counter-step="-1" aria-label="Уменьшить количество">
+									<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+										<path d="M5 12h14"/>
+									</svg>
+								</button>
+								<input class="input special-input__number" type="number" min="1" max="9" value="1" id="quantity-36">
+								<button class="btn btn--secondary btn--icon" type="button" data-counter-step="1" aria-label="Увеличить количество">
+									<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+										<path d="M12 5v14M5 12h14"/>
+									</svg>
+								</button>
+							</div>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">special.file_dropzone</h3>
+						<div class="special-input__dropzone">
+							<label for="file-37">Добавьте фото товара или перетащите файл в поле</label>
+							<input id="file-37" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+							<p class="field__hint">Демонстрация выбора файла. Файл остаётся на вашем устройстве.</p>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">special.color_picker_dots</h3>
+						<div class="special-input__options" data-options>
+							<button class="btn btn--secondary special-input__option" type="button" aria-label="Графит" aria-pressed="true" data-press>
+								<span class="special-input__dot"></span>
+							</button>
+							<button class="btn btn--secondary special-input__option" type="button" aria-label="Сигнальный оранжевый" aria-pressed="false" data-press>
+								<span class="special-input__dot special-input__dot--orange"></span>
+							</button>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">special.size_badges</h3>
+						<div class="special-input__options" data-options>
+							<button class="btn btn--secondary special-input__option" type="button" aria-pressed="false" data-press >S</button>
+							<button class="btn btn--secondary special-input__option" type="button" aria-pressed="false" data-press >M</button>
+							<button class="btn btn--secondary special-input__option" type="button" aria-pressed="false" data-press >L</button>
+							<button class="btn btn--secondary special-input__option" type="button" aria-pressed="false" data-press disabled>XL</button>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="badges-chips">
+					<h2 class="ds-section__heading">Бейджи и чипы</h2>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">badge.sm</h3>
+							<span class="badge badge--sm">Демо-статус</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">badge.md</h3>
+							<span class="badge badge--md">Демо-статус</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">badge.lg</h3>
+							<span class="badge badge--lg">Демо-статус</span>
+						</div>
+					</div>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">chip.default</h3>
+							<span class="chip">BRP</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">chip.removable</h3>
+							<span class="chip" data-chip>BRP<button class="chip__remove" type="button" aria-label="Убрать фильтр BRP" data-chip-remove><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></span>
+						</div>
+					</div>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">counter_badge.default</h3>
+							<span class="badge badge--counter" aria-label="2 товара">2</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">counter_badge.dot</h3>
+							<span class="badge badge--dot" role="img" aria-label="Есть новые уведомления"></span>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="icons">
+					<h2 class="ds-section__heading">Иконки</h2>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">icons.sizes.xs</h3>
+							<svg class="icon icon--xs" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="10.5" cy="10.5" r="6.5"/>
+								<path d="m16 16 4 4"/>
+							</svg>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">icons.sizes.sm</h3>
+							<svg class="icon icon--sm" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="10.5" cy="10.5" r="6.5"/>
+								<path d="m16 16 4 4"/>
+							</svg>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">icons.sizes.md</h3>
+							<svg class="icon icon--md" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="10.5" cy="10.5" r="6.5"/>
+								<path d="m16 16 4 4"/>
+							</svg>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">icons.sizes.lg</h3>
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="10.5" cy="10.5" r="6.5"/>
+								<path d="m16 16 4 4"/>
+							</svg>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">icons.sizes.xl</h3>
+							<svg class="icon icon--xl" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="10.5" cy="10.5" r="6.5"/>
+								<path d="m16 16 4 4"/>
+							</svg>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="divider">
+					<h2 class="ds-section__heading">Разделители</h2>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">horizontal</h3>
+						<hr class="divider">
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">vertical</h3>
+						<div class="ds-section__row">
+							<span>Техника</span>
+							<span class="divider divider--vertical" aria-hidden="true"></span>
+							<span>Экипировка</span>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">with_label</h3>
+						<div class="divider divider--with-label">или</div>
+					</div>
+				</section>
+				<section class="ds-section" id="avatar">
+					<h2 class="ds-section__heading">Аватары</h2>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">image / xs</h3>
+							<span class="avatar avatar--xs" role="img" aria-label="image">
+								<img class="avatar__image" src="../../assets/img/avatar-placeholder.svg" width="80" height="80" alt="Условное изображение пользователя" loading="lazy">
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">image / sm</h3>
+							<span class="avatar avatar--sm" role="img" aria-label="image">
+								<img class="avatar__image" src="../../assets/img/avatar-placeholder.svg" width="80" height="80" alt="Условное изображение пользователя" loading="lazy">
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">image / md</h3>
+							<span class="avatar avatar--md" role="img" aria-label="image">
+								<img class="avatar__image" src="../../assets/img/avatar-placeholder.svg" width="80" height="80" alt="Условное изображение пользователя" loading="lazy">
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">image / lg</h3>
+							<span class="avatar avatar--lg" role="img" aria-label="image">
+								<img class="avatar__image" src="../../assets/img/avatar-placeholder.svg" width="80" height="80" alt="Условное изображение пользователя" loading="lazy">
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">image / xl</h3>
+							<span class="avatar avatar--xl" role="img" aria-label="image">
+								<img class="avatar__image" src="../../assets/img/avatar-placeholder.svg" width="80" height="80" alt="Условное изображение пользователя" loading="lazy">
+							</span>
+						</div>
+					</div>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">initials / xs</h3>
+							<span class="avatar avatar--xs" role="img" aria-label="initials">ДП</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">initials / sm</h3>
+							<span class="avatar avatar--sm" role="img" aria-label="initials">ДП</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">initials / md</h3>
+							<span class="avatar avatar--md" role="img" aria-label="initials">ДП</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">initials / lg</h3>
+							<span class="avatar avatar--lg" role="img" aria-label="initials">ДП</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">initials / xl</h3>
+							<span class="avatar avatar--xl" role="img" aria-label="initials">ДП</span>
+						</div>
+					</div>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">placeholder / xs</h3>
+							<span class="avatar avatar--xs" role="img" aria-label="placeholder">
+								<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="7" r="4"/>
+									<path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+								</svg>
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">placeholder / sm</h3>
+							<span class="avatar avatar--sm" role="img" aria-label="placeholder">
+								<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="7" r="4"/>
+									<path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+								</svg>
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">placeholder / md</h3>
+							<span class="avatar avatar--md" role="img" aria-label="placeholder">
+								<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="7" r="4"/>
+									<path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+								</svg>
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">placeholder / lg</h3>
+							<span class="avatar avatar--lg" role="img" aria-label="placeholder">
+								<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="7" r="4"/>
+									<path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+								</svg>
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">placeholder / xl</h3>
+							<span class="avatar avatar--xl" role="img" aria-label="placeholder">
+								<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="7" r="4"/>
+									<path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+								</svg>
+							</span>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="tooltip">
+					<h2 class="ds-section__heading">Тултипы</h2>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">tooltip.top</h3>
+							<span class="tooltip tooltip--top">
+								<button class="btn btn--secondary " type="button" aria-describedby="tooltip-38">top</button>
+								<span class="tooltip__content" role="tooltip" id="tooltip-38">Добавить в сравнение</span>
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">tooltip.right</h3>
+							<span class="tooltip tooltip--right">
+								<button class="btn btn--secondary " type="button" aria-describedby="tooltip-39">right</button>
+								<span class="tooltip__content" role="tooltip" id="tooltip-39">Добавить в сравнение</span>
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">tooltip.bottom</h3>
+							<span class="tooltip tooltip--bottom">
+								<button class="btn btn--secondary " type="button" aria-describedby="tooltip-40">bottom</button>
+								<span class="tooltip__content" role="tooltip" id="tooltip-40">Добавить в сравнение</span>
+							</span>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">tooltip.left</h3>
+							<span class="tooltip tooltip--left">
+								<button class="btn btn--secondary " type="button" aria-describedby="tooltip-41">left</button>
+								<span class="tooltip__content" role="tooltip" id="tooltip-41">Добавить в сравнение</span>
+							</span>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="modal">
+					<h2 class="ds-section__heading">Модальные окна</h2>
+					<p class="ds-section__description">Нативный dialog: фокус внутри окна, Escape и возврат фокуса после закрытия.</p>
+					<div class="ds-section__row">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">modal.sm</h3>
+							<button class="btn btn--secondary " type="button" data-modal="modal-42">Открыть sm</button>
+							<dialog class="modal modal--sm" id="modal-42" aria-labelledby="modal-title-43" data-dialog>
+								<div class="modal__header" data-part="header">
+									<h3 class="modal__title" id="modal-title-43">Подбор размера</h3>
+									<button class="btn btn--ghost btn--icon" type="button" data-modal-close data-part="close" aria-label="Закрыть окно">
+										<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+											<path d="m6 6 12 12M18 6 6 18"/>
+										</svg>
+									</button>
+								</div>
+								<div class="modal__body" data-part="body">
+									<p>Сверьте мерки с таблицей конкретного производителя перед выбором размера.</p>
+								</div>
+								<div class="modal__footer" data-part="footer">
+									<button class="btn btn--secondary " type="button" data-modal-close>Закрыть</button>
+								</div>
+							</dialog>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">modal.md</h3>
+							<button class="btn btn--secondary " type="button" data-modal="modal-44">Открыть md</button>
+							<dialog class="modal modal--md" id="modal-44" aria-labelledby="modal-title-45" data-dialog>
+								<div class="modal__header" data-part="header">
+									<h3 class="modal__title" id="modal-title-45">Подбор размера</h3>
+									<button class="btn btn--ghost btn--icon" type="button" data-modal-close data-part="close" aria-label="Закрыть окно">
+										<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+											<path d="m6 6 12 12M18 6 6 18"/>
+										</svg>
+									</button>
+								</div>
+								<div class="modal__body" data-part="body">
+									<p>Сверьте мерки с таблицей конкретного производителя перед выбором размера.</p>
+								</div>
+								<div class="modal__footer" data-part="footer">
+									<button class="btn btn--secondary " type="button" data-modal-close>Закрыть</button>
+								</div>
+							</dialog>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">modal.lg</h3>
+							<button class="btn btn--secondary " type="button" data-modal="modal-46">Открыть lg</button>
+							<dialog class="modal modal--lg" id="modal-46" aria-labelledby="modal-title-47" data-dialog>
+								<div class="modal__header" data-part="header">
+									<h3 class="modal__title" id="modal-title-47">Подбор размера</h3>
+									<button class="btn btn--ghost btn--icon" type="button" data-modal-close data-part="close" aria-label="Закрыть окно">
+										<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+											<path d="m6 6 12 12M18 6 6 18"/>
+										</svg>
+									</button>
+								</div>
+								<div class="modal__body" data-part="body">
+									<p>Сверьте мерки с таблицей конкретного производителя перед выбором размера.</p>
+								</div>
+								<div class="modal__footer" data-part="footer">
+									<button class="btn btn--secondary " type="button" data-modal-close>Закрыть</button>
+								</div>
+							</dialog>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">modal.full</h3>
+							<button class="btn btn--secondary " type="button" data-modal="modal-48">Открыть full</button>
+							<dialog class="modal modal--full" id="modal-48" aria-labelledby="modal-title-49" data-dialog>
+								<div class="modal__header" data-part="header">
+									<h3 class="modal__title" id="modal-title-49">Подбор размера</h3>
+									<button class="btn btn--ghost btn--icon" type="button" data-modal-close data-part="close" aria-label="Закрыть окно">
+										<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+											<path d="m6 6 12 12M18 6 6 18"/>
+										</svg>
+									</button>
+								</div>
+								<div class="modal__body" data-part="body">
+									<p>Сверьте мерки с таблицей конкретного производителя перед выбором размера.</p>
+								</div>
+								<div class="modal__footer" data-part="footer">
+									<button class="btn btn--secondary " type="button" data-modal-close>Закрыть</button>
+								</div>
+							</dialog>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="notification">
+					<h2 class="ds-section__heading">Уведомления</h2>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">toast.success</h3>
+						<div class="toast toast--success">
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="12" cy="12" r="9"/>
+								<path d="M12 11v6m0-10v.1"/>
+							</svg>
+							<p>Изменения сохранены.</p>
+						</div>
+						<button class="btn btn--ghost " type="button" data-notify="Изменения сохранены." data-notify-type="success">Показать уведомление</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">toast.warning</h3>
+						<div class="toast toast--warning">
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="12" cy="12" r="9"/>
+								<path d="M12 11v6m0-10v.1"/>
+							</svg>
+							<p>Доставка ещё не рассчитана.</p>
+						</div>
+						<button class="btn btn--ghost " type="button" data-notify="Доставка ещё не рассчитана." data-notify-type="warning">Показать уведомление</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">toast.error</h3>
+						<div class="toast toast--error">
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="12" cy="12" r="9"/>
+								<path d="M12 11v6m0-10v.1"/>
+							</svg>
+							<p>Не удалось сохранить. Повторите попытку.</p>
+						</div>
+						<button class="btn btn--ghost " type="button" data-notify="Не удалось сохранить. Повторите попытку." data-notify-type="error">Показать уведомление</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">toast.info</h3>
+						<div class="toast toast--info">
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="12" cy="12" r="9"/>
+								<path d="M12 11v6m0-10v.1"/>
+							</svg>
+							<p>Выберите модель снегохода.</p>
+						</div>
+						<button class="btn btn--ghost " type="button" data-notify="Выберите модель снегохода." data-notify-type="info">Показать уведомление</button>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">alert.success / dismissible</h3>
+						<div class="alert alert--success" data-dismissible>
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="12" cy="12" r="9"/>
+								<path d="M12 11v6m0-10v.1"/>
+							</svg>
+							<p class="alert__body">Изменения сохранены.</p>
+							<button class="alert__close" type="button" aria-label="Скрыть уведомление" data-dismiss>
+								<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<path d="m6 6 12 12M18 6 6 18"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">alert.warning / dismissible</h3>
+						<div class="alert alert--warning" data-dismissible>
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="12" cy="12" r="9"/>
+								<path d="M12 11v6m0-10v.1"/>
+							</svg>
+							<p class="alert__body">Доставка ещё не рассчитана.</p>
+							<button class="alert__close" type="button" aria-label="Скрыть уведомление" data-dismiss>
+								<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<path d="m6 6 12 12M18 6 6 18"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">alert.error / dismissible</h3>
+						<div class="alert alert--error" data-dismissible>
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="12" cy="12" r="9"/>
+								<path d="M12 11v6m0-10v.1"/>
+							</svg>
+							<p class="alert__body">Не удалось сохранить. Повторите попытку.</p>
+							<button class="alert__close" type="button" aria-label="Скрыть уведомление" data-dismiss>
+								<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<path d="m6 6 12 12M18 6 6 18"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">alert.info / dismissible</h3>
+						<div class="alert alert--info" data-dismissible>
+							<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<circle cx="12" cy="12" r="9"/>
+								<path d="M12 11v6m0-10v.1"/>
+							</svg>
+							<p class="alert__body">Выберите модель снегохода.</p>
+							<button class="alert__close" type="button" aria-label="Скрыть уведомление" data-dismiss>
+								<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<path d="m6 6 12 12M18 6 6 18"/>
+								</svg>
+							</button>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="pagination">
+					<h2 class="ds-section__heading">Пагинация</h2>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">numbered</h3>
+						<nav class="pagination" aria-label="Пример нумерованной пагинации">
+							<span class="pagination__current" aria-current="page">1</span>
+							<a class="pagination__link" href="#pagination" aria-label="Страница 2">2</a>
+							<a class="pagination__link" href="#pagination" aria-label="Страница 3">3</a>
+							<a class="pagination__link" href="#pagination" aria-label="Страница 4">4</a>
+						</nav>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">prev_next</h3>
+						<div class="ds-section__row">
+							<a class="nav__link" href="#pagination" data-part="">Предыдущая</a>
+							<a class="nav__link" href="#pagination" data-part="">Следующая</a>
+						</div>
+					</div>
+					<div class="ds-section__example">
+						<h3 class="ds-section__label">load_more</h3>
+						<button class="btn btn--secondary " type="button" data-part="" data-notify="Демонстрация: Показать ещё. Серверное действие не выполняется.">Показать ещё</button>
+					</div>
+				</section>
+				<section class="ds-section" id="breadcrumbs">
+					<h2 class="ds-section__heading">Навигация</h2>
+					<nav class="nav" aria-label="Хлебные крошки">
+						<a class="nav__link" href="ui.html" data-part="">Главная</a>
+						<svg class="icon icon--sm" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+							<path d="m10 5 7 7-7 7"/>
+						</svg>
+						<a class="nav__link" href="app-components.html#product-card" data-part="">Каталог</a>
+						<svg class="icon icon--sm" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+							<path d="m10 5 7 7-7 7"/>
+						</svg>
+						<span class="nav__current" aria-current="page">Экипировка</span>
+					</nav>
+				</section>
+				<section class="ds-section" id="tabs">
+					<h2 class="ds-section__heading">Табы</h2>
+					<div class="ds-section__stack">
+						<div class="tabs tabs--underline tabs--sm" data-tabs>
+							<span class="ds-section__label">underline / sm / withIcons=false</span>
+							<div class="tabs__list" role="tablist" aria-label="Пример разделов товара">
+								<button class="tabs__tab tabs__tab--active" id="tab-50" type="button" role="tab" aria-selected="true" aria-controls="panel-52" tabindex="0">Характеристики</button>
+								<button class="tabs__tab" id="tab-51" type="button" role="tab" aria-selected="false" aria-controls="panel-53" tabindex="-1">Наличие</button>
+							</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-52" aria-labelledby="tab-50" tabindex="0">Характеристики зависят от выбранной модели.</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-53" aria-labelledby="tab-51" tabindex="0" hidden>Наличие уточняется для выбранного размера.</div>
+						</div>
+						<div class="tabs tabs--underline tabs--sm" data-tabs>
+							<span class="ds-section__label">underline / sm / withIcons=true</span>
+							<div class="tabs__list" role="tablist" aria-label="Пример разделов товара">
+								<button class="tabs__tab tabs__tab--active" id="tab-54" type="button" role="tab" aria-selected="true" aria-controls="panel-56" tabindex="0"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>Характеристики</button>
+								<button class="tabs__tab" id="tab-55" type="button" role="tab" aria-selected="false" aria-controls="panel-57" tabindex="-1"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>Наличие</button>
+							</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-56" aria-labelledby="tab-54" tabindex="0">Характеристики зависят от выбранной модели.</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-57" aria-labelledby="tab-55" tabindex="0" hidden>Наличие уточняется для выбранного размера.</div>
+						</div>
+						<div class="tabs tabs--underline tabs--md" data-tabs>
+							<span class="ds-section__label">underline / md / withIcons=false</span>
+							<div class="tabs__list" role="tablist" aria-label="Пример разделов товара">
+								<button class="tabs__tab tabs__tab--active" id="tab-58" type="button" role="tab" aria-selected="true" aria-controls="panel-60" tabindex="0">Характеристики</button>
+								<button class="tabs__tab" id="tab-59" type="button" role="tab" aria-selected="false" aria-controls="panel-61" tabindex="-1">Наличие</button>
+							</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-60" aria-labelledby="tab-58" tabindex="0">Характеристики зависят от выбранной модели.</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-61" aria-labelledby="tab-59" tabindex="0" hidden>Наличие уточняется для выбранного размера.</div>
+						</div>
+						<div class="tabs tabs--underline tabs--md" data-tabs>
+							<span class="ds-section__label">underline / md / withIcons=true</span>
+							<div class="tabs__list" role="tablist" aria-label="Пример разделов товара">
+								<button class="tabs__tab tabs__tab--active" id="tab-62" type="button" role="tab" aria-selected="true" aria-controls="panel-64" tabindex="0"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>Характеристики</button>
+								<button class="tabs__tab" id="tab-63" type="button" role="tab" aria-selected="false" aria-controls="panel-65" tabindex="-1"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>Наличие</button>
+							</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-64" aria-labelledby="tab-62" tabindex="0">Характеристики зависят от выбранной модели.</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-65" aria-labelledby="tab-63" tabindex="0" hidden>Наличие уточняется для выбранного размера.</div>
+						</div>
+						<div class="tabs tabs--pills tabs--sm" data-tabs>
+							<span class="ds-section__label">pills / sm / withIcons=false</span>
+							<div class="tabs__list" role="tablist" aria-label="Пример разделов товара">
+								<button class="tabs__tab tabs__tab--active" id="tab-66" type="button" role="tab" aria-selected="true" aria-controls="panel-68" tabindex="0">Характеристики</button>
+								<button class="tabs__tab" id="tab-67" type="button" role="tab" aria-selected="false" aria-controls="panel-69" tabindex="-1">Наличие</button>
+							</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-68" aria-labelledby="tab-66" tabindex="0">Характеристики зависят от выбранной модели.</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-69" aria-labelledby="tab-67" tabindex="0" hidden>Наличие уточняется для выбранного размера.</div>
+						</div>
+						<div class="tabs tabs--pills tabs--sm" data-tabs>
+							<span class="ds-section__label">pills / sm / withIcons=true</span>
+							<div class="tabs__list" role="tablist" aria-label="Пример разделов товара">
+								<button class="tabs__tab tabs__tab--active" id="tab-70" type="button" role="tab" aria-selected="true" aria-controls="panel-72" tabindex="0"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>Характеристики</button>
+								<button class="tabs__tab" id="tab-71" type="button" role="tab" aria-selected="false" aria-controls="panel-73" tabindex="-1"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>Наличие</button>
+							</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-72" aria-labelledby="tab-70" tabindex="0">Характеристики зависят от выбранной модели.</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-73" aria-labelledby="tab-71" tabindex="0" hidden>Наличие уточняется для выбранного размера.</div>
+						</div>
+						<div class="tabs tabs--pills tabs--md" data-tabs>
+							<span class="ds-section__label">pills / md / withIcons=false</span>
+							<div class="tabs__list" role="tablist" aria-label="Пример разделов товара">
+								<button class="tabs__tab tabs__tab--active" id="tab-74" type="button" role="tab" aria-selected="true" aria-controls="panel-76" tabindex="0">Характеристики</button>
+								<button class="tabs__tab" id="tab-75" type="button" role="tab" aria-selected="false" aria-controls="panel-77" tabindex="-1">Наличие</button>
+							</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-76" aria-labelledby="tab-74" tabindex="0">Характеристики зависят от выбранной модели.</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-77" aria-labelledby="tab-75" tabindex="0" hidden>Наличие уточняется для выбранного размера.</div>
+						</div>
+						<div class="tabs tabs--pills tabs--md" data-tabs>
+							<span class="ds-section__label">pills / md / withIcons=true</span>
+							<div class="tabs__list" role="tablist" aria-label="Пример разделов товара">
+								<button class="tabs__tab tabs__tab--active" id="tab-78" type="button" role="tab" aria-selected="true" aria-controls="panel-80" tabindex="0"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>Характеристики</button>
+								<button class="tabs__tab" id="tab-79" type="button" role="tab" aria-selected="false" aria-controls="panel-81" tabindex="-1"><svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>Наличие</button>
+							</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-80" aria-labelledby="tab-78" tabindex="0">Характеристики зависят от выбранной модели.</div>
+							<div class="tabs__panel" role="tabpanel" id="panel-81" aria-labelledby="tab-79" tabindex="0" hidden>Наличие уточняется для выбранного размера.</div>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="accordion">
+					<h2 class="ds-section__heading">Аккордеон</h2>
+					<h3 class="ds-section__subheading">single</h3>
+					<div class="accordion" data-accordion="single">
+						<div class="accordion__item">
+							<h4>
+								<button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="accordion-82" data-accordion-trigger>Как выбрать размер?<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+							</h4>
+							<div class="accordion__content" id="accordion-82" hidden>Сравните свои мерки с таблицей производителя.</div>
+						</div>
+						<div class="accordion__item">
+							<h4>
+								<button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="accordion-83" data-accordion-trigger>Как подобрать запчасть?<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+							</h4>
+							<div class="accordion__content" id="accordion-83" hidden>Укажите марку, модель и год техники. Проверьте артикул.</div>
+						</div>
+					</div>
+					<h3 class="ds-section__subheading">multiple</h3>
+					<div class="accordion" data-accordion="multiple">
+						<div class="accordion__item">
+							<h4>
+								<button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="accordion-84" data-accordion-trigger>Как выбрать размер?<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+							</h4>
+							<div class="accordion__content" id="accordion-84" hidden>Сравните свои мерки с таблицей производителя.</div>
+						</div>
+						<div class="accordion__item">
+							<h4>
+								<button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="accordion-85" data-accordion-trigger>Как подобрать запчасть?<svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+							</h4>
+							<div class="accordion__content" id="accordion-85" hidden>Укажите марку, модель и год техники. Проверьте артикул.</div>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="skeleton">
+					<h2 class="ds-section__heading">Скелетоны</h2>
+					<div class="ds-section__stack">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">skeleton.text</h3>
+							<div role="status" aria-label="Загрузка: text">
+								<div class="skeleton skeleton--text" aria-hidden="true"></div>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">skeleton.avatar</h3>
+							<div role="status" aria-label="Загрузка: avatar">
+								<div class="skeleton skeleton--avatar" aria-hidden="true"></div>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">skeleton.card</h3>
+							<div role="status" aria-label="Загрузка: card">
+								<div class="skeleton skeleton--card" aria-hidden="true"></div>
+							</div>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">skeleton.table_row</h3>
+							<div role="status" aria-label="Загрузка: table_row">
+								<div class="skeleton skeleton--table-row" aria-hidden="true"></div>
+							</div>
+						</div>
+					</div>
+				</section>
+				<section class="ds-section" id="auth-forms">
+					<h2 class="ds-section__heading">Формы авторизации</h2>
+					<div class="ds-section__grid">
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">auth_forms.login</h3>
+							<form class="auth-form" data-demo-form>
+								<h4>Войти в аккаунт</h4>
+								<div class="field">
+									<label class="field__label" for="field-86">Email</label>
+									<input class="input" type="email" id="field-86" name="field-86" data-part="" autocomplete="email" value="" placeholder="Email">
+								</div>
+								<div class="field">
+									<label class="field__label" for="field-87">Пароль</label>
+									<input class="input" type="password" id="field-87" name="field-87" data-part="" autocomplete="current-password" value="" placeholder="Пароль">
+								</div>
+								<button class="btn btn--primary" type="submit" disabled data-demo-enable>Войти в аккаунт</button>
+								<div class="auth-form__links">
+									<a class="nav__link" href="#auth-forms" data-part="">Вход</a>
+									<a class="nav__link" href="#auth-forms" data-part="">Регистрация</a>
+									<a class="nav__link" href="#auth-forms" data-part="">Забыли пароль?</a>
+								</div>
+								<p class="field__hint" data-form-feedback role="status">Демонстрационная форма без отправки данных.</p>
+							</form>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">auth_forms.register</h3>
+							<form class="auth-form" data-demo-form>
+								<h4>Создать аккаунт</h4>
+								<div class="field">
+									<label class="field__label" for="field-90">Имя</label>
+									<input class="input" type="text" id="field-90" name="field-90" data-part="" autocomplete="off" value="" placeholder="Имя">
+								</div>
+								<div class="field">
+									<label class="field__label" for="field-88">Email</label>
+									<input class="input" type="email" id="field-88" name="field-88" data-part="" autocomplete="email" value="" placeholder="Email">
+								</div>
+								<div class="field">
+									<label class="field__label" for="field-89">Пароль</label>
+									<input class="input" type="password" id="field-89" name="field-89" data-part="" autocomplete="current-password" value="" placeholder="Пароль">
+								</div>
+								<div class="field">
+									<label class="field__control" for="control-91"><input id="control-91" name="control-91" type="checkbox" data-part="">Согласен на обработку персональных данных</label>
+								</div>
+								<button class="btn btn--primary" type="submit" disabled data-demo-enable>Создать аккаунт</button>
+								<div class="auth-form__links">
+									<a class="nav__link" href="#auth-forms" data-part="">Вход</a>
+									<a class="nav__link" href="#auth-forms" data-part="">Регистрация</a>
+									<a class="nav__link" href="#auth-forms" data-part="">Забыли пароль?</a>
+								</div>
+								<p class="field__hint" data-form-feedback role="status">Демонстрационная форма без отправки данных.</p>
+							</form>
+						</div>
+						<div class="ds-section__example">
+							<h3 class="ds-section__label">auth_forms.forgot_password</h3>
+							<form class="auth-form" data-demo-form>
+								<h4>Восстановить доступ</h4>
+								<div class="field">
+									<label class="field__label" for="field-92">Email</label>
+									<input class="input" type="email" id="field-92" name="field-92" data-part="" autocomplete="email" value="" placeholder="Email">
+								</div>
+								<button class="btn btn--primary" type="submit" disabled data-demo-enable>Восстановить доступ</button>
+								<div class="auth-form__links">
+									<a class="nav__link" href="#auth-forms" data-part="">Вход</a>
+									<a class="nav__link" href="#auth-forms" data-part="">Регистрация</a>
+									<a class="nav__link" href="#auth-forms" data-part="">Забыли пароль?</a>
+								</div>
+								<p class="field__hint" data-form-feedback role="status">Демонстрационная форма без отправки данных.</p>
+							</form>
+						</div>
+					</div>
+				</section>
+			</main>
+		</div>
+		<script type="module" src="../../assets/js/main.js"></script>
+	</body>
+</html>

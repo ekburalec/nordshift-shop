@@ -1,0 +1,19 @@
+.cart-item {
+	display: grid;
+	grid-template-columns: minmax(160px,220px) minmax(0,1fr);
+	gap: var(--space-4);
+	padding-block: var(--space-5);
+	border-block: var(--border-width) solid var(--color-border);
+	@media (max-width: 599px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.cart-item > .media-placeholder {
+	grid-row: span 4;
+}
+
+.cart-item__line-total {
+	font-weight: var(--weight-bold);
+	font-variant-numeric: tabular-nums;
+}

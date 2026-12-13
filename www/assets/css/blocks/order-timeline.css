@@ -1,0 +1,14 @@
+.order-timeline {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.order-timeline__list {
+	list-style: decimal;
+	padding-left: var(--space-6);
+}
+
+.order-timeline__event-date {
+	color: var(--color-text-muted);
+	font-size: var(--text-sm);
+}

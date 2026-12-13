@@ -1,0 +1,32 @@
+.ds-layout {
+	display: grid;
+	grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+	min-height: 100vh;
+	@media (max-width: 899px) {
+		display: block;
+	}
+}
+
+.ds-layout__sidebar {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	overflow-y: auto;
+	align-self: start;
+	z-index: 20;
+	@media (max-width: 899px) {
+		height: auto;
+		overflow: visible;
+	}
+}
+
+.ds-layout__main {
+	min-width: 0;
+	padding: var(--space-12) var(--space-10) var(--space-24);
+	@media (max-width: 1099px) {
+		padding-inline: var(--space-6);
+	}
+	@media (max-width: 599px) {
+		padding: var(--space-8) var(--space-4) var(--space-16);
+	}
+}

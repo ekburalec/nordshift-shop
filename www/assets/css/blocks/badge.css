@@ -1,0 +1,44 @@
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	padding: var(--space-1) var(--space-2);
+	border-radius: var(--radius-badge);
+	background: var(--color-product-hit);
+	color: var(--color-text-inverse);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+}
+
+.badge--sm {
+	font-size: var(--text-xs);
+}
+
+.badge--lg {
+	font-size: var(--text-base);
+	padding: var(--space-2) var(--space-3);
+}
+
+.badge--sale {
+	background: var(--color-product-sale);
+	color: var(--color-on-accent);
+}
+
+.badge--new {
+	background: var(--color-product-new);
+}
+
+.badge--unavailable {
+	background: var(--color-product-out-of-stock);
+}
+
+.badge--counter {
+	border-radius: var(--radius-full);
+}
+
+.badge--dot {
+	width: var(--space-2);
+	height: var(--space-2);
+	padding: 0;
+	background: var(--color-accent);
+}

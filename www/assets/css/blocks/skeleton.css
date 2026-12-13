@@ -1,0 +1,28 @@
+.skeleton {
+	background: var(--color-background-muted);
+	border-radius: var(--radius-sm);
+	min-height: var(--space-4);
+}
+
+.skeleton--text {
+	width: 70%;
+	margin-bottom: var(--space-3);
+}
+
+.skeleton--avatar {
+	width: var(--space-12);
+	height: var(--space-12);
+	border-radius: var(--radius-full);
+}
+
+.skeleton--card {
+	width: min(100%, 280px);
+	height: var(--space-24);
+	border-radius: var(--radius-card);
+}
+
+.skeleton--table-row {
+	width: 100%;
+	height: var(--space-12);
+	border-bottom: var(--border-width) solid var(--color-surface);
+}

@@ -1,157 +1,295 @@
-/*
-Глобальные токены проекта.
-
-Правило (см. .docs/specs/css-component-vars.md):
-— дефолты ВСЕХ переменных объявляются в :root;
-— тёмная тема переопределяет их в .dark-mode парным блоком;
-— компоненты только читают переменные, никогда не объявляют их у себя.
-
-Класс .dark-mode ставится на <html> синхронным скриптом в <head>
-(templates/components/theme-init.tpl).
-
-Направление: тёплая бумага и чернила. Серые уведены в зелёно-жёлтую
-сторону, поэтому белое поле читается как лист, а не как экран. Акцент
-один — зелёный, и он появляется только там, где нажимают: первичное
-действие, активный статус, фокус. Всё остальное держат линии, вес
-шрифта и воздух.
-*/
-
+/* Source: .docs/design/system/variables.json. Legacy aliases retain template compatibility. */
 :root {
-	/* ── Поверхности ─────────────────────────────────────── */
-	--color-bg-primary: #ffffff;
-	--color-bg-secondary: #f4f4f2;
-	--color-bg-tertiary: #eaeae6;
-
-	/*
-	── Чернила ──────────────────────────────────────────────
-	Четыре ступени серого. Каждая проверена на контраст с той
-	поверхностью, где реально стоит: muted и placeholder — на заливке
-	поля (#f4f4f2 и #eaeae6), faint — на белом листе. Служебные подписи
-	в этом интерфейсе набраны кеглем 10–15px, поэтому все четыре держат
-	порог 4.5:1, а не 3:1.
-	*/
-	--color-text-primary: #111310;
-	--color-text-secondary: #4b4b46;
-	--color-text-muted: #6d6d67;
-	--color-text-faint: #767670;
-	--color-text-placeholder: #6a6a64;
-
-	/* ── Линии ───────────────────────────────────────────── */
-	--color-border: #e5e5e1;
-	--color-border-soft: #efefec;
-	--color-border-strong: #d3d3ce;
-
-	/* ── Акцент ──────────────────────────────────────────── */
-	--color-accent: #17c964;
-	--color-accent-hover: #12a854;
-	--color-accent-soft: #e7f8ee;
-	/* Текст поверх акцентной заливки — тёмная хвоя, не белый. */
-	--color-on-accent: #ffffff;
-
-	/* Акцент как текст на светлом фоне: заливочный зелёный не проходит
-	   по контрасту, поэтому для подписей берётся затемнённый. */
-	--color-accent-text: #0e7c40;
-
-	/* ── Сигналы ─────────────────────────────────────────── */
-	--color-danger: #c0392b;
-	--color-danger-soft: #fbeae7;
-	--color-warning: #8a5a00;
-	--color-warning-soft: #fbf0dd;
-
-	/* ── Фокус и выделение ───────────────────────────────── */
-	--color-focus: #111310;
-	--color-selection-bg: #cdf3de;
-	--color-selection-text: #0b2417;
-
-	/* ── Шрифты ──────────────────────────────────────────── */
-	--font-base: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI",
-		Roboto, Arial, sans-serif;
-	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono",
-		Menlo, Consolas, monospace;
-
-	/* ── Начертания ──────────────────────────────────────── */
+	--color-background-page: #ECEFF4;
+	--color-background-surface: #ECEFF4;
+	--color-background-muted: #D8DEE9;
+	--color-text-primary: #2E3440;
+	--color-text-secondary: #3B4252;
+	--color-text-muted: #515D70;
+	--color-text-inverse: #ECEFF4;
+	--color-text-on-accent: #242A34;
+	--color-accent-base: #FF6B1A;
+	--color-accent-hover: #FF803B;
+	--color-accent-active: #F7610D;
+	--color-accent-soft: #F5E3D9;
+	--color-secondary-accent-base: #385578;
+	--color-secondary-accent-hover: #2E4664;
+	--color-secondary-accent-soft: #DDE9EE;
+	--color-secondary-accent-border: #5E81AC;
+	--color-semantic-success: #187148;
+	--color-semantic-warning: #8C5700;
+	--color-semantic-error: #B42318;
+	--color-semantic-info: #385578;
+	--color-border-base: #D8DEE9;
+	--color-border-strong: #5E81AC;
+	--color-border-muted: #E2E6EE;
+	--color-border-focus: #5E81AC;
+	--color-brand-background: #2E3440;
+	--color-brand-elevated: #3B4252;
+	--color-brand-text: #ECEFF4;
+	--color-brand-muted: #D8DEE9;
+	--color-brand-border: #5E81AC;
+	--color-primary: var(--color-text-primary);
+	--color-secondary: var(--color-text-secondary);
+	--color-accent: var(--color-accent-base);
+	--color-bg: var(--color-background-page);
+	--color-surface: var(--color-background-surface);
+	--color-border: var(--color-border-base);
+	--color-danger: var(--color-semantic-error);
+	--color-success: var(--color-semantic-success);
+	--color-warning: var(--color-semantic-warning);
+	--color-info: var(--color-semantic-info);
+	--color-bg-primary: var(--color-background-surface);
+	--color-bg-secondary: var(--color-background-page);
+	--color-bg-tertiary: var(--color-background-muted);
+	--color-text-faint: var(--color-text-muted);
+	--color-text-placeholder: var(--color-text-muted);
+	--color-border-soft: var(--color-border-muted);
+	--color-on-accent: var(--color-text-on-accent);
+	--color-accent-text: var(--color-secondary-accent-base);
+	--color-danger-soft: var(--color-accent-soft);
+	--color-warning-soft: var(--color-background-muted);
+	--color-focus: var(--color-border-focus);
+	--color-selection-bg: var(--color-secondary-accent-soft);
+	--color-selection-text: var(--color-text-primary);
+	--font-heading: "Golos Text", "Segoe UI", Arial, sans-serif;
+	--font-body: "Golos Text", "Segoe UI", Arial, sans-serif;
+	--font-accent: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+	--font-base: var(--font-body);
+	--font-mono: var(--font-body);
+	--weight-black: var(--weight-extrabold);
+	--font-size-3xs: var(--text-xs);
+	--font-size-xs: var(--text-xs);
+	--font-size-sm: var(--text-sm);
+	--font-size-base: var(--text-base);
+	--font-size-md: var(--text-base);
+	--font-size-lg: var(--text-lg);
+	--font-size-xl: var(--text-xl);
+	--font-size-2xl: var(--text-2xl);
+	--font-size-h2: var(--text-3xl);
+	--font-size-h1: var(--text-4xl);
+	--line-height-base: var(--leading-normal);
+	--line-height-prose: var(--leading-relaxed);
+	--line-height-tight: var(--leading-heading);
+	--line-height-heading: var(--leading-heading);
+	--tracking-display: var(--tracking-tight);
+	--tracking-heading: var(--tracking-tight);
+	--tracking-meta: var(--tracking-normal);
+	--radius-pill: var(--radius-full);
+	--container-width: 1280px;
+	--container-narrow: 784px;
+	--measure: 72ch;
+	--space-7: var(--space-6);
+	--space-9: var(--space-10);
+	--space-11: var(--space-12);
+	--transition-base: var(--transition-normal);
+	--control-height: 48px;
+	--control-hit: 44px;
+	--control-large: 56px;
+	--sidebar-width: 264px;
+	--border-width: 1px;
+	--focus-width: 2px;
+	--media-ratio: 4 / 3;
+	--disabled-opacity: .55;
+	--overlay-bg: rgb(46 52 64 / .65);
+	--tooltip-bg: #2E3440;
+	--tooltip-text: #ECEFF4;
+	--btn-ghost-bg: transparent;
+	--btn-ghost-color: var(--color-text-primary);
+	--btn-ghost-hover-bg: var(--color-background-muted);
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.25rem;
+	--text-2xl: 1.5rem;
+	--text-3xl: 2rem;
+	--text-4xl: 3rem;
+	--text-display: 4.5rem;
 	--weight-regular: 400;
 	--weight-medium: 500;
 	--weight-semibold: 600;
 	--weight-bold: 700;
-	--weight-black: 800;
-
-	/* ── Типографическая шкала ───────────────────────────── */
-	--font-size-3xs: 10px;
-	--font-size-xs: 12.5px;
-	--font-size-sm: 13.5px;
-	--font-size-base: 15px;
-	--font-size-md: 16px;
-	--font-size-lg: 17px;
-	--font-size-xl: 19px;
-	--font-size-2xl: clamp(22px, 1.1rem + 1.1vw, 28px);
-	--font-size-h2: clamp(26px, 1.3rem + 1.6vw, 36px);
-	--font-size-h1: clamp(34px, 1.5rem + 3vw, 52px);
-
-	--line-height-base: 1.6;
-	--line-height-prose: 1.75;
-	--line-height-tight: 1.2;
-	--line-height-heading: 1.04;
-
-	/* Крупный кегль набирается плотнее мелкого — иначе заголовок
-	   рассыпается на отдельные слова. */
-	--tracking-display: -0.03em;
-	--tracking-heading: -0.02em;
-	--tracking-tight: -0.01em;
-	--tracking-meta: 0.1em;
-
-	/* ── Отступы ─────────────────────────────────────────── */
-	--space-1: 4px;
-	--space-2: 8px;
-	--space-3: 12px;
-	--space-4: 16px;
-	--space-5: 22px;
-	--space-6: 32px;
-	--space-7: 44px;
-	--space-8: 64px;
-	--space-9: 96px;
-
-	/* ── Геометрия ───────────────────────────────────────── */
-	--radius-sm: 12px;
-	--radius-md: 14px;
-	--radius-lg: 18px;
-	--radius-pill: 999px;
-
-	--container-width: 1240px;
-	/* Колонка чтения: 792px - padding = 720px при кегле 17px — это ~72 знака в строке.
-	   Она же ограничивает форму, и это ровно та ширина, на которой
-	   поле ввода ещё сканируется одним движением глаза. */
-	--container-narrow: 784px;
-	--measure: 68ch;
+	--weight-extrabold: 800;
+	--leading-tight: 1.05;
+	--leading-heading: 1.2;
+	--leading-normal: 1.5;
+	--leading-relaxed: 1.65;
+	--tracking-tight: -0.025em;
+	--tracking-normal: 0;
+	--tracking-wide: 0.08em;
+	--space-0: 0;
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-10: 2.5rem;
+	--space-12: 3rem;
+	--space-16: 4rem;
+	--space-20: 5rem;
+	--space-24: 6rem;
+	--radius-none: 0;
+	--radius-sm: 6px;
+	--radius-md: 10px;
+	--radius-lg: 14px;
+	--radius-xl: 16px;
+	--radius-2xl: 24px;
+	--radius-full: 9999px;
+	--radius-button: 9999px;
+	--radius-card: 14px;
+	--radius-badge: 6px;
+	--radius-input: 10px;
+	--radius-image: 10px;
+	--shadow-xs: 0 1px 2px rgb(46 52 64 / 0.04);
+	--shadow-sm: 0 2px 8px rgb(46 52 64 / 0.06);
+	--shadow-md: 0 6px 20px rgb(46 52 64 / 0.08);
+	--shadow-lg: 0 12px 32px rgb(46 52 64 / 0.10);
+	--shadow-xl: 0 20px 48px rgb(46 52 64 / 0.14);
+	--shadow-card: 0 4px 16px rgb(46 52 64 / 0.08);
+	--transition-fast: 120ms ease-out;
+	--transition-normal: 180ms ease-out;
+	--transition-slow: 240ms ease-out;
+	--color-product-sale: #FF6B1A;
+	--color-product-new: #187148;
+	--color-product-hit: #2E3440;
+	--color-product-out-of-stock: #515D70;
+	--color-palette-polar-night: #2E3440;
+	--color-palette-night-elevated: #3B4252;
+	--color-palette-snow-storm: #ECEFF4;
+	--color-palette-frost-white: #D8DEE9;
+	--color-palette-clear-ice: #88C0D0;
+	--color-palette-deep-arctic: #5E81AC;
+	--color-palette-signal-orange: #FF6B1A;
+	--swatch-light-background-page: #ECEFF4;
+	--swatch-light-background-surface: #ECEFF4;
+	--swatch-light-background-muted: #D8DEE9;
+	--swatch-light-text-primary: #2E3440;
+	--swatch-light-text-secondary: #3B4252;
+	--swatch-light-text-muted: #515D70;
+	--swatch-light-text-inverse: #ECEFF4;
+	--swatch-light-text-on-accent: #242A34;
+	--swatch-light-accent-base: #FF6B1A;
+	--swatch-light-accent-hover: #FF803B;
+	--swatch-light-accent-active: #F7610D;
+	--swatch-light-accent-soft: #F5E3D9;
+	--swatch-light-secondary-accent-base: #385578;
+	--swatch-light-secondary-accent-hover: #2E4664;
+	--swatch-light-secondary-accent-soft: #DDE9EE;
+	--swatch-light-secondary-accent-border: #5E81AC;
+	--swatch-light-semantic-success: #187148;
+	--swatch-light-semantic-warning: #8C5700;
+	--swatch-light-semantic-error: #B42318;
+	--swatch-light-semantic-info: #385578;
+	--swatch-light-border-base: #D8DEE9;
+	--swatch-light-border-strong: #5E81AC;
+	--swatch-light-border-muted: #E2E6EE;
+	--swatch-light-border-focus: #5E81AC;
+	--swatch-light-brand-background: #2E3440;
+	--swatch-light-brand-elevated: #3B4252;
+	--swatch-light-brand-text: #ECEFF4;
+	--swatch-light-brand-muted: #D8DEE9;
+	--swatch-light-brand-border: #5E81AC;
+	--swatch-dark-background-page: #2E3440;
+	--swatch-dark-background-surface: #3B4252;
+	--swatch-dark-background-muted: #3E4656;
+	--swatch-dark-text-primary: #ECEFF4;
+	--swatch-dark-text-secondary: #D8DEE9;
+	--swatch-dark-text-muted: #B8C2D3;
+	--swatch-dark-text-inverse: #ECEFF4;
+	--swatch-dark-text-on-accent: #242A34;
+	--swatch-dark-accent-base: #FF6B1A;
+	--swatch-dark-accent-hover: #FF803B;
+	--swatch-dark-accent-active: #F7610D;
+	--swatch-dark-accent-soft: #4D3B37;
+	--swatch-dark-secondary-accent-base: #88C0D0;
+	--swatch-dark-secondary-accent-hover: #A0D1DE;
+	--swatch-dark-secondary-accent-soft: #3E4656;
+	--swatch-dark-secondary-accent-border: #88C0D0;
+	--swatch-dark-semantic-success: #66D6A2;
+	--swatch-dark-semantic-warning: #F4C069;
+	--swatch-dark-semantic-error: #FF9A91;
+	--swatch-dark-semantic-info: #88C0D0;
+	--swatch-dark-border-base: #596579;
+	--swatch-dark-border-strong: #8696AE;
+	--swatch-dark-border-muted: #434C5E;
+	--swatch-dark-border-focus: #88C0D0;
+	--swatch-dark-brand-background: #2E3440;
+	--swatch-dark-brand-elevated: #3B4252;
+	--swatch-dark-brand-text: #ECEFF4;
+	--swatch-dark-brand-muted: #D8DEE9;
+	--swatch-dark-brand-border: #5E81AC;
 }
 
 .dark-mode {
-	--color-bg-primary: #111310;
-	--color-bg-secondary: #1b1e19;
-	--color-bg-tertiary: #24271f;
-
-	--color-text-primary: #f3f3ef;
-	--color-text-secondary: #c0c0b8;
-	--color-text-muted: #9a9a92;
-	--color-text-faint: #8e8e88;
-	--color-text-placeholder: #8b8d86;
-
-	--color-border: #282b24;
-	--color-border-soft: #1f221c;
-	--color-border-strong: #3b3f36;
-
-	--color-accent: #17c964;
-	--color-accent-hover: #2fdc79;
-	--color-accent-soft: #14261b;
-	--color-on-accent: #ffffff;
-	--color-accent-text: #3ddb84;
-
-	--color-danger: #ff8a7a;
-	--color-danger-soft: #2a1613;
-	--color-warning: #e0a03c;
-	--color-warning-soft: #291f12;
-
-	--color-focus: #f3f3ef;
-	--color-selection-bg: #17402a;
-	--color-selection-text: #eafaf1;
+	--color-background-page: #2E3440;
+	--color-background-surface: #3B4252;
+	--color-background-muted: #3E4656;
+	--color-text-primary: #ECEFF4;
+	--color-text-secondary: #D8DEE9;
+	--color-text-muted: #B8C2D3;
+	--color-text-inverse: #ECEFF4;
+	--color-text-on-accent: #242A34;
+	--color-accent-base: #FF6B1A;
+	--color-accent-hover: #FF803B;
+	--color-accent-active: #F7610D;
+	--color-accent-soft: #4D3B37;
+	--color-secondary-accent-base: #88C0D0;
+	--color-secondary-accent-hover: #A0D1DE;
+	--color-secondary-accent-soft: #3E4656;
+	--color-secondary-accent-border: #88C0D0;
+	--color-semantic-success: #66D6A2;
+	--color-semantic-warning: #F4C069;
+	--color-semantic-error: #FF9A91;
+	--color-semantic-info: #88C0D0;
+	--color-border-base: #596579;
+	--color-border-strong: #8696AE;
+	--color-border-muted: #434C5E;
+	--color-border-focus: #88C0D0;
+	--color-brand-background: #2E3440;
+	--color-brand-elevated: #3B4252;
+	--color-brand-text: #ECEFF4;
+	--color-brand-muted: #D8DEE9;
+	--color-brand-border: #5E81AC;
+	--color-primary: var(--color-text-primary);
+	--color-secondary: var(--color-text-secondary);
+	--color-accent: var(--color-accent-base);
+	--color-bg: var(--color-background-page);
+	--color-surface: var(--color-background-surface);
+	--color-border: var(--color-border-base);
+	--color-danger: var(--color-semantic-error);
+	--color-success: var(--color-semantic-success);
+	--color-warning: var(--color-semantic-warning);
+	--color-info: var(--color-semantic-info);
+	--color-bg-primary: var(--color-background-surface);
+	--color-bg-secondary: var(--color-background-page);
+	--color-bg-tertiary: var(--color-background-muted);
+	--color-text-faint: var(--color-text-muted);
+	--color-text-placeholder: var(--color-text-muted);
+	--color-border-soft: var(--color-border-muted);
+	--color-on-accent: var(--color-text-on-accent);
+	--color-accent-text: var(--color-secondary-accent-base);
+	--color-danger-soft: var(--color-accent-soft);
+	--color-warning-soft: var(--color-background-muted);
+	--color-focus: var(--color-border-focus);
+	--color-selection-bg: var(--color-secondary-accent-soft);
+	--color-selection-text: var(--color-text-primary);
+	--btn-ghost-bg: transparent;
+	--btn-ghost-color: var(--color-text-primary);
+	--btn-ghost-hover-bg: var(--color-background-muted);
+	--color-product-sale: #FF6B1A;
+	--color-product-new: #187148;
+	--color-product-hit: #2E3440;
+	--color-product-out-of-stock: #515D70;
+	--color-palette-polar-night: #2E3440;
+	--color-palette-night-elevated: #3B4252;
+	--color-palette-snow-storm: #ECEFF4;
+	--color-palette-frost-white: #D8DEE9;
+	--color-palette-clear-ice: #88C0D0;
+	--color-palette-deep-arctic: #5E81AC;
+	--color-palette-signal-orange: #FF6B1A;
+	--tooltip-bg: #ECEFF4;
+	--tooltip-text: #2E3440;
 }

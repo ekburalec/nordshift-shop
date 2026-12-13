@@ -1,0 +1,10 @@
+.comparison-table {
+	display: grid;
+	grid-template-columns: minmax(0,1fr);
+	gap: var(--space-5);
+}
+
+.comparison-table__prices {
+	font-weight: var(--weight-bold);
+	font-variant-numeric: tabular-nums;
+}
