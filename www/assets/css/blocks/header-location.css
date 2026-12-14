@@ -1,0 +1,21 @@
+.header-location {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	flex: none;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+	white-space: nowrap;
+}
+
+.header-location__icon {
+	width: 16px;
+	height: 16px;
+	flex: none;
+	fill: currentColor;
+}
+
+.header-location__name {
+	text-decoration: underline;
+	text-underline-offset: .2em;
+}

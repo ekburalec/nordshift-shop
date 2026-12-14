@@ -1,6 +1,13 @@
 <header class="site-header">
 	<div class="site-header__inner">
 		<a class="site-header__logo" href="<?= HOST ?>"><?= e(APP_NAME) ?></a>
+		<span class="site-header__location header-location">
+			<svg class="header-location__icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+				<path fill-rule="evenodd" d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />
+			</svg>
+			<span class="visually-hidden">Город: </span>
+			<span class="header-location__name">Екатеринбург</span>
+		</span>
 
 		<?php if (isAdmin()): ?>
 			<nav class="site-header__nav" aria-label="Основная навигация">

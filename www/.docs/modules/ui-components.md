@@ -11,6 +11,7 @@
 
 | Файл и экспорт | HTML-контракт | Поведение |
 |---|---|---|
+| `catalog-view.js` — `initCatalogView()` | `[data-product-view]`, `[data-catalog-layout]`, `[data-product-card]`, `[data-catalog-results]` | Переключает grid/list/table без пересоздания карточек; синхронизирует aria-pressed и сохраняет количество, избранное и фокус |
 | `modal.js` — `initModal()` | `[data-modal="id"]`, `dialog[data-dialog]`, `[data-modal-close]` | Нативный showModal/close, Escape, фокус внутри окна, возврат фокуса; клик за пределами окна закрывает его |
 | `tabs.js` — `initTabs()` | `[data-tabs]`, tablist/tab/tabpanel, aria-controls | Выбор кликом, ArrowLeft/Right, Home/End; синхронные aria-selected, tabindex и hidden |
 | `accordion.js` — `initAccordion()` | `[data-accordion="single|multiple"]`, `[data-accordion-trigger]`, aria-controls | Один или несколько раскрытых разделов, синхронные aria-expanded и hidden |
@@ -19,6 +20,28 @@
 | `notify.js` — `initNotify()`, `notify(message, type)` | `[data-notify]`, опционально data-notify-type | Сообщения success/warning/error/info в aria-live области; удаляются через 5 секунд; текст через textContent |
 | `ds-controls.js` — `initDsControls()` | `[data-ds-page]`, контракты ниже | Локальная интерактивность демонстрационных полей и форм |
 | `ds-carousel.js` — `initDsCarousel()` | `[data-carousel]`, `[data-slide]`, `[data-slide-step]`, `[data-slide-to]`, `[data-playback]` | Ручное переключение; смена каждые 6 секунд только после явного включения; остановка при наведении, фокусе внутри блока и скрытии вкладки |
+
+## Режимы товарной выдачи
+
+`data-product-view="grid|list|table"` отмечает независимую товарную подборку.
+Три кнопки `data-catalog-layout` ссылаются через aria-controls на её список
+`data-catalog-results`. У каждой карточки `data-product-card`.
+Модуль переключает только модификаторы раскладки, не создаёт разметку и не
+сохраняет выбор в localStorage. Кнопки включаются после инициализации;
+без JS подборка остаётся видна, недействующие кнопки заблокированы.
+Empty/loading без карточек сохраняют заблокированные переключатели.
+Доступное сообщение `data-view-feedback` объявляет выбранный вид.
+Стили используют классы, data-атрибуты служат только JS-контрактом.
+
+## Обычная и hover-карточка
+
+Раскрытие действий плиточной карточки — CSS (`:hover` и `:focus-within`),
+новый JS-модуль не нужен. `.product-card--hover` и `.product-card--focus`
+применяются только для статических образцов состояний в витрине.
+На 320–599px и устройствах без hover / с coarse pointer панель постоянно видна.
+Количество и кнопка покупки существуют в одном экземпляре и сохраняются
+при смене grid/list/table. Декоративные индикаторы не являются переключателями;
+реальная галерея и кредитный расчёт в этих образцах не реализованы.
 
 ## Контракты демонстрационных контролов
 
@@ -52,3 +75,6 @@ Playwright/Chrome: все страницы на 320/480/899/900/1280px в дву
 клавиатурные табы, single/multiple аккордеоны, счётчик, уведомления,
 память темы, ручные слайды, таблица размеров и форма без POST-запросов.
 Отдельно проверены панель без JS, контраст текста и отображение существующего `/login`.
+Для трёх видов карточек проверены 320/480/768/900/1280px, независимые переключатели,
+сохранение DOM, количества, избранного и фокуса, клавиатура, раскрытие характеристик
+и fallback без JS.

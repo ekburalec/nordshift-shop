@@ -23,6 +23,7 @@ import { initDsTheme } from './modules/ds-theme.js';
 import { initNotify } from './modules/notify.js';
 import { initDsControls } from './modules/ds-controls.js';
 import { initDsCarousel } from './modules/ds-carousel.js';
+import { initCatalogView } from './modules/catalog-view.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initThemeToggle();
@@ -39,4 +40,5 @@ document.addEventListener('DOMContentLoaded', () => {
 	initNotify();
 	initDsControls();
 	initDsCarousel();
+	initCatalogView();
 });

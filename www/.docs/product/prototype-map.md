@@ -13,6 +13,17 @@
 Текущая страница имеет `aria-current="page"`, текущий раздел — `aria-current="true"`.
 Основной пример компонента открыт, дополнительные варианты и состояния раскрываются
 через `details`. Все части помечены `data-part`; разделы следуют порядку JSON.
+В секциях `#product-card`, `#product-collection` и `#catalog-toolbar` есть
+три раскладки (`layouts`): плитка, список и компактная таблица. Основной пример
+содержит рабочий переключатель; список и таблица доступны также отдельными
+раскрываемыми примерами. Результаты — семантический список `ul` с `article`,
+компактная таблица здесь означает внешний вид строк, а не таблицу характеристик.
+Карточка: `.product-card__media`, `__body`, `__purchase`, `__actions`;
+оболочка `.product-collection`, переключатель `.catalog-toolbar__view-mode`.
+В начале `#product-card` — `.product-card-preview` с обычной и hover-карточкой
+по новым референсам. Части: `__media-indicators`, `__financing`, `__purchase-controls`,
+`__details-link`. Hover/фокус раскрывают две кнопки; на телефоне кнопки видны
+постоянно. Галерейные индикаторы и блок кредита — структурная демонстрация.
 
 Витрина UI подключает `../../assets/css/main.css` и `../../assets/js/main.js`
 по сценарию `/design-system-init`. `prototypes/assets/` предназначена для отдельных
@@ -65,6 +76,11 @@
 
 ## Общие блоки и модули
 
+Во всех примерах `site_header` верхняя `.store-header__service-row` содержит
+`.header-location` с `data-part="location"`: SVG-метка и подчёркнутый
+«Екатеринбург». Это текстовое отображение города без селектора и геолокации.
+Тот же блок подключён в `templates/partials/header.tpl` текущего приложения.
+
 Кнопки `.btn`; поля `.input`, `.field`, `.special-input`; карточка `.card`;
 метки `.badge`, `.chip`; таблица `.table` в `.table-scroll`;
 навигация `.nav`, `.pagination`; окна `.modal`; сообщения `.alert`, `.toast`;
@@ -72,7 +88,7 @@
 Примеры токенов: `.token`, `.type-sample`. Медиа без исходных файлов:
 `.media-placeholder`; подписи состояний: `.component-feedback`.
 
-JS: `modal.js`, `tabs.js`, `accordion.js`, `ds-sidebar.js`, `ds-theme.js`,
+JS: `catalog-view.js`, `modal.js`, `tabs.js`, `accordion.js`, `ds-sidebar.js`, `ds-theme.js`,
 `notify.js`, `ds-controls.js`, `ds-carousel.js`. API и ограничения —
 [ui-components.md](../modules/ui-components.md).
 
