@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Товары. Интерактивный HTML-прототип магазина NORDSHIFT с демонстрационными данными.">
+		<meta name="robots" content="noindex, nofollow">
+		<title>
+			Товары — NORDSHIFT
+		</title>
+		<link rel="icon" href="../assets/img/icons/favicon.svg" type="image/svg+xml">
+		<link rel="stylesheet" href="../assets/css/main.css">
+	</head>
+	<body>
+		<a class="skip-link" href="#main">
+			К содержимому
+		</a>
+		<div class="prototype-bar">
+			<div class="prototype-bar__inner">
+				<p>
+					Прототип · цены, товары и заказы — демоданные
+				</p>
+				<div class="prototype-bar__actions">
+					<a href="../ui/ui.html">
+						Дизайн-система
+					</a>
+					<a href="../home.html">
+						В магазин
+					</a>
+					<button class="btn btn--ghost" type="button" data-prototype-theme aria-label="Тёмная тема" aria-pressed="false">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#theme">
+							</use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+		<div class="admin-shell">
+			<header class="admin-shell__sidebar dark-mode">
+				<a class="admin-shell__logo" href="products.html">
+					NORDSHIFT
+					<span>
+						Управление магазином
+					</span>
+				</a>
+				<nav aria-label="Разделы управления">
+					<a href="products.html" aria-current="page">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#grid">
+							</use>
+						</svg>
+						Товары
+					</a>
+					<a href="orders.html">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#box">
+							</use>
+						</svg>
+						Заказы
+					</a>
+					<a href="../home.html">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#external">
+							</use>
+						</svg>
+						Витрина магазина
+					</a>
+				</nav>
+				<p class="admin-shell__sidebar-note">
+					Демонстрационные данные.
+					<br>
+					Изменения сохраняются только в этом браузере.
+				</p>
+			</header>
+			<div class="admin-shell__workspace">
+				<main id="main" class="admin-shell__main">
+					<div class="admin-shell__heading">
+						<div>
+							<p class="admin-shell__breadcrumb">
+								Магазин / Товары
+							</p>
+							<h1>
+								Товары
+							</h1>
+						</div>
+						<a class="btn btn--primary" href="product-form.html?new=1">
+							Добавить товар
+						</a>
+					</div>
+					<div class="admin-list" data-admin-products>
+						<div class="admin-list__toolbar">
+							<div class="field">
+								<label class="field__label" for="admin-product-query">
+									Название или артикул
+								</label>
+								<input class="input" id="admin-product-query" name="admin-product-query" type="search" value="">
+							</div>
+							<div class="field">
+								<label class="field__label" for="admin-product-category">
+									Раздел
+								</label>
+								<select class="input" id="admin-product-category" name="admin-product-category">
+									<option value="">
+										Все разделы
+									</option>
+									<option value="snowmobiles">
+										Снегоходы
+									</option>
+									<option value="equipment">
+										Экипировка
+									</option>
+									<option value="spare_parts">
+										Запчасти
+									</option>
+								</select>
+							</div>
+							<div class="field">
+								<label class="field__label" for="admin-product-publication">
+									Статус
+								</label>
+								<select class="input" id="admin-product-publication" name="admin-product-publication">
+									<option value="">
+										Все статусы
+									</option>
+									<option value="published">
+										Опубликован
+									</option>
+									<option value="draft">
+										Черновик
+									</option>
+								</select>
+							</div>
+						</div>
+						<p role="status" data-admin-count>
+							12 товаров
+						</p>
+						<div class="table-scroll" tabindex="0" role="region" aria-label="Товары магазина">
+							<table class="table admin-list__table">
+								<caption>
+									Товары магазина · демоданные
+								</caption>
+								<thead>
+									<tr>
+										<th scope="col">
+											Товар
+										</th>
+										<th scope="col">
+											Раздел
+										</th>
+										<th scope="col">
+											Цена
+										</th>
+										<th scope="col">
+											Остаток
+										</th>
+										<th scope="col">
+											Статус
+										</th>
+										<th scope="col">
+											Действия
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr data-admin-product="summit">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/snowmobile.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=summit" data-admin-product-title>
+														Снегоход BRP Summit
+													</a>
+													<span>
+														NS-SM-001
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Снегоходы
+										</td>
+										<td data-admin-product-price>
+											2 390 000 ₽
+										</td>
+										<td data-admin-product-stock>
+											2 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=summit">
+												Изменить
+												<span class="sr-only">
+													Снегоход BRP Summit
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="viking">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/snowmobile.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=viking" data-admin-product-title>
+														Снегоход Stels Viking
+													</a>
+													<span>
+														NS-SM-002
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Снегоходы
+										</td>
+										<td data-admin-product-price>
+											890 000 ₽
+										</td>
+										<td data-admin-product-stock>
+											3 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=viking">
+												Изменить
+												<span class="sr-only">
+													Снегоход Stels Viking
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="polaris">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/snowmobile.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=polaris" data-admin-product-title>
+														Снегоход Polaris с пробегом
+													</a>
+													<span>
+														NS-SM-003
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Снегоходы
+										</td>
+										<td data-admin-product-price>
+											1 450 000 ₽
+										</td>
+										<td data-admin-product-stock>
+											1 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=polaris">
+												Изменить
+												<span class="sr-only">
+													Снегоход Polaris с пробегом
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="yamaha">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/snowmobile.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=yamaha" data-admin-product-title>
+														Снегоход Yamaha
+													</a>
+													<span>
+														NS-SM-004
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Снегоходы
+										</td>
+										<td data-admin-product-price>
+											1 280 000 ₽
+										</td>
+										<td data-admin-product-stock>
+											0 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=yamaha">
+												Изменить
+												<span class="sr-only">
+													Снегоход Yamaha
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="helmet">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/helmet.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=helmet" data-admin-product-title>
+														Шлем с подогревом визора
+													</a>
+													<span>
+														NS-EQ-001
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Экипировка
+										</td>
+										<td data-admin-product-price>
+											24 900 ₽
+										</td>
+										<td data-admin-product-stock>
+											8 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=helmet">
+												Изменить
+												<span class="sr-only">
+													Шлем с подогревом визора
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="suit">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/suit.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=suit" data-admin-product-title>
+														Зимний снегоходный комбинезон
+													</a>
+													<span>
+														NS-EQ-002
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Экипировка
+										</td>
+										<td data-admin-product-price>
+											42 900 ₽
+										</td>
+										<td data-admin-product-stock>
+											5 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=suit">
+												Изменить
+												<span class="sr-only">
+													Зимний снегоходный комбинезон
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="boots">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/boots.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=boots" data-admin-product-title>
+														Снегоходные ботинки
+													</a>
+													<span>
+														NS-EQ-003
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Экипировка
+										</td>
+										<td data-admin-product-price>
+											18 900 ₽
+										</td>
+										<td data-admin-product-stock>
+											4 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=boots">
+												Изменить
+												<span class="sr-only">
+													Снегоходные ботинки
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="gloves">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/gloves.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=gloves" data-admin-product-title>
+														Утеплённые перчатки райдера
+													</a>
+													<span>
+														NS-EQ-004
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Экипировка
+										</td>
+										<td data-admin-product-price>
+											6 900 ₽
+										</td>
+										<td data-admin-product-stock>
+											0 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=gloves">
+												Изменить
+												<span class="sr-only">
+													Утеплённые перчатки райдера
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="belt">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/belt.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=belt" data-admin-product-title>
+														Приводной ремень вариатора
+													</a>
+													<span>
+														NS-SP-001
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Запчасти
+										</td>
+										<td data-admin-product-price>
+											8 900 ₽
+										</td>
+										<td data-admin-product-stock>
+											12 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=belt">
+												Изменить
+												<span class="sr-only">
+													Приводной ремень вариатора
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="oil">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/oil.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=oil" data-admin-product-title>
+														Моторное масло для зимней техники
+													</a>
+													<span>
+														NS-SP-002
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Запчасти
+										</td>
+										<td data-admin-product-price>
+											4 900 ₽
+										</td>
+										<td data-admin-product-stock>
+											16 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=oil">
+												Изменить
+												<span class="sr-only">
+													Моторное масло для зимней техники
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="skids">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/belt.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=skids" data-admin-product-title>
+														Комплект склизов
+													</a>
+													<span>
+														NS-SP-003
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Запчасти
+										</td>
+										<td data-admin-product-price>
+											3 900 ₽
+										</td>
+										<td data-admin-product-stock>
+											7 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=skids">
+												Изменить
+												<span class="sr-only">
+													Комплект склизов
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-product="box">
+										<td>
+											<div class="admin-list__product">
+												<img src="../assets/img/box.svg" alt="" width="64" height="64">
+												<div>
+													<a href="product-form.html?id=box" data-admin-product-title>
+														Задний кофр для снегохода
+													</a>
+													<span>
+														NS-SP-004
+													</span>
+												</div>
+											</div>
+										</td>
+										<td>
+											Запчасти
+										</td>
+										<td data-admin-product-price>
+											16 900 ₽
+										</td>
+										<td data-admin-product-stock>
+											6 шт.
+										</td>
+										<td data-admin-product-status>
+											Опубликован
+										</td>
+										<td>
+											<a class="btn btn--link" href="product-form.html?id=box">
+												Изменить
+												<span class="sr-only">
+													Задний кофр для снегохода
+												</span>
+											</a>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="admin-list__empty" data-admin-empty hidden>
+							<h2>
+								Товары не найдены
+							</h2>
+							<p>
+								Измените поисковый запрос или сбросьте фильтры.
+							</p>
+							<button class="btn btn--secondary" type="button" data-admin-reset>
+								Сбросить фильтры
+							</button>
+						</div>
+						<p class="field__hint">
+							Редактор меняет демотовары в браузере. Удаление и импорт будут доступны при реализации управления каталогом.
+						</p>
+					</div>
+				</main>
+				<footer class="admin-shell__footer">
+					NORDSHIFT · Прототип управления магазином
+				</footer>
+			</div>
+		</div>
+		<noscript>
+			<p class="prototype-bar">
+				Для переключения видов, фильтров, корзины и сохранения включите JavaScript. Ссылки и каталог доступны без него.
+			</p>
+		</noscript>
+		<script type="module" src="../assets/js/main.js">
+		</script>
+	</body>
+</html>

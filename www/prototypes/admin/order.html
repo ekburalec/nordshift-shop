@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Заказ. Интерактивный HTML-прототип магазина NORDSHIFT с демонстрационными данными.">
+		<meta name="robots" content="noindex, nofollow">
+		<title>
+			Заказ — NORDSHIFT
+		</title>
+		<link rel="icon" href="../assets/img/icons/favicon.svg" type="image/svg+xml">
+		<link rel="stylesheet" href="../assets/css/main.css">
+	</head>
+	<body>
+		<a class="skip-link" href="#main">
+			К содержимому
+		</a>
+		<div class="prototype-bar">
+			<div class="prototype-bar__inner">
+				<p>
+					Прототип · цены, товары и заказы — демоданные
+				</p>
+				<div class="prototype-bar__actions">
+					<a href="../ui/ui.html">
+						Дизайн-система
+					</a>
+					<a href="../home.html">
+						В магазин
+					</a>
+					<button class="btn btn--ghost" type="button" data-prototype-theme aria-label="Тёмная тема" aria-pressed="false">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#theme">
+							</use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+		<div class="admin-shell">
+			<header class="admin-shell__sidebar dark-mode">
+				<a class="admin-shell__logo" href="products.html">
+					NORDSHIFT
+					<span>
+						Управление магазином
+					</span>
+				</a>
+				<nav aria-label="Разделы управления">
+					<a href="products.html">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#grid">
+							</use>
+						</svg>
+						Товары
+					</a>
+					<a href="orders.html" aria-current="page">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#box">
+							</use>
+						</svg>
+						Заказы
+					</a>
+					<a href="../home.html">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#external">
+							</use>
+						</svg>
+						Витрина магазина
+					</a>
+				</nav>
+				<p class="admin-shell__sidebar-note">
+					Демонстрационные данные.
+					<br>
+					Изменения сохраняются только в этом браузере.
+				</p>
+			</header>
+			<div class="admin-shell__workspace">
+				<main id="main" class="admin-shell__main">
+					<div class="admin-shell__heading">
+						<div>
+							<p class="admin-shell__breadcrumb">
+								Магазин / Заказ
+							</p>
+							<h1>
+								Заказ
+							</h1>
+						</div>
+					</div>
+					<a class="btn btn--link" href="orders.html">
+						К списку заказов
+					</a>
+					<div class="order-page" data-order-page>
+						<div>
+							<section class="order-page__section">
+								<h2>
+									Состав заказа
+								</h2>
+								<div class="table-scroll" tabindex="0" role="region" aria-label="Состав заказа">
+									<table class="table">
+										<caption data-order-caption>
+											Заказ № 1042 · демоданные
+										</caption>
+										<thead>
+											<tr>
+												<th scope="col">
+													Товар
+												</th>
+												<th scope="col">
+													Количество
+												</th>
+												<th scope="col">
+													Сумма
+												</th>
+											</tr>
+										</thead>
+										<tbody data-order-items>
+											<tr>
+												<td>
+													Шлем с подогревом визора · M
+												</td>
+												<td>
+													1
+												</td>
+												<td>
+													24 900 ₽
+												</td>
+											</tr>
+											<tr>
+												<td>
+													Приводной ремень вариатора
+												</td>
+												<td>
+													1
+												</td>
+												<td>
+													8 900 ₽
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<dl class="order-page__facts">
+									<div>
+										<dt>
+											Товары
+										</dt>
+										<dd data-order-total>
+											33 800 ₽
+										</dd>
+									</div>
+									<div>
+										<dt>
+											Доставка
+										</dt>
+										<dd>
+											По согласованию
+										</dd>
+									</div>
+								</dl>
+							</section>
+							<section class="order-page__section">
+								<h2>
+									Покупатель и получение
+								</h2>
+								<dl class="order-page__facts">
+									<div>
+										<dt>
+											Покупатель
+										</dt>
+										<dd data-order-customer>
+											Покупатель №1
+										</dd>
+									</div>
+									<div>
+										<dt>
+											Контакты
+										</dt>
+										<dd>
+											Персональные данные не добавлены
+										</dd>
+									</div>
+									<div>
+										<dt>
+											Доставка
+										</dt>
+										<dd>
+											Транспортная компания · Екатеринбург
+										</dd>
+									</div>
+									<div>
+										<dt>
+											Адрес
+										</dt>
+										<dd>
+											Требует согласования
+										</dd>
+									</div>
+									<div>
+										<dt>
+											Оплата
+										</dt>
+										<dd data-order-payment>
+											По счёту · ожидает оплаты
+										</dd>
+									</div>
+								</dl>
+							</section>
+							<section class="order-page__section">
+								<h2>
+									История статусов
+								</h2>
+								<ol class="order-page__timeline" data-order-timeline>
+									<li>
+										14.12.2026, 10:24 — Новый
+									</li>
+								</ol>
+							</section>
+						</div>
+						<aside class="order-page__status">
+							<h2>
+								Обработка заказа
+							</h2>
+							<p class="order-page__number" data-order-number>
+								№ 1042
+							</p>
+							<p data-order-current>
+								Новый
+							</p>
+							<form data-order-status-form>
+								<div class="field">
+									<label class="field__label" for="order-status">
+										Новый статус
+									</label>
+									<select class="input" id="order-status" name="order-status">
+										<option value="new">
+											Новый
+										</option>
+										<option value="processing">
+											В обработке
+										</option>
+										<option value="shipped">
+											Передан в доставку
+										</option>
+										<option value="completed">
+											Завершён
+										</option>
+										<option value="cancelled">
+											Отменён
+										</option>
+									</select>
+								</div>
+								<div class="field">
+									<label for="status-comment">
+										Комментарий к изменению
+									</label>
+									<textarea class="input" id="status-comment" rows="3" maxlength="300">
+									</textarea>
+								</div>
+								<button class="btn btn--primary" type="submit" data-js-enable disabled>
+									Сохранить статус
+								</button>
+								<p role="status" data-order-feedback>
+								</p>
+							</form>
+							<p class="field__hint">
+								Смена статуса сохраняется только в этом браузере. Уведомления покупателю не отправляются.
+							</p>
+						</aside>
+					</div>
+				</main>
+				<footer class="admin-shell__footer">
+					NORDSHIFT · Прототип управления магазином
+				</footer>
+			</div>
+		</div>
+		<noscript>
+			<p class="prototype-bar">
+				Для переключения видов, фильтров, корзины и сохранения включите JavaScript. Ссылки и каталог доступны без него.
+			</p>
+		</noscript>
+		<script type="module" src="../assets/js/main.js">
+		</script>
+	</body>
+</html>

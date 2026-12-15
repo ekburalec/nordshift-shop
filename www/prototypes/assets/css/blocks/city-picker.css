@@ -1,0 +1,51 @@
+.city-confirmation {
+	position: absolute;
+	z-index: 12;
+	inset-block-start: calc(100% + var(--space-1));
+	inset-inline-start: 0;
+	display: grid;
+	width: min(18rem, calc(100vw - var(--space-8)));
+	gap: var(--space-3);
+	padding: var(--space-3);
+	border: var(--border-width) solid var(--color-border-strong);
+	border-top: 2px solid var(--color-accent);
+	border-radius: var(--radius-md);
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+	box-shadow: var(--shadow-lg);
+	font-size: var(--text-sm);
+}
+
+.city-confirmation__actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2);
+}
+
+.city-picker__body {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.city-picker__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--space-4);
+}
+
+.city-picker__option.btn {
+	gap: var(--space-1);
+	padding-inline: 0;
+	color: var(--color-text-primary);
+	text-decoration-style: dotted;
+	text-underline-offset: 0.25em;
+}
+
+.city-picker__option .icon {
+	color: var(--color-accent);
+}
+
+.city-picker__option[aria-pressed="true"] {
+	font-weight: var(--weight-bold);
+	text-decoration-style: solid;
+}

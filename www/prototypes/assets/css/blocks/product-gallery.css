@@ -1,0 +1,10 @@
+.product-gallery {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.product-gallery--fullscreen {
+	padding: var(--space-4);
+	background: var(--color-background-muted);
+	border-radius: var(--radius-xl);
+}

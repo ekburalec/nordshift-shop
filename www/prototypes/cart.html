@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Корзина и оформление. Интерактивный HTML-прототип магазина NORDSHIFT с демонстрационными данными.">
+		<meta name="robots" content="noindex, nofollow">
+		<title>
+			Корзина и оформление — NORDSHIFT
+		</title>
+		<link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml">
+		<link rel="stylesheet" href="assets/css/main.css">
+	</head>
+	<body>
+		<a class="skip-link" href="#main">
+			К содержимому
+		</a>
+		<div class="prototype-bar">
+			<div class="prototype-bar__inner">
+				<p>
+					Прототип · цены, товары и заказы — демоданные
+				</p>
+				<div class="prototype-bar__actions">
+					<a href="ui/ui.html">
+						Дизайн-система
+					</a>
+					<a href="admin/products.html">
+						Админка
+					</a>
+					<button class="btn btn--ghost" type="button" data-prototype-theme aria-label="Тёмная тема" aria-pressed="false">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#theme">
+							</use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+		<header class="store-header store-header--page dark-mode">
+			<div class="store-header__service-row">
+				<button class="header-location store-header__city" type="button" data-modal="city-dialog" aria-haspopup="dialog" disabled>
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#pin">
+						</use>
+					</svg>
+					<span class="sr-only">
+						Город:
+					</span>
+					<span class="header-location__city" data-current-city>
+						Екатеринбург
+					</span>
+				</button>
+				<span class="store-header__service-message">
+					Техника, экипировка и детали для зимних маршрутов
+				</span>
+				<button class="btn btn--link store-header__delivery" type="button" data-modal="delivery-dialog">
+					Доставка и оплата
+				</button>
+			</div>
+			<div class="store-header__row">
+				<a class="store-header__logo" href="home.html">
+					NORDSHIFT
+				</a>
+				<details class="catalog-menu catalog-menu--page" data-catalog-menu>
+					<summary class="btn btn--primary">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#menu">
+							</use>
+						</svg>
+						Каталог
+					</summary>
+					<nav class="catalog-menu__panel" aria-label="Разделы каталога">
+						<a href="catalog.html?category=snowmobiles">
+							Снегоходы
+						</a>
+						<a href="catalog.html?category=equipment">
+							Экипировка
+						</a>
+						<a href="catalog.html?category=spare_parts">
+							Запчасти
+						</a>
+					</nav>
+				</details>
+				<form class="store-header__search" action="catalog.html" role="search">
+					<label class="sr-only" for="header-query">
+						Название, модель или артикул
+					</label>
+					<input class="input" id="header-query" name="q" type="search" placeholder="Название, модель или артикул">
+					<button class="btn btn--ghost" type="submit" aria-label="Найти товары">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#search">
+							</use>
+						</svg>
+					</button>
+				</form>
+				<div class="store-header__actions">
+					<button class="btn btn--ghost" type="button" data-modal="favorites-dialog" aria-label="Избранные товары">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#heart">
+							</use>
+						</svg>
+					</button>
+					<a class="btn btn--ghost" href="cart.html" aria-label="Корзина">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#cart">
+							</use>
+						</svg>
+						<span data-cart-count>
+							0
+						</span>
+					</a>
+				</div>
+			</div>
+		</header>
+		<main class="storefront-page storefront-page--inner" id="main" data-cart-page>
+			<nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки">
+				<a href="home.html">
+					Главная
+				</a>
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+					<path d="M1 8h14m-4-4 4 4-4 4"/>
+				</svg>
+				<span aria-current="page">
+					Корзина
+				</span>
+			</nav>
+			<div class="storefront-page__heading">
+				<h1>
+					Корзина
+				</h1>
+				<p>
+					Проверьте товары перед оформлением
+				</p>
+			</div>
+			<div class="cart-page__empty" data-cart-empty hidden>
+				<h2>
+					В корзине пока пусто
+				</h2>
+				<p>
+					Выберите технику, экипировку или детали для следующего выезда.
+				</p>
+				<a class="btn btn--primary" href="catalog.html">
+					Перейти в каталог
+				</a>
+			</div>
+			<div class="cart-page__layout" data-cart-layout>
+				<div>
+					<section data-cart-items-section aria-labelledby="cart-items-title">
+						<h2 class="sr-only" id="cart-items-title">
+							Товары в корзине
+						</h2>
+						<div data-cart-items>
+							<article class="cart-page__item">
+								<img src="assets/img/helmet.svg" alt="Условное изображение: Шлем с подогревом визора" width="140" height="140">
+								<div>
+									<h2>
+										Шлем с подогревом визора
+									</h2>
+									<p>
+										24 900 ₽
+									</p>
+								</div>
+							</article>
+							<article class="cart-page__item">
+								<img src="assets/img/belt.svg" alt="Условное изображение: Приводной ремень вариатора" width="140" height="140">
+								<div>
+									<h2>
+										Приводной ремень вариатора
+									</h2>
+									<p>
+										8 900 ₽
+									</p>
+								</div>
+							</article>
+						</div>
+						<p class="cart-page__feedback" role="status" data-cart-feedback>
+						</p>
+						<button class="btn btn--link" type="button" data-cart-undo hidden>
+							Вернуть удалённый товар
+						</button>
+						<a class="btn btn--link" href="catalog.html">
+							Продолжить покупки
+						</a>
+					</section>
+					<section class="cart-page__checkout" id="checkout" data-checkout hidden>
+						<h2 tabindex="-1" data-checkout-heading>
+							Оформление заказа
+						</h2>
+						<button class="btn btn--link" type="button" data-back-to-cart>
+							Вернуться в корзину
+						</button>
+						<form class="checkout-form" data-checkout-form>
+							<fieldset>
+								<legend>
+									Получатель
+								</legend>
+								<div class="cart-page__fields">
+									<div class="field">
+										<label class="field__label" for="customer-name">
+											Имя и фамилия
+										</label>
+										<input class="input" id="customer-name" name="customer-name" type="text" value="" autocomplete="name" minlength="2" required>
+									</div>
+									<div class="field">
+										<label class="field__label" for="customer-phone">
+											Телефон
+										</label>
+										<input class="input" id="customer-phone" name="customer-phone" type="tel" value="" autocomplete="tel" pattern="\+?[0-9 ]{10,20}" title="Введите номер цифрами, например +79990000000" required>
+									</div>
+									<div class="field">
+										<label class="field__label" for="customer-email">
+											Email
+										</label>
+										<input class="input" id="customer-email" name="customer-email" type="email" value="" autocomplete="email" required>
+									</div>
+								</div>
+							</fieldset>
+							<fieldset>
+								<legend>
+									Доставка
+								</legend>
+								<div class="field">
+									<label class="field__label" for="delivery-method">
+										Способ получения
+									</label>
+									<select class="input" id="delivery-method" name="delivery-method">
+										<option value="pickup">
+											Самовывоз
+										</option>
+										<option value="transport">
+											Транспортная компания
+										</option>
+									</select>
+								</div>
+								<div class="cart-page__address" data-delivery-address hidden>
+									<div class="field">
+										<label class="field__label" for="customer-region">
+											Город / регион
+										</label>
+										<input class="input" id="customer-region" name="customer-region" type="text" value="" autocomplete="address-level2">
+									</div>
+									<div class="field">
+										<label class="field__label" for="customer-address">
+											Адрес доставки
+										</label>
+										<input class="input" id="customer-address" name="customer-address" type="text" value="" autocomplete="street-address">
+									</div>
+								</div>
+								<p class="field__hint" data-delivery-hint>
+									Самовывоз — без стоимости доставки в демосценарии. Адрес магазина согласуется.
+								</p>
+							</fieldset>
+							<fieldset>
+								<legend>
+									Оплата
+								</legend>
+								<div class="field">
+									<label class="field__label" for="payment-method">
+										Способ оплаты
+									</label>
+									<select class="input" id="payment-method" name="payment-method">
+										<option value="invoice">
+											По счёту
+										</option>
+										<option value="on-receipt">
+											При получении
+										</option>
+									</select>
+								</div>
+								<p class="field__hint">
+									Платёж не проводится. Доступные способы уточняются до запуска.
+								</p>
+							</fieldset>
+							<div class="field">
+								<label for="order-comment">
+									Комментарий к заказу
+								</label>
+								<textarea class="input" id="order-comment" name="order-comment" rows="3">
+								</textarea>
+							</div>
+							<label class="field__control" for="order-consent">
+								<input id="order-consent" name="order-consent" type="checkbox" required>
+								Согласен на обработку персональных данных
+							</label>
+							<button class="btn btn--link" type="button" data-modal="privacy-dialog">
+								Прочитать условия согласия
+							</button>
+							<p class="field__hint">
+								Контакты не отправляются и не сохраняются в браузере.
+							</p>
+							<button class="btn btn--primary btn--large" type="submit" data-js-enable disabled>
+								Подтвердить демозаказ
+							</button>
+							<p role="status" data-checkout-feedback>
+							</p>
+						</form>
+					</section>
+				</div>
+				<aside class="cart-summary cart-page__summary" aria-labelledby="cart-summary-title" data-cart-summary>
+					<h2 id="cart-summary-title">
+						Ваш заказ
+					</h2>
+					<dl>
+						<div>
+							<dt>
+								Товары,
+								<span data-summary-count>
+									2
+								</span>
+								шт.
+							</dt>
+							<dd data-summary-subtotal>
+								33 800 ₽
+							</dd>
+						</div>
+						<div>
+							<dt>
+								Доставка
+							</dt>
+							<dd data-summary-delivery>
+								Рассчитывается отдельно
+							</dd>
+						</div>
+						<div class="cart-page__total">
+							<dt>
+								Итого за товары
+							</dt>
+							<dd data-summary-total>
+								33 800 ₽
+							</dd>
+						</div>
+					</dl>
+					<button class="btn btn--primary btn--full-width" type="button" data-open-checkout data-js-enable disabled>
+						Оформить заказ
+					</button>
+					<p class="field__hint">
+						При доставке транспортной компанией окончательная сумма будет согласована отдельно.
+					</p>
+				</aside>
+			</div>
+			<section class="cart-page__success" data-order-success hidden>
+				<h2 tabindex="-1" data-success-heading>
+					Демозаказ оформлен
+				</h2>
+				<p>
+					Вы прошли сценарий оформления. Реальный заказ не создан, оплата не проводилась.
+				</p>
+				<a class="btn btn--primary" href="catalog.html">
+					Вернуться в каталог
+				</a>
+			</section>
+		</main>
+		<footer class="store-footer store-footer--page dark-mode">
+			<div class="store-footer__inner">
+				<div>
+					<a class="store-footer__logo" href="home.html">
+						NORDSHIFT
+					</a>
+					<p>
+						Техника и снаряжение для вашей зимы.
+					</p>
+				</div>
+				<nav aria-label="Каталог в подвале">
+					<a href="catalog.html?category=snowmobiles">
+						Снегоходы
+					</a>
+					<a href="catalog.html?category=equipment">
+						Экипировка
+					</a>
+					<a href="catalog.html?category=spare_parts">
+						Запчасти
+					</a>
+				</nav>
+				<nav aria-label="Информация покупателю">
+					<button class="btn btn--link" type="button" data-modal="delivery-dialog">
+						Доставка и оплата
+					</button>
+					<button class="btn btn--link" type="button" data-modal="privacy-dialog">
+						Персональные данные
+					</button>
+					<a href="cart.html">
+						Корзина
+					</a>
+				</nav>
+			</div>
+			<div class="store-footer__bottom">
+				<p>
+					© 2026 NORDSHIFT
+				</p>
+				<p>
+					Демонстрация интерфейса. Оформление не создаёт реальный заказ.
+				</p>
+			</div>
+		</footer>
+		<dialog class="modal" id="delivery-dialog" data-dialog aria-labelledby="delivery-dialog-title">
+			<div class="modal__header">
+				<h2 id="delivery-dialog-title">
+					Доставка и оплата
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<p>
+					Доставка техники и деталей требует расчёта для конкретного региона. В прототипе показаны самовывоз и доставка по согласованию, без обещания цены и сроков.
+				</p>
+				<p>
+					Способы оплаты и условия кредита уточняются до запуска магазина.
+				</p>
+			</div>
+		</dialog>
+		<dialog class="modal" id="privacy-dialog" data-dialog aria-labelledby="privacy-dialog-title">
+			<div class="modal__header">
+				<h2 id="privacy-dialog-title">
+					Персональные данные
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<p>
+					Это прототип формы согласия. Юридический текст и оператор персональных данных будут указаны перед запуском. Введённые контакты никуда не отправляются и не сохраняются.
+				</p>
+			</div>
+		</dialog>
+		<dialog class="modal" id="favorites-dialog" data-dialog aria-labelledby="favorites-dialog-title">
+			<div class="modal__header">
+				<h2 id="favorites-dialog-title">
+					Избранные товары
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<ul class="storefront-page__favorites" data-favorites-list>
+				</ul>
+				<p data-favorites-empty>
+					Добавляйте товары в избранное в карточке или в режиме списка каталога.
+				</p>
+			</div>
+		</dialog>
+		<noscript>
+			<p class="prototype-bar">
+				Для переключения видов, фильтров, корзины и сохранения включите JavaScript. Ссылки и каталог доступны без него.
+			</p>
+		</noscript>
+		<script type="module" src="assets/js/main.js">
+		</script>
+	</body>
+</html>

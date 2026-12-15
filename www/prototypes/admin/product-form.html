@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Редактор товара. Интерактивный HTML-прототип магазина NORDSHIFT с демонстрационными данными.">
+		<meta name="robots" content="noindex, nofollow">
+		<title>
+			Редактор товара — NORDSHIFT
+		</title>
+		<link rel="icon" href="../assets/img/icons/favicon.svg" type="image/svg+xml">
+		<link rel="stylesheet" href="../assets/css/main.css">
+	</head>
+	<body>
+		<a class="skip-link" href="#main">
+			К содержимому
+		</a>
+		<div class="prototype-bar">
+			<div class="prototype-bar__inner">
+				<p>
+					Прототип · цены, товары и заказы — демоданные
+				</p>
+				<div class="prototype-bar__actions">
+					<a href="../ui/ui.html">
+						Дизайн-система
+					</a>
+					<a href="../home.html">
+						В магазин
+					</a>
+					<button class="btn btn--ghost" type="button" data-prototype-theme aria-label="Тёмная тема" aria-pressed="false">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#theme">
+							</use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+		<div class="admin-shell">
+			<header class="admin-shell__sidebar dark-mode">
+				<a class="admin-shell__logo" href="products.html">
+					NORDSHIFT
+					<span>
+						Управление магазином
+					</span>
+				</a>
+				<nav aria-label="Разделы управления">
+					<a href="products.html" aria-current="page">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#grid">
+							</use>
+						</svg>
+						Товары
+					</a>
+					<a href="orders.html">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#box">
+							</use>
+						</svg>
+						Заказы
+					</a>
+					<a href="../home.html">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#external">
+							</use>
+						</svg>
+						Витрина магазина
+					</a>
+				</nav>
+				<p class="admin-shell__sidebar-note">
+					Демонстрационные данные.
+					<br>
+					Изменения сохраняются только в этом браузере.
+				</p>
+			</header>
+			<div class="admin-shell__workspace">
+				<main id="main" class="admin-shell__main">
+					<div class="admin-shell__heading">
+						<div>
+							<p class="admin-shell__breadcrumb">
+								Магазин / Редактор товара
+							</p>
+							<h1>
+								Редактор товара
+							</h1>
+						</div>
+					</div>
+					<a class="btn btn--link" href="products.html">
+						К списку товаров
+					</a>
+					<form class="admin-editor" data-product-editor>
+						<div class="admin-editor__body">
+							<fieldset>
+								<legend>
+									Основное
+								</legend>
+								<div class="field">
+									<label class="field__label" for="edit-title">
+										Название
+									</label>
+									<input class="input" id="edit-title" name="edit-title" type="text" value="Снегоход BRP Summit" required maxlength="150">
+								</div>
+								<div class="field">
+									<label class="field__label" for="edit-category">
+										Раздел
+									</label>
+									<select class="input" id="edit-category" name="edit-category">
+										<option value="snowmobiles">
+											Снегоходы
+										</option>
+										<option value="equipment">
+											Экипировка
+										</option>
+										<option value="spare_parts">
+											Запчасти
+										</option>
+									</select>
+								</div>
+								<div class="field">
+									<label class="field__label" for="edit-brand">
+										Бренд
+									</label>
+									<input class="input" id="edit-brand" name="edit-brand" type="text" value="BRP" required>
+								</div>
+								<div class="field">
+									<label class="field__label" for="edit-article">
+										Артикул
+									</label>
+									<input class="input" id="edit-article" name="edit-article" type="text" value="NS-SM-001" required>
+								</div>
+								<div class="field">
+									<label for="edit-description">
+										Описание
+									</label>
+									<textarea class="input" id="edit-description" name="edit-description" rows="5" required>
+									</textarea>
+								</div>
+							</fieldset>
+							<fieldset>
+								<legend>
+									Цена и остаток
+								</legend>
+								<div class="admin-editor__fields">
+									<div class="field">
+										<label class="field__label" for="edit-price">
+											Цена, ₽
+										</label>
+										<input class="input" id="edit-price" name="edit-price" type="number" value="2390000" min="1" step="1" required>
+									</div>
+									<div class="field">
+										<label class="field__label" for="edit-stock">
+											Остаток, шт.
+										</label>
+										<input class="input" id="edit-stock" name="edit-stock" type="number" value="2" min="0" step="1" required>
+									</div>
+								</div>
+								<p class="field__hint">
+									Нулевой остаток блокирует покупку. Сведения в этом редакторе — локальные демоданные.
+								</p>
+							</fieldset>
+							<fieldset>
+								<legend>
+									Характеристики и варианты
+								</legend>
+								<div class="admin-editor__category" data-editor-category="snowmobiles">
+									<div class="field">
+										<label class="field__label" for="edit-kind">
+											Тип
+										</label>
+										<select class="input" id="edit-kind" name="edit-kind">
+											<option value="Горный">
+												Горный
+											</option>
+											<option value="Утилитарный">
+												Утилитарный
+											</option>
+											<option value="Туристический">
+												Туристический
+											</option>
+										</select>
+									</div>
+									<div class="field">
+										<label class="field__label" for="edit-year">
+											Год выпуска
+										</label>
+										<input class="input" id="edit-year" name="edit-year" type="number" value="2026" min="1990" max="2027">
+									</div>
+									<div class="field">
+										<label class="field__label" for="edit-mileage">
+											Пробег, км
+										</label>
+										<input class="input" id="edit-mileage" name="edit-mileage" type="number" value="0" min="0">
+									</div>
+									<p class="field__hint">
+										Документы и отчёт об осмотре пока не добавлены.
+									</p>
+								</div>
+								<div class="admin-editor__category" data-editor-category="equipment" hidden>
+									<div class="field">
+										<label class="field__label" for="edit-sizes">
+											Размеры через запятую
+										</label>
+										<input class="input" id="edit-sizes" name="edit-sizes" type="text" value="M, L, XL">
+									</div>
+									<div class="field">
+										<label class="field__label" for="edit-colors">
+											Цвета через запятую
+										</label>
+										<input class="input" id="edit-colors" name="edit-colors" type="text" value="Графит, Оранжевый">
+									</div>
+								</div>
+								<div class="admin-editor__category" data-editor-category="spare_parts" hidden>
+									<div class="field">
+										<label class="field__label" for="edit-oem">
+											OEM-номер
+										</label>
+										<input class="input" id="edit-oem" name="edit-oem" type="text" value="">
+									</div>
+									<div class="field">
+										<label class="field__label" for="edit-vehicle">
+											Совместимая демомодель
+										</label>
+										<select class="input" id="edit-vehicle" name="edit-vehicle">
+											<option value="">
+												Нет данных
+											</option>
+											<option value="viking">
+												Stels Viking · 2025
+											</option>
+											<option value="summit">
+												BRP Summit · 2026
+											</option>
+										</select>
+									</div>
+								</div>
+							</fieldset>
+							<fieldset>
+								<legend>
+									Изображение и видео
+								</legend>
+								<img class="admin-editor__preview" data-editor-preview src="../assets/img/snowmobile.svg" alt="Предпросмотр условного изображения товара" width="240" height="180">
+								<div class="field">
+									<label class="field__label" for="edit-photo">
+										Выбрать изображение
+									</label>
+									<input class="input" id="edit-photo" name="edit-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="edit-photo-hint">
+								</div>
+								<p class="field__hint" id="edit-photo-hint">
+									Локальный предпросмотр JPG, PNG, WebP до 5 МБ. Файл не загружается на сервер и не сохраняется.
+								</p>
+								<p class="field__error" role="alert" data-image-error>
+								</p>
+								<div class="field">
+									<label class="field__label" for="edit-video">
+										Ссылка на видео
+									</label>
+									<input class="input" id="edit-video" name="edit-video" type="url" value="">
+								</div>
+							</fieldset>
+						</div>
+						<aside class="admin-editor__publication">
+							<h2>
+								Публикация
+							</h2>
+							<div class="field">
+								<label class="field__label" for="edit-publication">
+									Статус
+								</label>
+								<select class="input" id="edit-publication" name="edit-publication">
+									<option value="published">
+										Опубликован
+									</option>
+									<option value="draft">
+										Черновик
+									</option>
+								</select>
+							</div>
+							<button class="btn btn--primary btn--full-width" type="submit" data-js-enable disabled>
+								Сохранить товар
+							</button>
+							<a class="btn btn--secondary" data-editor-view href="../product.html?id=summit">
+								Посмотреть товар
+							</a>
+							<p class="field__hint">
+								Изменения доступны только в прототипах этого браузера.
+							</p>
+							<p role="status" data-editor-feedback>
+							</p>
+						</aside>
+					</form>
+				</main>
+				<footer class="admin-shell__footer">
+					NORDSHIFT · Прототип управления магазином
+				</footer>
+			</div>
+		</div>
+		<noscript>
+			<p class="prototype-bar">
+				Для переключения видов, фильтров, корзины и сохранения включите JavaScript. Ссылки и каталог доступны без него.
+			</p>
+		</noscript>
+		<script type="module" src="../assets/js/main.js">
+		</script>
+	</body>
+</html>

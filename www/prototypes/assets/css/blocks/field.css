@@ -1,0 +1,70 @@
+.field {
+	display: grid;
+	gap: var(--space-2);
+	min-width: 0;
+}
+
+.field__label {
+	font-weight: var(--weight-medium);
+}
+
+.field__hint {
+	color: var(--color-text-muted);
+	font-size: var(--text-sm);
+}
+
+.field__error {
+	color: var(--color-danger);
+	font-size: var(--text-sm);
+}
+
+.field__control {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: var(--control-hit);
+	cursor: pointer;
+}
+
+.field__control input {
+	width: var(--space-5);
+	height: var(--space-5);
+	flex: none;
+}
+
+.field__control .field__toggle {
+	appearance: none;
+	width: var(--space-12);
+	height: var(--space-6);
+	background: var(--color-border-strong);
+	border-radius: var(--radius-full);
+	position: relative;
+	border: var(--border-width) solid var(--color-border-strong);
+}
+
+.field__toggle::after {
+	content: '';
+	position: absolute;
+	width: var(--space-5);
+	height: var(--space-5);
+	left: var(--border-width);
+	top: var(--border-width);
+	background: var(--color-text-inverse);
+	border-radius: var(--radius-full);
+	transition: transform var(--transition-base);
+}
+
+.field__toggle:checked {
+	background: var(--color-accent);
+	border-color: var(--color-accent);
+}
+
+.field__toggle:checked::after {
+	background: var(--color-on-accent);
+	transform: translateX(var(--space-6));
+}
+
+.field__range {
+	width: 100%;
+	min-height: var(--control-hit);
+}

@@ -1,0 +1,55 @@
+.input {
+	width: 100%;
+	min-width: 0;
+	min-height: var(--control-height);
+	padding: var(--space-3) var(--space-4);
+	border: var(--border-width) solid var(--color-border-strong);
+	border-radius: var(--radius-input);
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+	font-size: var(--text-base);
+	transition: border-color var(--transition-base);
+}
+
+.input::placeholder {
+	color: var(--color-text-muted);
+	opacity: 1;
+}
+
+.input:hover {
+	border-color: var(--color-text-muted);
+}
+
+.input:focus, .input--focus {
+	border-color: var(--color-focus);
+	outline: var(--focus-width) solid var(--color-focus);
+	outline-offset: var(--focus-width);
+}
+
+.input--error, .input[aria-invalid="true"] {
+	border-color: var(--color-danger);
+}
+
+.input--success {
+	border-color: var(--color-success);
+}
+
+.input:disabled {
+	background: var(--color-background-muted);
+	color: var(--color-text-muted);
+	cursor: not-allowed;
+}
+
+textarea.input {
+	min-height: var(--space-24);
+	resize: vertical;
+}
+
+select.input {
+	padding-right: var(--space-8);
+	cursor: pointer;
+}
+
+.select {
+	display: block;
+}

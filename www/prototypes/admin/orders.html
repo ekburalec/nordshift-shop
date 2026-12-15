@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Заказы. Интерактивный HTML-прототип магазина NORDSHIFT с демонстрационными данными.">
+		<meta name="robots" content="noindex, nofollow">
+		<title>
+			Заказы — NORDSHIFT
+		</title>
+		<link rel="icon" href="../assets/img/icons/favicon.svg" type="image/svg+xml">
+		<link rel="stylesheet" href="../assets/css/main.css">
+	</head>
+	<body>
+		<a class="skip-link" href="#main">
+			К содержимому
+		</a>
+		<div class="prototype-bar">
+			<div class="prototype-bar__inner">
+				<p>
+					Прототип · цены, товары и заказы — демоданные
+				</p>
+				<div class="prototype-bar__actions">
+					<a href="../ui/ui.html">
+						Дизайн-система
+					</a>
+					<a href="../home.html">
+						В магазин
+					</a>
+					<button class="btn btn--ghost" type="button" data-prototype-theme aria-label="Тёмная тема" aria-pressed="false">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#theme">
+							</use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+		<div class="admin-shell">
+			<header class="admin-shell__sidebar dark-mode">
+				<a class="admin-shell__logo" href="products.html">
+					NORDSHIFT
+					<span>
+						Управление магазином
+					</span>
+				</a>
+				<nav aria-label="Разделы управления">
+					<a href="products.html">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#grid">
+							</use>
+						</svg>
+						Товары
+					</a>
+					<a href="orders.html" aria-current="page">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#box">
+							</use>
+						</svg>
+						Заказы
+					</a>
+					<a href="../home.html">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="../assets/img/icons/sprite.svg#external">
+							</use>
+						</svg>
+						Витрина магазина
+					</a>
+				</nav>
+				<p class="admin-shell__sidebar-note">
+					Демонстрационные данные.
+					<br>
+					Изменения сохраняются только в этом браузере.
+				</p>
+			</header>
+			<div class="admin-shell__workspace">
+				<main id="main" class="admin-shell__main">
+					<div class="admin-shell__heading">
+						<div>
+							<p class="admin-shell__breadcrumb">
+								Магазин / Заказы
+							</p>
+							<h1>
+								Заказы
+							</h1>
+						</div>
+					</div>
+					<div class="admin-list" data-admin-orders>
+						<div class="admin-list__toolbar">
+							<div class="field">
+								<label class="field__label" for="admin-order-query">
+									Номер заказа или покупатель
+								</label>
+								<input class="input" id="admin-order-query" name="admin-order-query" type="search" value="">
+							</div>
+							<div class="field">
+								<label class="field__label" for="admin-order-status">
+									Статус
+								</label>
+								<select class="input" id="admin-order-status" name="admin-order-status">
+									<option value="">
+										Все статусы
+									</option>
+									<option value="new">
+										Новый
+									</option>
+									<option value="processing">
+										В обработке
+									</option>
+									<option value="shipped">
+										Передан в доставку
+									</option>
+									<option value="completed">
+										Завершён
+									</option>
+									<option value="cancelled">
+										Отменён
+									</option>
+								</select>
+							</div>
+						</div>
+						<p role="status" data-admin-count>
+							4 заказа
+						</p>
+						<div class="table-scroll" tabindex="0" role="region" aria-label="Заказы магазина">
+							<table class="table admin-list__table">
+								<caption>
+									Заказы магазина · демоданные
+								</caption>
+								<thead>
+									<tr>
+										<th scope="col">
+											Заказ
+										</th>
+										<th scope="col">
+											Создан
+										</th>
+										<th scope="col">
+											Покупатель
+										</th>
+										<th scope="col">
+											Статус
+										</th>
+										<th scope="col">
+											Оплата
+										</th>
+										<th scope="col">
+											Сумма товаров
+										</th>
+										<th scope="col">
+											Действия
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr data-admin-order="1042">
+										<th scope="row">
+											<a href="order.html?id=1042">
+												№ 1042
+											</a>
+										</th>
+										<td>
+											14.12.2026, 10:24
+										</td>
+										<td>
+											Покупатель №1
+										</td>
+										<td data-order-row-status>
+											Новый
+										</td>
+										<td>
+											Ожидает оплаты
+										</td>
+										<td>
+											33 800 ₽
+										</td>
+										<td>
+											<a class="btn btn--link" href="order.html?id=1042">
+												Открыть
+												<span class="sr-only">
+													заказ № 1042
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-order="1041">
+										<th scope="row">
+											<a href="order.html?id=1041">
+												№ 1041
+											</a>
+										</th>
+										<td>
+											13.12.2026, 16:10
+										</td>
+										<td>
+											Покупатель №2
+										</td>
+										<td data-order-row-status>
+											В обработке
+										</td>
+										<td>
+											Оплачен · демо
+										</td>
+										<td>
+											42 900 ₽
+										</td>
+										<td>
+											<a class="btn btn--link" href="order.html?id=1041">
+												Открыть
+												<span class="sr-only">
+													заказ № 1041
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-order="1040">
+										<th scope="row">
+											<a href="order.html?id=1040">
+												№ 1040
+											</a>
+										</th>
+										<td>
+											12.12.2026, 12:05
+										</td>
+										<td>
+											Покупатель №3
+										</td>
+										<td data-order-row-status>
+											Передан в доставку
+										</td>
+										<td>
+											Оплачен · демо
+										</td>
+										<td>
+											18 900 ₽
+										</td>
+										<td>
+											<a class="btn btn--link" href="order.html?id=1040">
+												Открыть
+												<span class="sr-only">
+													заказ № 1040
+												</span>
+											</a>
+										</td>
+									</tr>
+									<tr data-admin-order="1039">
+										<th scope="row">
+											<a href="order.html?id=1039">
+												№ 1039
+											</a>
+										</th>
+										<td>
+											11.12.2026, 09:40
+										</td>
+										<td>
+											Покупатель №4
+										</td>
+										<td data-order-row-status>
+											Завершён
+										</td>
+										<td>
+											Оплачен · демо
+										</td>
+										<td>
+											8 900 ₽
+										</td>
+										<td>
+											<a class="btn btn--link" href="order.html?id=1039">
+												Открыть
+												<span class="sr-only">
+													заказ № 1039
+												</span>
+											</a>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="admin-list__empty" data-admin-empty hidden>
+							<h2>
+								Заказы не найдены
+							</h2>
+							<p>
+								Попробуйте другой номер или статус.
+							</p>
+							<button class="btn btn--secondary" type="button" data-admin-reset>
+								Сбросить фильтры
+							</button>
+						</div>
+					</div>
+				</main>
+				<footer class="admin-shell__footer">
+					NORDSHIFT · Прототип управления магазином
+				</footer>
+			</div>
+		</div>
+		<noscript>
+			<p class="prototype-bar">
+				Для переключения видов, фильтров, корзины и сохранения включите JavaScript. Ссылки и каталог доступны без него.
+			</p>
+		</noscript>
+		<script type="module" src="../assets/js/main.js">
+		</script>
+	</body>
+</html>

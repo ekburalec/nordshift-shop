@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Товар. Интерактивный HTML-прототип магазина NORDSHIFT с демонстрационными данными.">
+		<meta name="robots" content="noindex, nofollow">
+		<title>
+			Товар — NORDSHIFT
+		</title>
+		<link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml">
+		<link rel="stylesheet" href="assets/css/main.css">
+	</head>
+	<body>
+		<a class="skip-link" href="#main">
+			К содержимому
+		</a>
+		<div class="prototype-bar">
+			<div class="prototype-bar__inner">
+				<p>
+					Прототип · цены, товары и заказы — демоданные
+				</p>
+				<div class="prototype-bar__actions">
+					<a href="ui/ui.html">
+						Дизайн-система
+					</a>
+					<a href="admin/products.html">
+						Админка
+					</a>
+					<button class="btn btn--ghost" type="button" data-prototype-theme aria-label="Тёмная тема" aria-pressed="false">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#theme">
+							</use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+		<header class="store-header store-header--page dark-mode">
+			<div class="store-header__service-row">
+				<button class="header-location store-header__city" type="button" data-modal="city-dialog" aria-haspopup="dialog" disabled>
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#pin">
+						</use>
+					</svg>
+					<span class="sr-only">
+						Город:
+					</span>
+					<span class="header-location__city" data-current-city>
+						Екатеринбург
+					</span>
+				</button>
+				<span class="store-header__service-message">
+					Техника, экипировка и детали для зимних маршрутов
+				</span>
+				<button class="btn btn--link store-header__delivery" type="button" data-modal="delivery-dialog">
+					Доставка и оплата
+				</button>
+			</div>
+			<div class="store-header__row">
+				<a class="store-header__logo" href="home.html">
+					NORDSHIFT
+				</a>
+				<details class="catalog-menu catalog-menu--page" data-catalog-menu>
+					<summary class="btn btn--primary">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#menu">
+							</use>
+						</svg>
+						Каталог
+					</summary>
+					<nav class="catalog-menu__panel" aria-label="Разделы каталога">
+						<a href="catalog.html?category=snowmobiles">
+							Снегоходы
+						</a>
+						<a href="catalog.html?category=equipment">
+							Экипировка
+						</a>
+						<a href="catalog.html?category=spare_parts">
+							Запчасти
+						</a>
+					</nav>
+				</details>
+				<form class="store-header__search" action="catalog.html" role="search">
+					<label class="sr-only" for="header-query">
+						Название, модель или артикул
+					</label>
+					<input class="input" id="header-query" name="q" type="search" placeholder="Название, модель или артикул">
+					<button class="btn btn--ghost" type="submit" aria-label="Найти товары">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#search">
+							</use>
+						</svg>
+					</button>
+				</form>
+				<div class="store-header__actions">
+					<button class="btn btn--ghost" type="button" data-modal="favorites-dialog" aria-label="Избранные товары">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#heart">
+							</use>
+						</svg>
+					</button>
+					<a class="btn btn--ghost" href="cart.html" aria-label="Корзина" data-cart-drawer-trigger>
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#cart">
+							</use>
+						</svg>
+						<span data-cart-count>
+							0
+						</span>
+					</a>
+				</div>
+			</div>
+		</header>
+		<main class="storefront-page storefront-page--inner" id="main" data-product-page>
+			<nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки">
+				<a href="home.html">
+					Главная
+				</a>
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+					<path d="M1 8h14m-4-4 4 4-4 4"/>
+				</svg>
+				<span aria-current="page">
+					Товар
+				</span>
+			</nav>
+			<div class="product-page">
+				<div class="product-gallery">
+					<button class="product-page__zoom" type="button" data-modal="gallery-dialog" aria-label="Увеличить изображение товара">
+						<img data-product-image src="assets/img/snowmobile.svg" alt="Схематичное изображение снегохода" width="640" height="520">
+					</button>
+					<p class="field__hint">
+						Условное изображение. Фотографии и видео будут добавлены в каталог.
+					</p>
+				</div>
+				<section class="product-purchase-panel product-page__purchase">
+					<p class="field__hint" data-product-article>
+						NS-SM-001
+					</p>
+					<h1 data-product-title>
+						Снегоход BRP Summit
+					</h1>
+					<p data-product-spec>
+						Горный · 2026 · новый
+					</p>
+					<p class="product-page__price" data-product-price>
+						2 390 000 ₽
+					</p>
+					<p data-product-stock>
+						В наличии · демо
+					</p>
+					<div data-product-equipment hidden>
+						<div class="field">
+							<label class="field__label" for="product-size">
+								Размер
+							</label>
+							<select class="input" id="product-size" name="product-size">
+								<option value="">
+									Выберите размер
+								</option>
+								<option value="M">
+									M
+								</option>
+								<option value="L">
+									L
+								</option>
+								<option value="XL">
+									XL
+								</option>
+							</select>
+						</div>
+						<div class="field">
+							<label class="field__label" for="product-color">
+								Цвет
+							</label>
+							<select class="input" id="product-color" name="product-color">
+								<option value="graphite">
+									Графит
+								</option>
+								<option value="orange">
+									Оранжевый
+								</option>
+							</select>
+						</div>
+						<button class="btn btn--link" type="button" data-modal="size-dialog">
+							Таблица размеров
+						</button>
+					</div>
+					<div class="product-page__buy">
+						<div class="field">
+							<label class="field__label" for="product-quantity">
+								Количество
+							</label>
+							<input class="input" id="product-quantity" name="product-quantity" type="number" value="1" min="1" max="2" data-product-quantity>
+						</div>
+						<button class="btn btn--primary" type="button" data-product-buy data-add-to-cart="summit" disabled data-js-enable>
+							В корзину
+						</button>
+					</div>
+					<div class="product-page__actions">
+						<button class="btn btn--secondary" type="button" data-product-favorite data-favorite="summit" aria-pressed="false">
+							<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+								<use href="assets/img/icons/sprite.svg#heart">
+								</use>
+							</svg>
+							В избранное
+						</button>
+						<button class="btn btn--link" type="button" data-modal="delivery-dialog">
+							Доставка и оплата
+						</button>
+					</div>
+					<p class="field__hint">
+						Цена и наличие демонстрационные. Стоимость доставки рассчитывается отдельно.
+					</p>
+				</section>
+			</div>
+			<div class="tabs product-page__details" data-tabs>
+				<div class="tabs__list" role="tablist" aria-label="Информация о товаре">
+					<button class="tabs__tab tabs__tab--active" type="button" id="tab-description" role="tab" aria-selected="true" aria-controls="description-panel">
+						Описание
+					</button>
+					<button class="tabs__tab" type="button" id="tab-specs" role="tab" aria-selected="false" aria-controls="specs-panel" tabindex="-1">
+						Характеристики
+					</button>
+					<button class="tabs__tab" type="button" id="tab-reviews" role="tab" aria-selected="false" aria-controls="reviews-panel" tabindex="-1">
+						Отзывы
+					</button>
+				</div>
+				<section id="description-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-description">
+					<h2>
+						О товаре
+					</h2>
+					<p data-product-description>
+						Для маршрутов по глубокому снегу. Состав комплектации, документы и условия передачи техники уточняются при заказе.
+					</p>
+					<div data-product-used hidden>
+						<h3>
+							Состояние и документы
+						</h3>
+						<p>
+							Осмотр не подтверждён. Отчёт, дефекты и документы необходимо запросить у продавца.
+						</p>
+					</div>
+				</section>
+				<section id="specs-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-specs" hidden>
+					<h2>
+						Характеристики
+					</h2>
+					<dl class="product-page__specs" data-product-specs>
+						<div>
+							<dt>
+								Бренд
+							</dt>
+							<dd>
+								BRP
+							</dd>
+						</div>
+						<div>
+							<dt>
+								Тип
+							</dt>
+							<dd>
+								Горный
+							</dd>
+						</div>
+						<div>
+							<dt>
+								Год
+							</dt>
+							<dd>
+								2026
+							</dd>
+						</div>
+					</dl>
+					<p class="field__hint">
+						Характеристики — демонстрационный набор, не технический паспорт.
+					</p>
+				</section>
+				<section id="reviews-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-reviews" hidden>
+					<h2>
+						Отзывы покупателей
+					</h2>
+					<p>
+						Отзывов пока нет. После покупки здесь можно будет поделиться опытом.
+					</p>
+				</section>
+			</div>
+			<section class="product-page__compatibility" data-product-compatibility hidden>
+				<h2>
+					Проверить совместимость
+				</h2>
+				<p>
+					Выберите технику. Результат основан на демонстрационных данных.
+				</p>
+				<div class="field">
+					<label class="field__label" for="fitment-vehicle">
+						Снегоход
+					</label>
+					<select class="input" id="fitment-vehicle" name="fitment-vehicle">
+						<option value="">
+							Выберите технику
+						</option>
+						<option value="viking">
+							Stels Viking · 2025
+						</option>
+						<option value="summit">
+							BRP Summit · 2026
+						</option>
+					</select>
+				</div>
+				<p data-fitment-result role="status">
+					Для проверки выберите снегоход.
+				</p>
+			</section>
+			<section class="storefront-page__section product-collection">
+				<div class="product-collection__head">
+					<h2>
+						Для вашего маршрута
+					</h2>
+					<a href="catalog.html">
+						Перейти в каталог
+					</a>
+				</div>
+				<ul class="product-collection__product-cards">
+					<li class="product-collection__item" data-catalog-item="helmet">
+						<article class="product-card product-card--grid" data-product-card data-product-id="helmet">
+							<a class="product-card__media" href="product.html?id=helmet">
+								<img class="product-card__image" data-card-gallery-image src="assets/img/helmet.svg" alt="Схематичное изображение: Шлем с подогревом визора" width="400" height="400" loading="lazy">
+							</a>
+							<div class="product-card__media-indicators" role="group" aria-label="Изображения товара"><button class="product-card__indicator product-card__indicator--active" type="button" data-card-slide="0" aria-label="Изображение 1 из 3" aria-pressed="true" disabled></button><button class="product-card__indicator" type="button" data-card-slide="1" aria-label="Изображение 2 из 3" aria-pressed="false" disabled></button><button class="product-card__indicator" type="button" data-card-slide="2" aria-label="Изображение 3 из 3" aria-pressed="false" disabled></button></div>
+							<div class="product-card__body">
+								<h3 class="product-card__title">
+									<a href="product.html?id=helmet">
+										Шлем с подогревом визора
+									</a>
+								</h3>
+								<p class="product-card__article">
+									NS-EQ-001
+								</p>
+								<div class="product-card__meta">
+									<p class="product-card__availability">
+										<span class="product-card__availability-mark" aria-hidden="true">
+										</span>
+										В наличии · демо
+									</p>
+									<p class="product-card__review-count">
+										Нет оценок
+									</p>
+								</div>
+								<details class="product-card__specs">
+									<summary class="product-card__specs-toggle">
+										Характеристики
+										<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+											<use href="assets/img/icons/sprite.svg#chevron">
+											</use>
+										</svg>
+									</summary>
+									<p>
+										Размеры M–XL · графит
+									</p>
+								</details>
+							</div>
+							<div class="product-card__purchase">
+								<div class="product-card__prices">
+									<p class="product-card__price">
+										24 900 ₽
+									</p>
+									<p class="product-card__financing">
+										В кредит
+										<span class="product-card__financing-value">
+											По запросу
+										</span>
+									</p>
+								</div>
+								<div class="product-card__purchase-controls">
+									<div class="product-card__quantity">
+										<label for="qty-related-helmet">
+											Количество: Шлем с подогревом визора
+										</label>
+										<input class="input" id="qty-related-helmet" data-card-quantity type="number" min="1" max="8" value="1">
+									</div>
+									<a class="btn btn--primary product-card__details-link" href="product.html?id=helmet">
+										Подробнее
+									</a>
+									<button class="btn btn--secondary product-card__purchase-action" type="button" data-add-to-cart="helmet" data-js-enable disabled>
+										В корзину
+									</button>
+								</div>
+							</div>
+							<div class="product-card__actions">
+								<button class="btn btn--ghost" type="button" data-favorite="helmet" aria-pressed="false" aria-label="В избранное: Шлем с подогревом визора">
+									<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+										<use href="assets/img/icons/sprite.svg#heart">
+										</use>
+									</svg>
+									<span class="product-card__action-label">
+										В избранное
+									</span>
+								</button>
+							</div>
+						</article>
+					</li>
+					<li class="product-collection__item" data-catalog-item="suit">
+						<article class="product-card product-card--grid" data-product-card data-product-id="suit">
+							<a class="product-card__media" href="product.html?id=suit">
+								<img class="product-card__image" data-card-gallery-image src="assets/img/suit.svg" alt="Схематичное изображение: Зимний снегоходный комбинезон" width="400" height="400" loading="lazy">
+							</a>
+							<div class="product-card__media-indicators" role="group" aria-label="Изображения товара"><button class="product-card__indicator product-card__indicator--active" type="button" data-card-slide="0" aria-label="Изображение 1 из 3" aria-pressed="true" disabled></button><button class="product-card__indicator" type="button" data-card-slide="1" aria-label="Изображение 2 из 3" aria-pressed="false" disabled></button><button class="product-card__indicator" type="button" data-card-slide="2" aria-label="Изображение 3 из 3" aria-pressed="false" disabled></button></div>
+							<div class="product-card__body">
+								<h3 class="product-card__title">
+									<a href="product.html?id=suit">
+										Зимний снегоходный комбинезон
+									</a>
+								</h3>
+								<p class="product-card__article">
+									NS-EQ-002
+								</p>
+								<div class="product-card__meta">
+									<p class="product-card__availability">
+										<span class="product-card__availability-mark" aria-hidden="true">
+										</span>
+										В наличии · демо
+									</p>
+									<p class="product-card__review-count">
+										Нет оценок
+									</p>
+								</div>
+								<details class="product-card__specs">
+									<summary class="product-card__specs-toggle">
+										Характеристики
+										<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+											<use href="assets/img/icons/sprite.svg#chevron">
+											</use>
+										</svg>
+									</summary>
+									<p>
+										Размеры M–XL · оранжевый
+									</p>
+								</details>
+							</div>
+							<div class="product-card__purchase">
+								<div class="product-card__prices">
+									<p class="product-card__price">
+										42 900 ₽
+									</p>
+									<p class="product-card__financing">
+										В кредит
+										<span class="product-card__financing-value">
+											По запросу
+										</span>
+									</p>
+								</div>
+								<div class="product-card__purchase-controls">
+									<div class="product-card__quantity">
+										<label for="qty-related-suit">
+											Количество: Зимний снегоходный комбинезон
+										</label>
+										<input class="input" id="qty-related-suit" data-card-quantity type="number" min="1" max="5" value="1">
+									</div>
+									<a class="btn btn--primary product-card__details-link" href="product.html?id=suit">
+										Подробнее
+									</a>
+									<button class="btn btn--secondary product-card__purchase-action" type="button" data-add-to-cart="suit" data-js-enable disabled>
+										В корзину
+									</button>
+								</div>
+							</div>
+							<div class="product-card__actions">
+								<button class="btn btn--ghost" type="button" data-favorite="suit" aria-pressed="false" aria-label="В избранное: Зимний снегоходный комбинезон">
+									<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+										<use href="assets/img/icons/sprite.svg#heart">
+										</use>
+									</svg>
+									<span class="product-card__action-label">
+										В избранное
+									</span>
+								</button>
+							</div>
+						</article>
+					</li>
+					<li class="product-collection__item" data-catalog-item="belt">
+						<article class="product-card product-card--grid" data-product-card data-product-id="belt">
+							<a class="product-card__media" href="product.html?id=belt">
+								<img class="product-card__image" data-card-gallery-image src="assets/img/belt.svg" alt="Схематичное изображение: Приводной ремень вариатора" width="400" height="400" loading="lazy">
+							</a>
+							<div class="product-card__media-indicators" role="group" aria-label="Изображения товара"><button class="product-card__indicator product-card__indicator--active" type="button" data-card-slide="0" aria-label="Изображение 1 из 3" aria-pressed="true" disabled></button><button class="product-card__indicator" type="button" data-card-slide="1" aria-label="Изображение 2 из 3" aria-pressed="false" disabled></button><button class="product-card__indicator" type="button" data-card-slide="2" aria-label="Изображение 3 из 3" aria-pressed="false" disabled></button></div>
+							<div class="product-card__body">
+								<h3 class="product-card__title">
+									<a href="product.html?id=belt">
+										Приводной ремень вариатора
+									</a>
+								</h3>
+								<p class="product-card__article">
+									NS-SP-001
+								</p>
+								<div class="product-card__meta">
+									<p class="product-card__availability">
+										<span class="product-card__availability-mark" aria-hidden="true">
+										</span>
+										В наличии · демо
+									</p>
+									<p class="product-card__review-count">
+										Нет оценок
+									</p>
+								</div>
+								<details class="product-card__specs">
+									<summary class="product-card__specs-toggle">
+										Характеристики
+										<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+											<use href="assets/img/icons/sprite.svg#chevron">
+											</use>
+										</svg>
+									</summary>
+									<p>
+										Трансмиссия · совместимость по модели
+									</p>
+								</details>
+							</div>
+							<div class="product-card__purchase">
+								<div class="product-card__prices">
+									<p class="product-card__price">
+										8 900 ₽
+									</p>
+									<p class="product-card__financing">
+										В кредит
+										<span class="product-card__financing-value">
+											По запросу
+										</span>
+									</p>
+								</div>
+								<div class="product-card__purchase-controls">
+									<div class="product-card__quantity">
+										<label for="qty-related-belt">
+											Количество: Приводной ремень вариатора
+										</label>
+										<input class="input" id="qty-related-belt" data-card-quantity type="number" min="1" max="12" value="1">
+									</div>
+									<a class="btn btn--primary product-card__details-link" href="product.html?id=belt">
+										Подробнее
+									</a>
+									<button class="btn btn--secondary product-card__purchase-action" type="button" data-add-to-cart="belt" data-js-enable disabled>
+										В корзину
+									</button>
+								</div>
+							</div>
+							<div class="product-card__actions">
+								<button class="btn btn--ghost" type="button" data-favorite="belt" aria-pressed="false" aria-label="В избранное: Приводной ремень вариатора">
+									<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+										<use href="assets/img/icons/sprite.svg#heart">
+										</use>
+									</svg>
+									<span class="product-card__action-label">
+										В избранное
+									</span>
+								</button>
+							</div>
+						</article>
+					</li>
+					<li class="product-collection__item" data-catalog-item="oil">
+						<article class="product-card product-card--grid" data-product-card data-product-id="oil">
+							<a class="product-card__media" href="product.html?id=oil">
+								<img class="product-card__image" data-card-gallery-image src="assets/img/oil.svg" alt="Схематичное изображение: Моторное масло для зимней техники" width="400" height="400" loading="lazy">
+							</a>
+							<div class="product-card__media-indicators" role="group" aria-label="Изображения товара"><button class="product-card__indicator product-card__indicator--active" type="button" data-card-slide="0" aria-label="Изображение 1 из 3" aria-pressed="true" disabled></button><button class="product-card__indicator" type="button" data-card-slide="1" aria-label="Изображение 2 из 3" aria-pressed="false" disabled></button><button class="product-card__indicator" type="button" data-card-slide="2" aria-label="Изображение 3 из 3" aria-pressed="false" disabled></button></div>
+							<div class="product-card__body">
+								<h3 class="product-card__title">
+									<a href="product.html?id=oil">
+										Моторное масло для зимней техники
+									</a>
+								</h3>
+								<p class="product-card__article">
+									NS-SP-002
+								</p>
+								<div class="product-card__meta">
+									<p class="product-card__availability">
+										<span class="product-card__availability-mark" aria-hidden="true">
+										</span>
+										В наличии · демо
+									</p>
+									<p class="product-card__review-count">
+										Нет оценок
+									</p>
+								</div>
+								<details class="product-card__specs">
+									<summary class="product-card__specs-toggle">
+										Характеристики
+										<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+											<use href="assets/img/icons/sprite.svg#chevron">
+											</use>
+										</svg>
+									</summary>
+									<p>
+										Двигатель · канистра 4 л
+									</p>
+								</details>
+							</div>
+							<div class="product-card__purchase">
+								<div class="product-card__prices">
+									<p class="product-card__price">
+										4 900 ₽
+									</p>
+									<p class="product-card__financing">
+										В кредит
+										<span class="product-card__financing-value">
+											По запросу
+										</span>
+									</p>
+								</div>
+								<div class="product-card__purchase-controls">
+									<div class="product-card__quantity">
+										<label for="qty-related-oil">
+											Количество: Моторное масло для зимней техники
+										</label>
+										<input class="input" id="qty-related-oil" data-card-quantity type="number" min="1" max="16" value="1">
+									</div>
+									<a class="btn btn--primary product-card__details-link" href="product.html?id=oil">
+										Подробнее
+									</a>
+									<button class="btn btn--secondary product-card__purchase-action" type="button" data-add-to-cart="oil" data-js-enable disabled>
+										В корзину
+									</button>
+								</div>
+							</div>
+							<div class="product-card__actions">
+								<button class="btn btn--ghost" type="button" data-favorite="oil" aria-pressed="false" aria-label="В избранное: Моторное масло для зимней техники">
+									<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+										<use href="assets/img/icons/sprite.svg#heart">
+										</use>
+									</svg>
+									<span class="product-card__action-label">
+										В избранное
+									</span>
+								</button>
+							</div>
+						</article>
+					</li>
+				</ul>
+			</section>
+		</main>
+		<footer class="store-footer store-footer--page dark-mode">
+			<div class="store-footer__inner">
+				<div>
+					<a class="store-footer__logo" href="home.html">
+						NORDSHIFT
+					</a>
+					<p>
+						Техника и снаряжение для вашей зимы.
+					</p>
+				</div>
+				<nav aria-label="Каталог в подвале">
+					<a href="catalog.html?category=snowmobiles">
+						Снегоходы
+					</a>
+					<a href="catalog.html?category=equipment">
+						Экипировка
+					</a>
+					<a href="catalog.html?category=spare_parts">
+						Запчасти
+					</a>
+				</nav>
+				<nav aria-label="Информация покупателю">
+					<button class="btn btn--link" type="button" data-modal="delivery-dialog">
+						Доставка и оплата
+					</button>
+					<button class="btn btn--link" type="button" data-modal="privacy-dialog">
+						Персональные данные
+					</button>
+					<a href="cart.html">
+						Корзина
+					</a>
+				</nav>
+			</div>
+			<div class="store-footer__bottom">
+				<p>
+					© 2026 NORDSHIFT
+				</p>
+				<p>
+					Демонстрация интерфейса. Оформление не создаёт реальный заказ.
+				</p>
+			</div>
+		</footer>
+		<dialog class="modal" id="gallery-dialog" data-dialog aria-labelledby="gallery-dialog-title">
+			<div class="modal__header">
+				<h2 id="gallery-dialog-title">
+					Изображение товара
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<img class="product-page__enlarged" data-product-image src="assets/img/snowmobile.svg" alt="Условное изображение товара" width="800" height="640">
+				<p>
+					Схематичная заглушка для будущих фотографий.
+				</p>
+			</div>
+		</dialog>
+		<dialog class="modal" id="size-dialog" data-dialog aria-labelledby="size-dialog-title">
+			<div class="modal__header">
+				<h2 id="size-dialog-title">
+					Таблица размеров
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<p>
+					Пример структуры. Перед покупкой используйте таблицу производителя.
+				</p>
+				<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица размеров">
+					<table class="table">
+						<caption>
+							Демонстрационная размерная сетка
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col">
+									Размер
+								</th>
+								<th scope="col">
+									Обхват головы, см
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">
+									M
+								</th>
+								<td>
+									57–58
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">
+									L
+								</th>
+								<td>
+									59–60
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">
+									XL
+								</th>
+								<td>
+									61–62
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p data-size-hint>
+					Для одежды и обуви измеряются другие параметры.
+				</p>
+			</div>
+		</dialog>
+		<dialog class="modal" id="delivery-dialog" data-dialog aria-labelledby="delivery-dialog-title">
+			<div class="modal__header">
+				<h2 id="delivery-dialog-title">
+					Доставка и оплата
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<p>
+					Доставка техники и деталей требует расчёта для конкретного региона. В прототипе показаны самовывоз и доставка по согласованию, без обещания цены и сроков.
+				</p>
+				<p>
+					Способы оплаты и условия кредита уточняются до запуска магазина.
+				</p>
+			</div>
+		</dialog>
+		<dialog class="modal" id="privacy-dialog" data-dialog aria-labelledby="privacy-dialog-title">
+			<div class="modal__header">
+				<h2 id="privacy-dialog-title">
+					Персональные данные
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<p>
+					Это прототип формы согласия. Юридический текст и оператор персональных данных будут указаны перед запуском. Введённые контакты никуда не отправляются и не сохраняются.
+				</p>
+			</div>
+		</dialog>
+		<dialog class="modal" id="favorites-dialog" data-dialog aria-labelledby="favorites-dialog-title">
+			<div class="modal__header">
+				<h2 id="favorites-dialog-title">
+					Избранные товары
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<ul class="storefront-page__favorites" data-favorites-list>
+				</ul>
+				<p data-favorites-empty>
+					Добавляйте товары в избранное в карточке или в режиме списка каталога.
+				</p>
+			</div>
+		</dialog>
+		<noscript>
+			<p class="prototype-bar">
+				Для переключения видов, фильтров, корзины и сохранения включите JavaScript. Ссылки и каталог доступны без него.
+			</p>
+		</noscript>
+		<script type="module" src="assets/js/main.js">
+		</script>
+	</body>
+</html>

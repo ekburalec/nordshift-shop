@@ -1,0 +1,15 @@
+.product-purchase-panel {
+	max-width: 600px;
+	display: grid;
+	gap: var(--space-4);
+}
+
+.product-purchase-panel__price {
+	font-size: var(--text-2xl);
+	font-weight: var(--weight-bold);
+	font-variant-numeric: tabular-nums;
+}
+
+.product-purchase-panel__brand, .product-purchase-panel__article, .product-purchase-panel__previous-price, .product-purchase-panel__delivery-summary {
+	color: var(--color-text-muted);
+}

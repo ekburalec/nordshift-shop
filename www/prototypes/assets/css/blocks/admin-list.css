@@ -1,0 +1,58 @@
+.admin-list {
+	display: grid;
+	gap: var(--space-5);
+	min-width: 0;
+}
+
+.admin-list__toolbar {
+	display: grid;
+	grid-template-columns: minmax(200px,2fr) repeat(2,minmax(160px,1fr));
+	gap: var(--space-4);
+	align-items: end;
+	@media (max-width: 1199px) {
+		grid-template-columns: minmax(0,1fr);
+	}
+}
+
+.admin-list__product {
+	display: flex;
+	gap: var(--space-3);
+	align-items: center;
+	min-width: 240px;
+}
+
+.admin-list__product img {
+	width: var(--space-16);
+	height: var(--space-16);
+	object-fit: contain;
+	background: var(--color-background-muted);
+	border-radius: var(--radius-md);
+}
+
+.admin-list__product span {
+	display: block;
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+	margin-top: var(--space-1);
+}
+
+.admin-list__table {
+	min-width: 800px;
+}
+
+.admin-list__table td {
+	vertical-align: middle;
+}
+
+.admin-list__table a {
+	display: inline-flex;
+	min-height: var(--control-hit);
+	align-items: center;
+}
+
+.admin-list__empty {
+	display: grid;
+	gap: var(--space-4);
+	justify-items: start;
+	padding-block: var(--space-8);
+}

@@ -1,0 +1,40 @@
+.table-scroll {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.table {
+	width: 100%;
+	min-width: 480px;
+	font-variant-numeric: tabular-nums;
+}
+
+.table caption {
+	text-align: left;
+	padding-bottom: var(--space-4);
+	font-weight: var(--weight-semibold);
+}
+
+.table th, .table td {
+	text-align: left;
+	vertical-align: top;
+	padding: var(--space-4);
+	border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.table th {
+	color: var(--color-text-secondary);
+	font-weight: var(--weight-medium);
+	background: var(--color-background-muted);
+}
+
+.table__title {
+	font-weight: var(--weight-semibold);
+}
+
+.table__actions {
+	text-align: right;
+}

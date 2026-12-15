@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Всё для зимнего маршрута. Интерактивный HTML-прототип магазина NORDSHIFT с демонстрационными данными.">
+		<meta name="robots" content="noindex, nofollow">
+		<title>
+			Всё для зимнего маршрута — NORDSHIFT
+		</title>
+		<link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml">
+		<link rel="stylesheet" href="assets/css/main.css">
+	</head>
+	<body>
+		<a class="skip-link" href="#main">
+			К содержимому
+		</a>
+		<div class="prototype-bar">
+			<div class="prototype-bar__inner">
+				<p>
+					Прототип · цены, товары и заказы — демоданные
+				</p>
+				<div class="prototype-bar__actions">
+					<a href="ui/ui.html">
+						Дизайн-система
+					</a>
+					<a href="admin/products.html">
+						Админка
+					</a>
+					<button class="btn btn--ghost" type="button" data-prototype-theme aria-label="Тёмная тема" aria-pressed="false">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#theme">
+							</use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+		<header class="store-header store-header--page dark-mode">
+			<div class="store-header__service-row">
+				<button class="header-location store-header__city" type="button" data-modal="city-dialog" aria-haspopup="dialog" disabled>
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#pin">
+						</use>
+					</svg>
+					<span class="sr-only">
+						Город:
+					</span>
+					<span class="header-location__city" data-current-city>
+						Екатеринбург
+					</span>
+				</button>
+				<span class="store-header__service-message">
+					Техника, экипировка и детали для зимних маршрутов
+				</span>
+				<button class="btn btn--link store-header__delivery" type="button" data-modal="delivery-dialog">
+					Доставка и оплата
+				</button>
+			</div>
+			<div class="store-header__row">
+				<a class="store-header__logo" href="home.html">
+					NORDSHIFT
+				</a>
+				<details class="catalog-menu catalog-menu--page" data-catalog-menu>
+					<summary class="btn btn--primary">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#menu">
+							</use>
+						</svg>
+						Каталог
+					</summary>
+					<nav class="catalog-menu__panel" aria-label="Разделы каталога">
+						<a href="catalog.html?category=snowmobiles">
+							Снегоходы
+						</a>
+						<a href="catalog.html?category=equipment">
+							Экипировка
+						</a>
+						<a href="catalog.html?category=spare_parts">
+							Запчасти
+						</a>
+					</nav>
+				</details>
+				<form class="store-header__search" action="catalog.html" role="search">
+					<label class="sr-only" for="header-query">
+						Название, модель или артикул
+					</label>
+					<input class="input" id="header-query" name="q" type="search" placeholder="Название, модель или артикул">
+					<button class="btn btn--ghost" type="submit" aria-label="Найти товары">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#search">
+							</use>
+						</svg>
+					</button>
+				</form>
+				<div class="store-header__actions">
+					<button class="btn btn--ghost" type="button" data-modal="favorites-dialog" aria-label="Избранные товары">
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#heart">
+							</use>
+						</svg>
+					</button>
+					<a class="btn btn--ghost" href="cart.html" aria-label="Корзина" data-cart-drawer-trigger>
+						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+							<use href="assets/img/icons/sprite.svg#cart">
+							</use>
+						</svg>
+						<span data-cart-count>
+							0
+						</span>
+					</a>
+				</div>
+			</div>
+		</header>
+		<main class="storefront-page" id="main">
+			<section class="storefront-hero storefront-hero--page dark-mode">
+				<div class="storefront-hero__content">
+					<h1 class="storefront-hero__heading">
+						Зима начинается
+						<br>
+						с вашего маршрута
+					</h1>
+					<p class="storefront-hero__description">
+						Снегоходы, экипировка и запчасти.
+						<br>
+						Соберите всё для следующего выезда.
+					</p>
+					<a class="btn btn--primary btn--large" href="catalog.html?category=snowmobiles">
+						Выбрать снегоход
+					</a>
+				</div>
+				<div class="storefront-hero__gallery" role="group" aria-label="Зимние маршруты" data-route-gallery>
+					<div class="storefront-hero__track" id="route-gallery-track" role="group" aria-label="Кадры зимних маршрутов" tabindex="0" data-route-track>
+						<figure class="storefront-hero__slide">
+							<img class="storefront-hero__image" src="assets/img/routes/forest.webp" alt="Райдер на снегоходе среди заснеженных елей" width="1200" height="800" fetchpriority="high">
+							<figcaption>Лес и целина</figcaption>
+						</figure>
+						<figure class="storefront-hero__slide">
+							<img class="storefront-hero__image" src="assets/img/routes/touring.webp" alt="Снегоход с багажом на открытом снежном плато" width="1200" height="800" loading="lazy">
+							<figcaption>Дальний маршрут</figcaption>
+						</figure>
+						<figure class="storefront-hero__slide">
+							<img class="storefront-hero__image" src="assets/img/routes/fishing.webp" alt="Снегоход и рыболовное снаряжение у замёрзшего озера" width="1200" height="800" loading="lazy">
+							<figcaption>Зимняя рыбалка</figcaption>
+						</figure>
+					</div>
+					<div class="storefront-hero__gallery-controls" data-route-controls hidden>
+						<button class="storefront-hero__gallery-step" type="button" aria-label="Лес и целина" aria-controls="route-gallery-track" data-route-step></button>
+						<button class="storefront-hero__gallery-step" type="button" aria-label="Дальний маршрут" aria-controls="route-gallery-track" data-route-step></button>
+						<button class="storefront-hero__gallery-step" type="button" aria-label="Зимняя рыбалка" aria-controls="route-gallery-track" data-route-step></button>
+					</div>
+					<p class="sr-only" role="status" data-route-status></p>
+				</div>
+			</section>
+			<section class="storefront-page__section home-page__catalog" aria-label="Каталог товаров">
+				<nav class="catalog-rail catalog-rail--categories" aria-label="Категории снегоходов" data-catalog-rail>
+					<div class="catalog-rail__viewport" data-rail-viewport>
+						<ul class="catalog-rail__list">
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=2-stroke">
+									2-тактные
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=4-stroke">
+									4-тактные
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=large">
+									большие
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=adult">
+									взрослые
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=two-seat">
+									двухместные
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=kids">
+									детские
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=long">
+									длинные
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=hunting">
+									для охоты
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=fishing">
+									для рыбалки
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=short">
+									короткие
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=mini">
+									мини
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=touring">
+									туристические
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;collection=utility">
+									утилитарные
+								</a>
+							</li>
+						</ul>
+					</div>
+					<div class="catalog-rail__track" data-rail-track aria-hidden="true" hidden>
+						<span class="catalog-rail__thumb"></span>
+					</div>
+				</nav>
+				<nav class="catalog-rail catalog-rail--brands" aria-label="Бренды снегоходов" data-catalog-rail>
+					<div class="catalog-rail__viewport" data-rail-viewport>
+						<ul class="catalog-rail__list">
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;brand=RM">
+									<span class="catalog-rail__wordmark">RM</span>
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;brand=Darex%20Moto">
+									<span class="catalog-rail__wordmark">Darex Moto</span>
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;brand=IRBIS">
+									<span class="catalog-rail__wordmark">IRBIS</span>
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;brand=MotoLand">
+									<span class="catalog-rail__wordmark">MotoLand</span>
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;brand=Stels">
+									<span class="catalog-rail__wordmark">Stels</span>
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;brand=BRP">
+									<span class="catalog-rail__wordmark">BRP</span>
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;brand=Polaris">
+									<span class="catalog-rail__wordmark">Polaris</span>
+								</a>
+							</li>
+							<li>
+								<a class="catalog-rail__link" href="catalog.html?category=snowmobiles&amp;brand=Yamaha">
+									<span class="catalog-rail__wordmark">Yamaha</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+					<div class="catalog-rail__track" data-rail-track aria-hidden="true" hidden>
+						<span class="catalog-rail__thumb"></span>
+					</div>
+				</nav>
+				<section class="home-page__categories" id="product-categories" aria-labelledby="categories-title">
+					<h2 class="home-page__categories-title storefront-page__section-title" id="categories-title">
+						Категории товаров
+					</h2>
+					<a class="category-tile" href="catalog.html?category=snowmobiles">
+						<img src="assets/img/snowmobile.svg" alt="" width="160" height="120" loading="lazy">
+						<span>
+							Снегоходы
+						</span>
+					</a>
+					<a class="category-tile" href="catalog.html?category=equipment">
+						<img src="assets/img/helmet.svg" alt="" width="160" height="120" loading="lazy">
+						<span>
+							Шлемы
+						</span>
+					</a>
+					<a class="category-tile" href="catalog.html?category=equipment">
+						<img src="assets/img/suit.svg" alt="" width="160" height="120" loading="lazy">
+						<span>
+							Комбинезоны
+						</span>
+					</a>
+					<a class="category-tile" href="catalog.html?category=equipment">
+						<img src="assets/img/boots.svg" alt="" width="160" height="120" loading="lazy">
+						<span>
+							Ботинки
+						</span>
+					</a>
+					<a class="category-tile" href="catalog.html?category=spare_parts">
+						<img src="assets/img/belt.svg" alt="" width="160" height="120" loading="lazy">
+						<span>
+							Запчасти
+						</span>
+					</a>
+					<a class="category-tile" href="catalog.html?category=spare_parts">
+						<img src="assets/img/box.svg" alt="" width="160" height="120" loading="lazy">
+						<span>
+							Аксессуары
+						</span>
+					</a>
+				</section>
+			</section>
+			<section class="home-page__promotion" aria-labelledby="promotion-title">
+				<div>
+					<h2 class="home-page__promotion-title" id="promotion-title">
+						Подготовьте снегоход к сезону
+					</h2>
+					<p class="home-page__promotion-description">
+						Ремни, масла и детали подвески. Начните с марки и модели снегохода.
+					</p>
+					<a class="btn btn--primary" href="catalog.html?category=spare_parts">
+						Подобрать запчасти
+					</a>
+				</div>
+				<img class="home-page__promotion-image" src="assets/img/belt.svg" alt="" width="400" height="400" loading="lazy">
+			</section>
+			<section class="storefront-page__section home-page__benefits" id="benefits" aria-labelledby="benefits-title">
+				<h2 class="storefront-page__section-title" id="benefits-title">
+					От выбора до выезда
+				</h2>
+				<dl>
+					<div>
+						<dt>
+							<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+								<use href="assets/img/icons/sprite.svg#filter">
+								</use>
+							</svg>
+							Подбор под задачу
+						</dt>
+						<dd>
+							Разные фильтры для техники, экипировки и деталей.
+						</dd>
+					</div>
+					<div>
+						<dt>
+							<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+								<use href="assets/img/icons/sprite.svg#truck">
+								</use>
+							</svg>
+							Доставка в ваш регион
+						</dt>
+						<dd>
+							Стоимость и маршрут согласуются до подтверждения заказа.
+						</dd>
+					</div>
+					<div>
+						<dt>
+							<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+								<use href="assets/img/icons/sprite.svg#tool">
+								</use>
+							</svg>
+							Совместимость деталей
+						</dt>
+						<dd>
+							Выбирайте технику и проверяйте сведения о подходящих моделях.
+						</dd>
+					</div>
+				</dl>
+			</section>
+			<section class="storefront-page__section home-page__reviews" id="rider-reviews" aria-labelledby="rider-reviews-title">
+				<h2 class="storefront-page__section-title" id="rider-reviews-title">
+					Отзывы райдеров
+				</h2>
+				<p class="home-page__reviews-note">Демонстрационные отзывы</p>
+				<ul class="home-page__review-list">
+					<li>
+						<figure class="home-page__review">
+							<blockquote>
+								<p>Брал Viking для поездок на рыбалку. С санями по укатанной дороге идёт уверенно. В глубоком снегу на разворотах пришлось привыкнуть к весу.</p>
+							</blockquote>
+							<figcaption>
+								<strong>Алексей</strong>
+								<span>Снегоход Stels Viking</span>
+							</figcaption>
+						</figure>
+					</li>
+					<li>
+						<figure class="home-page__review">
+							<blockquote>
+								<p>В шлеме провела полдня на маршруте. С подогревом визор оставался чистым даже на остановках. Под тонкий подшлемник размер подошёл.</p>
+							</blockquote>
+							<figcaption>
+								<strong>Марина</strong>
+								<span>Шлем с подогревом визора</span>
+							</figcaption>
+						</figure>
+					</li>
+					<li>
+						<figure class="home-page__review">
+							<blockquote>
+								<p>Нужен был запасной ремень перед выездом. Сверил артикул со старым ремнём, поставил дома — подошёл. Старый теперь вожу с собой как запасной.</p>
+							</blockquote>
+							<figcaption>
+								<strong>Дмитрий</strong>
+								<span>Приводной ремень вариатора</span>
+							</figcaption>
+						</figure>
+					</li>
+				</ul>
+			</section>
+			<section class="storefront-page__section video-reviews" id="video-reviews" data-video-reviews aria-labelledby="video-reviews-title">
+				<h2 class="video-reviews__heading storefront-page__section-title" id="video-reviews-title">
+					Видеообзоры снегоходов
+				</h2>
+<div class="video-reviews__carousel"><ul class="video-reviews__track" data-video-track tabindex="0" aria-label="Обзоры техники и экипировки"><li class="video-reviews__item"><article class="video-reviews__card"><img class="video-reviews__preview" src="assets/img/snowmobile.svg" alt="Условная иллюстрация темы обзора" width="400" height="225" loading="lazy"><h3 class="video-reviews__title">Как выбрать первый снегоход</h3><div class="video-reviews__meta"><span class="video-reviews__date">Дата не указана</span><button class="btn btn--ghost video-reviews__watch" type="button" data-modal="video-review-dialog" data-video-title="Как выбрать первый снегоход" aria-label="Смотреть: Как выбрать первый снегоход">Смотреть<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/img/icons/sprite.svg#chevron"></use></svg></button></div></article></li><li class="video-reviews__item"><article class="video-reviews__card"><img class="video-reviews__preview" src="assets/img/snowmobile-detail-1.svg" alt="Условная иллюстрация темы обзора" width="400" height="225" loading="lazy"><h3 class="video-reviews__title">Утилитарный снегоход для зимних поездок</h3><div class="video-reviews__meta"><span class="video-reviews__date">Дата не указана</span><button class="btn btn--ghost video-reviews__watch" type="button" data-modal="video-review-dialog" data-video-title="Утилитарный снегоход для зимних поездок" aria-label="Смотреть: Утилитарный снегоход для зимних поездок">Смотреть<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/img/icons/sprite.svg#chevron"></use></svg></button></div></article></li><li class="video-reviews__item"><article class="video-reviews__card"><img class="video-reviews__preview" src="assets/img/snowmobile-detail-2.svg" alt="Условная иллюстрация темы обзора" width="400" height="225" loading="lazy"><h3 class="video-reviews__title">Горный снегоход: на что обратить внимание</h3><div class="video-reviews__meta"><span class="video-reviews__date">Дата не указана</span><button class="btn btn--ghost video-reviews__watch" type="button" data-modal="video-review-dialog" data-video-title="Горный снегоход: на что обратить внимание" aria-label="Смотреть: Горный снегоход: на что обратить внимание">Смотреть<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/img/icons/sprite.svg#chevron"></use></svg></button></div></article></li><li class="video-reviews__item"><article class="video-reviews__card"><img class="video-reviews__preview" src="assets/img/hero.svg" alt="Условная иллюстрация темы обзора" width="400" height="225" loading="lazy"><h3 class="video-reviews__title">Подготовка снегохода к сезону</h3><div class="video-reviews__meta"><span class="video-reviews__date">Дата не указана</span><button class="btn btn--ghost video-reviews__watch" type="button" data-modal="video-review-dialog" data-video-title="Подготовка снегохода к сезону" aria-label="Смотреть: Подготовка снегохода к сезону">Смотреть<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/img/icons/sprite.svg#chevron"></use></svg></button></div></article></li><li class="video-reviews__item"><article class="video-reviews__card"><img class="video-reviews__preview" src="assets/img/helmet.svg" alt="Условная иллюстрация темы обзора" width="400" height="225" loading="lazy"><h3 class="video-reviews__title">Экипировка для снегоходного маршрута</h3><div class="video-reviews__meta"><span class="video-reviews__date">Дата не указана</span><button class="btn btn--ghost video-reviews__watch" type="button" data-modal="video-review-dialog" data-video-title="Экипировка для снегоходного маршрута" aria-label="Смотреть: Экипировка для снегоходного маршрута">Смотреть<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/img/icons/sprite.svg#chevron"></use></svg></button></div></article></li><li class="video-reviews__item"><article class="video-reviews__card"><img class="video-reviews__preview" src="assets/img/belt.svg" alt="Условная иллюстрация темы обзора" width="400" height="225" loading="lazy"><h3 class="video-reviews__title">Запчасти и расходники для обслуживания</h3><div class="video-reviews__meta"><span class="video-reviews__date">Дата не указана</span><button class="btn btn--ghost video-reviews__watch" type="button" data-modal="video-review-dialog" data-video-title="Запчасти и расходники для обслуживания" aria-label="Смотреть: Запчасти и расходники для обслуживания">Смотреть<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/img/icons/sprite.svg#chevron"></use></svg></button></div></article></li></ul></div>
+<div class="video-reviews__controls"><button class="btn btn--secondary btn--icon video-reviews__previous" type="button" data-video-previous aria-label="Предыдущие обзоры" disabled><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/img/icons/sprite.svg#chevron"></use></svg></button><p class="video-reviews__status" data-video-status role="status">6 демонстрационных тем</p><button class="btn btn--secondary btn--icon video-reviews__next" type="button" data-video-next aria-label="Следующие обзоры" disabled><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/img/icons/sprite.svg#chevron"></use></svg></button></div>
+<p class="field__hint">Примеры тем обзоров. Видеозаписи и даты публикации пока не добавлены.</p>
+</section>
+<section class="storefront-page__section test-drive" id="test-drive" data-test-drive aria-labelledby="test-drive-title">
+    <h2 class="test-drive__title storefront-page__section-title" id="test-drive-title">Запишитесь на тест-драйв</h2>
+    <ol class="test-drive__progress" aria-label="Этапы записи">
+        <li class="test-drive__step test-drive__step--complete" data-drive-progress aria-current="step">Шаг 1</li>
+        <li class="test-drive__step" data-drive-progress>Шаг 2</li>
+    </ol>
+    <form novalidate>
+        <fieldset class="test-drive__panel" data-drive-panel>
+            <legend class="sr-only">Модель и желаемая дата</legend>
+            <p class="test-drive__count">Шаг 1 из 2</p>
+            <p data-drive-step-focus tabindex="-1">Укажите модель техники, которую желаете проверить.</p>
+            <div class="test-drive__fields">
+                <div class="field"><label class="field__label" for="drive-model">Модель техники</label><input class="input" id="drive-model" name="drive-model" type="text" placeholder="Название модели" maxlength="100" required></div>
+                <div class="field"><label class="field__label" for="drive-date">Желаемая дата</label><input class="input" id="drive-date" name="drive-date" type="date" required></div>
+            </div>
+            <div class="test-drive__actions"><button class="btn btn--primary" type="submit" data-js-enable disabled>Далее</button></div>
+        </fieldset>
+        <fieldset class="test-drive__panel" data-drive-panel hidden disabled>
+            <legend class="sr-only">Контактные данные</legend>
+            <p class="test-drive__count">Шаг 2 из 2</p>
+            <h3 class="test-drive__heading" data-drive-step-focus tabindex="-1">Укажите свои контакты</h3>
+            <div class="test-drive__fields test-drive__fields--contacts">
+                <div class="field"><label class="field__label" for="drive-name">Имя</label><input class="input" id="drive-name" name="drive-name" type="text" autocomplete="given-name" placeholder="Ваше имя" maxlength="80" required></div>
+                <div class="field"><label class="field__label" for="drive-phone">Номер телефона</label><input class="input" id="drive-phone" name="drive-phone" type="tel" autocomplete="tel" placeholder="+79990000000" pattern="\+?[0-9 ]{10,20}" title="Введите номер цифрами, например +79990000000" required></div>
+                <div class="field"><label class="field__label" for="drive-city">Город</label><input class="input" id="drive-city" name="drive-city" type="text" autocomplete="address-level2" placeholder="Ваш город" maxlength="100" required></div>
+            </div>
+            <div class="test-drive__note"><p>Менеджер перезвонит, чтобы договориться о времени.</p><p>Запись действует только после подтверждения менеджером.</p></div>
+            <div><label class="field__control" for="drive-consent"><input id="drive-consent" name="drive-consent" type="checkbox" required>Я согласен на обработку персональных данных и ознакомлен с политикой конфиденциальности.</label><button class="btn btn--link" type="button" data-modal="privacy-dialog">Условия обработки персональных данных</button></div>
+            <div class="test-drive__actions"><button class="btn btn--secondary" type="button" data-drive-back>Назад</button><button class="btn btn--primary" type="submit" data-js-enable disabled>Записаться</button></div>
+        </fieldset>
+    </form>
+    <p class="field__hint test-drive__feedback" data-drive-feedback role="status" tabindex="-1">Демонстрационная форма. Заявка не отправляется.</p>
+    <button class="btn btn--secondary test-drive__restart" type="button" data-drive-restart hidden>Заполнить снова</button>
+</section>
+            <section class="home-page__newsletter dark-mode" id="newsletter" aria-labelledby="newsletter-title">
+                <h2 class="home-page__newsletter-title storefront-page__section-title" id="newsletter-title">Подписка на рассылку</h2>
+                <div class="home-page__newsletter-intro">
+                    <p>Оставьте свой адрес и первыми получайте от нас полезную информацию, новости и акции.</p>
+                </div>
+                <form class="home-page__subscribe" data-newsletter data-local-form="Подписка показана. Адрес никуда не отправлен.">
+                    <div class="home-page__newsletter-fields">
+                        <fieldset class="home-page__topics">
+                            <legend class="sr-only">Темы рассылки</legend>
+                            <label class="home-page__topic" for="newsletter-all"><input id="newsletter-all" type="checkbox" data-newsletter-all checked> Все</label>
+                            <label class="home-page__topic" for="newsletter-equipment"><input id="newsletter-equipment" type="checkbox" name="topics" value="equipment" data-newsletter-topic checked> Техника</label><label class="home-page__topic" for="newsletter-hunting"><input id="newsletter-hunting" type="checkbox" name="topics" value="hunting" data-newsletter-topic checked> Охота</label><label class="home-page__topic" for="newsletter-fishing"><input id="newsletter-fishing" type="checkbox" name="topics" value="fishing" data-newsletter-topic checked> Рыбалка</label><label class="home-page__topic" for="newsletter-tourism"><input id="newsletter-tourism" type="checkbox" name="topics" value="tourism" data-newsletter-topic checked> Туризм</label>
+                        </fieldset>
+                        <div class="home-page__email-row">
+                            <label class="sr-only" for="newsletter-email">Ваш email</label>
+                            <input class="input" id="newsletter-email" name="newsletter-email" type="email" autocomplete="email" placeholder="Ваш E-mail" required aria-describedby="newsletter-feedback">
+                            <button class="btn btn--primary" type="submit" data-js-enable disabled>Подписаться</button>
+                        </div>
+                        <p class="field__hint" id="newsletter-feedback" role="status" data-form-feedback></p>
+                    </div>
+                    <fieldset class="home-page__consents">
+                        <legend class="sr-only">Согласия на подписку</legend>
+                        <div class="home-page__consent">
+                            <input id="newsletter-personal" name="personal-consent" type="checkbox" required>
+                            <div><label for="newsletter-personal">Я даю согласие на обработку моих персональных данных</label> в соответствии с <button class="home-page__policy" type="button" data-modal="privacy-dialog">Политикой</button>.</div>
+                        </div>
+                        <div class="home-page__consent">
+                            <input id="newsletter-mailing" name="mailing-consent" type="checkbox" required>
+                            <label for="newsletter-mailing">Я даю согласие на получение информационной рассылки.</label>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+		</main>
+		<footer class="store-footer store-footer--page dark-mode">
+			<div class="store-footer__inner">
+				<div>
+					<a class="store-footer__logo" href="home.html">
+						NORDSHIFT
+					</a>
+					<p>
+						Техника и снаряжение для вашей зимы.
+					</p>
+				</div>
+				<nav aria-label="Каталог в подвале">
+					<a href="catalog.html?category=snowmobiles">
+						Снегоходы
+					</a>
+					<a href="catalog.html?category=equipment">
+						Экипировка
+					</a>
+					<a href="catalog.html?category=spare_parts">
+						Запчасти
+					</a>
+				</nav>
+				<nav aria-label="Информация покупателю">
+					<button class="btn btn--link" type="button" data-modal="delivery-dialog">
+						Доставка и оплата
+					</button>
+					<button class="btn btn--link" type="button" data-modal="privacy-dialog">
+						Персональные данные
+					</button>
+					<a href="cart.html">
+						Корзина
+					</a>
+				</nav>
+			</div>
+			<div class="store-footer__bottom">
+				<p>
+					© 2026 NORDSHIFT
+				</p>
+				<p>
+					Демонстрация интерфейса. Оформление не создаёт реальный заказ.
+				</p>
+			</div>
+		</footer>
+		<dialog class="modal" id="delivery-dialog" data-dialog aria-labelledby="delivery-dialog-title">
+			<div class="modal__header">
+				<h2 id="delivery-dialog-title">
+					Доставка и оплата
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<p>
+					Доставка техники и деталей требует расчёта для конкретного региона. В прототипе показаны самовывоз и доставка по согласованию, без обещания цены и сроков.
+				</p>
+				<p>
+					Способы оплаты и условия кредита уточняются до запуска магазина.
+				</p>
+			</div>
+		</dialog>
+		<dialog class="modal" id="privacy-dialog" data-dialog aria-labelledby="privacy-dialog-title">
+			<div class="modal__header">
+				<h2 id="privacy-dialog-title">
+					Персональные данные
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<p>
+					Это прототип формы согласия. Юридический текст и оператор персональных данных будут указаны перед запуском. Введённые контакты никуда не отправляются и не сохраняются.
+				</p>
+			</div>
+		</dialog>
+		<dialog class="modal" id="favorites-dialog" data-dialog aria-labelledby="favorites-dialog-title">
+			<div class="modal__header">
+				<h2 id="favorites-dialog-title">
+					Избранные товары
+				</h2>
+				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+					<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+						<use href="assets/img/icons/sprite.svg#close">
+						</use>
+					</svg>
+				</button>
+			</div>
+			<div class="modal__body">
+				<ul class="storefront-page__favorites" data-favorites-list>
+				</ul>
+				<p data-favorites-empty>
+					Добавляйте товары в избранное в карточке или в режиме списка каталога.
+				</p>
+			</div>
+		</dialog>
+		<noscript>
+			<p class="prototype-bar">
+				Для переключения видов, фильтров, корзины и сохранения включите JavaScript. Ссылки и каталог доступны без него.
+			</p>
+		</noscript>
+		<dialog class="modal" id="video-review-dialog" data-dialog aria-labelledby="video-review-dialog-title"><div class="modal__header"><h2 id="video-review-dialog-title" data-video-dialog-title>Видеообзор</h2><button class="btn btn--ghost" type="button" data-modal-close>Закрыть</button></div><div class="modal__body"><p>Видео пока не добавлено. Здесь будет доступен обзор после публикации видеозаписи.</p></div></dialog>
+<script type="module" src="assets/js/main.js">
+		</script>
+	</body>
+</html>

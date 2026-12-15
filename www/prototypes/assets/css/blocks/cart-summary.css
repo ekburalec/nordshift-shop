@@ -1,0 +1,26 @@
+.cart-summary {
+	max-width: 480px;
+	display: grid;
+	gap: var(--space-5);
+	padding: var(--space-5);
+	background: var(--color-surface);
+	border: var(--border-width) solid var(--color-border);
+	border-radius: var(--radius-card);
+}
+
+.cart-summary dl > div {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-4);
+	padding-block: var(--space-3);
+	border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.cart-summary dd {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.cart-summary__total {
+	font-weight: var(--weight-bold);
+}
