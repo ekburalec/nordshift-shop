@@ -146,169 +146,329 @@
 						</svg>
 					</summary>
 					<form id="catalog-filter" data-catalog-filter>
-						<h2>
-							Подбор товаров
-						</h2>
-						<div class="field">
-							<label class="field__label" for="category">
-								Раздел
-							</label>
-							<select class="input" id="category" name="category">
-								<option value="all">
-									Все товары
-								</option>
-								<option value="snowmobiles">
-									Снегоходы
-								</option>
-								<option value="equipment">
-									Экипировка
-								</option>
-								<option value="spare_parts">
-									Запчасти
-								</option>
-							</select>
-						</div>
-						<div class="field">
-							<label class="field__label" for="brand">
-								Бренд
-							</label>
-							<select class="input" id="brand" name="brand">
-								<option value="">
-									Все бренды
-								</option>
-								<option value="BRP">
-									BRP
-								</option>
-								<option value="Stels">
-									Stels
-								</option>
-								<option value="Polaris">
-									Polaris
-								</option>
-								<option value="Yamaha">
-									Yamaha
-								</option>
-								<option value="NORDSHIFT">
-									NORDSHIFT
-								</option>
-							</select>
-						</div>
-						<div class="catalog-page__range">
-							<div class="field">
-								<label class="field__label" for="price-min">
-									Цена от
-								</label>
-								<input class="input" id="price-min" name="price-min" type="number" value="" min="0">
+						<fieldset class="filter-range" data-filter-range>
+							<legend class="filter-group__title">Цена, ₽</legend>
+							<div class="filter-range__track">
+								<input type="range" min="0" max="2500000" step="1" value="0" aria-label="Минимальная цена" data-range-min>
+								<input type="range" min="0" max="2500000" step="1" value="2500000" aria-label="Максимальная цена" data-range-max>
 							</div>
-							<div class="field">
-								<label class="field__label" for="price-max">
-									Цена до
-								</label>
-								<input class="input" id="price-max" name="price-max" type="number" value="" min="0">
+							<div class="filter-range__values">
+								<div class="field">
+									<label class="field__label" for="price-min">
+										Цена от
+									</label>
+									<input class="input" id="price-min" name="price-min" data-range-value-min placeholder="0" type="number" value="" min="0">
+								</div>
+								<div class="field">
+									<label class="field__label" for="price-max">
+										Цена до
+									</label>
+									<input class="input" id="price-max" name="price-max" data-range-value-max placeholder="2500000" type="number" value="" min="0">
+								</div>
 							</div>
-						</div>
+						</fieldset>
 						<div class="catalog-page__category-fields" data-category-fields="snowmobiles">
-							<div class="field">
-								<label class="field__label" for="condition">
-									Состояние
-								</label>
-								<select class="input" id="condition" name="condition">
-									<option value="">
-										Любое
-									</option>
-									<option value="new">
-										Новые
-									</option>
-									<option value="used">
-										С пробегом
-									</option>
-								</select>
+							<fieldset class="filter-group" data-filter-group="kind">
+								<legend class="filter-group__title">Классификация</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Классификация" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="kind" value="Горный"><span>Горный</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="kind" value="Утилитарный"><span>Утилитарный</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="kind" value="Туристический"><span>Туристический</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+						</div>
+						<fieldset class="filter-group" data-filter-group="brand">
+							<legend class="filter-group__title">Бренд</legend>
+							<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Бренд" data-filter-search>
+							<div class="filter-group__options">
+								<label class="field__control filter-group__option"><input type="checkbox" name="brand" value="BRP"><span>BRP</span><span class="filter-group__count" data-filter-count></span></label>
+								<label class="field__control filter-group__option"><input type="checkbox" name="brand" value="Stels"><span>Stels</span><span class="filter-group__count" data-filter-count></span></label>
+								<label class="field__control filter-group__option"><input type="checkbox" name="brand" value="Polaris"><span>Polaris</span><span class="filter-group__count" data-filter-count></span></label>
+								<label class="field__control filter-group__option"><input type="checkbox" name="brand" value="Yamaha"><span>Yamaha</span><span class="filter-group__count" data-filter-count></span></label>
+								<label class="field__control filter-group__option"><input type="checkbox" name="brand" value="NORDSHIFT"><span>NORDSHIFT</span><span class="filter-group__count" data-filter-count></span></label>
+								<label class="field__control filter-group__option"><input type="checkbox" name="brand" value="RM"><span>RM</span><span class="filter-group__count" data-filter-count></span></label>
+								<label class="field__control filter-group__option"><input type="checkbox" name="brand" value="Darex Moto"><span>Darex Moto</span><span class="filter-group__count" data-filter-count></span></label>
+								<label class="field__control filter-group__option"><input type="checkbox" name="brand" value="IRBIS"><span>IRBIS</span><span class="filter-group__count" data-filter-count></span></label>
+								<label class="field__control filter-group__option"><input type="checkbox" name="brand" value="MotoLand"><span>MotoLand</span><span class="filter-group__count" data-filter-count></span></label>
+								<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
 							</div>
-							<div class="field">
-								<label class="field__label" for="kind">
-									Тип снегохода
-								</label>
-								<select class="input" id="kind" name="kind">
-									<option value="">
-										Любой
-									</option>
-									<option value="Горный">
-										Горный
-									</option>
-									<option value="Утилитарный">
-										Утилитарный
-									</option>
-									<option value="Туристический">
-										Туристический
-									</option>
-								</select>
-							</div>
-							<div class="field">
-								<label class="field__label" for="year-min">
-									Год от
-								</label>
-								<input class="input" id="year-min" name="year-min" type="number" value="" min="1990" max="2027">
-							</div>
-							<div class="field">
-								<label class="field__label" for="year-max">
-									Год до
-								</label>
-								<input class="input" id="year-max" name="year-max" type="number" value="" min="1990" max="2027">
-							</div>
-							<details>
-								<summary>
-									Все параметры
-								</summary>
-								<p class="field__hint">
-									Фильтры по объёму, тактности, мощности, ширине гусеницы, охлаждению и ПСМ пока недоступны.
-								</p>
+						</fieldset>
+
+						<div class="catalog-page__category-fields" data-category-fields="snowmobiles">
+							<fieldset class="filter-group" data-filter-group="country">
+								<legend class="filter-group__title">Страна</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Страна" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="country" value="Россия"><span>Россия</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="country" value="Китай"><span>Китай</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="country" value="Канада"><span>Канада</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="country" value="США"><span>США</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="country" value="Япония"><span>Япония</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="engine-type">
+								<legend class="filter-group__title">Тип двигателя</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Тип двигателя" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="engine-type" value="Бензиновый"><span>Бензиновый</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="engine-type" value="Электрический"><span>Электрический</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-range" data-filter-range data-technical-range="engine-volume">
+								<legend class="filter-group__title">Объём двигателя (см³)</legend>
+								<div class="filter-range__track">
+									<input type="range" min="150" max="1100" step="1" value="150" aria-label="Объём двигателя (см³): от" data-range-min>
+									<input type="range" min="150" max="1100" step="1" value="1100" aria-label="Объём двигателя (см³): до" data-range-max>
+								</div>
+								<div class="filter-range__values">
+									<div class="field">
+										<label class="sr-only" for="engine-volume-min">Объём двигателя (см³): от</label>
+										<input class="input" id="engine-volume-min" name="engine-volume-min" type="number" min="150" max="1100" step="1" placeholder="150" data-range-value-min>
+									</div>
+									<div class="field">
+										<label class="sr-only" for="engine-volume-max">Объём двигателя (см³): до</label>
+										<input class="input" id="engine-volume-max" name="engine-volume-max" type="number" min="150" max="1100" step="1" placeholder="1100" data-range-value-max>
+									</div>
+								</div>
+							</fieldset>
+							<fieldset class="filter-range" data-filter-range data-technical-range="power">
+								<legend class="filter-group__title">Мощность (л.с.)</legend>
+								<div class="filter-range__track">
+									<input type="range" min="5" max="200" step="1" value="5" aria-label="Мощность (л.с.): от" data-range-min>
+									<input type="range" min="5" max="200" step="1" value="200" aria-label="Мощность (л.с.): до" data-range-max>
+								</div>
+								<div class="filter-range__values">
+									<div class="field">
+										<label class="sr-only" for="power-min">Мощность (л.с.): от</label>
+										<input class="input" id="power-min" name="power-min" type="number" min="5" max="200" step="1" placeholder="5" data-range-value-min>
+									</div>
+									<div class="field">
+										<label class="sr-only" for="power-max">Мощность (л.с.): до</label>
+										<input class="input" id="power-max" name="power-max" type="number" min="5" max="200" step="1" placeholder="200" data-range-value-max>
+									</div>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="power-watts">
+								<legend class="filter-group__title">Мощность (Вт)</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Мощность (Вт)" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="5600"><span>5600</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="14700"><span>14700</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="3600"><span>3600</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="7000"><span>7000</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="11300"><span>11300</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="25700"><span>25700</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="44130"><span>44130</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="58840"><span>58840</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="106648"><span>106648</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="power-watts" value="121358"><span>121358</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="fuel-system">
+								<legend class="filter-group__title">Система подачи топлива</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Система подачи топлива" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="fuel-system" value="Карбюратор"><span>Карбюратор</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="fuel-system" value="Инжектор"><span>Инжектор</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="fuel-system" value="Электронная система впрыска топлива"><span>Электронная система впрыска топлива</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="fuel-system" value="Распределённый впрыск"><span>Распределённый впрыск</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="fuel-system" value="EFI"><span>EFI</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="engine-cycle">
+								<legend class="filter-group__title">Тактность</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Тактность" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="engine-cycle" value="4-stroke"><span>4Т</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="engine-cycle" value="2-stroke"><span>2Т</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="transmission">
+								<legend class="filter-group__title">Тип КПП</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Тип КПП" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="transmission" value="Вариатор"><span>Вариатор</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="transmission" value="Вариатор с реверсом"><span>Вариатор с реверсом</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="transmission" value="Автоматическая"><span>Автоматическая</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="vehicle-color">
+								<legend class="filter-group__title">Цвет техники</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Цвет техники" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="vehicle-color" value="Белый"><span>Белый</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="vehicle-color" value="Чёрный"><span>Чёрный</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="vehicle-color" value="Чёрный / красный"><span>Чёрный / красный</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="vehicle-color" value="Синий"><span>Синий</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="vehicle-color" value="Красный"><span>Красный</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="vehicle-color" value="Жёлтый"><span>Жёлтый</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="vehicle-color" value="Чёрный / оранжевый"><span>Чёрный / оранжевый</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="vehicle-color" value="Зелёный"><span>Зелёный</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="driver-age">
+								<legend class="filter-group__title">Возрастная категория водителя</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Возрастная категория водителя" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="driver-age" value="adult"><span>Взрослый</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="driver-age" value="youth-adult"><span>Подростки и взрослые</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="driver-age" value="kids"><span>Детский</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="driver-age" value="youth-kids"><span>Подростковый и детский</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="dimensions">
+								<legend class="filter-group__title">Габаритный тип</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Габаритный тип" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="dimensions" value="large"><span>Большой</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="dimensions" value="long"><span>Большой, длинный</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="dimensions" value="mini"><span>Мини</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="dimensions" value="short"><span>Мини, короткий</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="dimensions" value="mini-long"><span>Мини, длинный</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-range" data-filter-range data-technical-range="seats">
+								<legend class="filter-group__title">Количество мест</legend>
+								<div class="filter-range__track">
+									<input type="range" min="1" max="4" step="1" value="1" aria-label="Количество мест: от" data-range-min>
+									<input type="range" min="1" max="4" step="1" value="4" aria-label="Количество мест: до" data-range-max>
+								</div>
+								<div class="filter-range__values">
+									<div class="field">
+										<label class="sr-only" for="seats-min">Количество мест: от</label>
+										<input class="input" id="seats-min" name="seats-min" type="number" min="1" max="4" step="1" placeholder="1" data-range-value-min>
+									</div>
+									<div class="field">
+										<label class="sr-only" for="seats-max">Количество мест: до</label>
+										<input class="input" id="seats-max" name="seats-max" type="number" min="1" max="4" step="1" placeholder="4" data-range-value-max>
+									</div>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="track-width">
+								<legend class="filter-group__title">Ширина гусеницы, мм</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Ширина гусеницы, мм" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="track-width" value="500"><span>500</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="track-width" value="380"><span>380</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="track-width" value="600"><span>600</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="track-width" value="480"><span>480</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="track-width" value="257"><span>257</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="track-width" value="385"><span>385</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="track-width" value="400"><span>400</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="track-width" value="490"><span>490</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="track-width" value="406"><span>406</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="vehicle-type">
+								<legend class="filter-group__title">Тип</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Тип" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="vehicle-type" value="Гусеничный, самоходный"><span>Гусеничный, самоходный</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="condition">
+								<legend class="filter-group__title">Состояние</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Состояние" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="condition" value="new"><span>Новые</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="condition" value="used"><span>С пробегом</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-range" data-filter-range data-technical-range="year">
+								<legend class="filter-group__title">Год выпуска</legend>
+								<div class="filter-range__track">
+									<input type="range" min="1990" max="2027" step="1" value="1990" aria-label="Год выпуска: от" data-range-min>
+									<input type="range" min="1990" max="2027" step="1" value="2027" aria-label="Год выпуска: до" data-range-max>
+								</div>
+								<div class="filter-range__values">
+									<div class="field">
+										<label class="sr-only" for="year-min">Год выпуска: от</label>
+										<input class="input" id="year-min" name="year-min" type="number" min="1990" max="2027" step="1" placeholder="1990" data-range-value-min>
+									</div>
+									<div class="field">
+										<label class="sr-only" for="year-max">Год выпуска: до</label>
+										<input class="input" id="year-max" name="year-max" type="number" min="1990" max="2027" step="1" placeholder="2027" data-range-value-max>
+									</div>
+								</div>
+							</fieldset>
+							<details class="filter-panel__more">
+								<summary>Дополнительные параметры</summary>
+								<div class="filter-panel__groups">
+									<fieldset class="filter-group" data-filter-group="cooling">
+										<legend class="filter-group__title">Охлаждение</legend>
+										<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Охлаждение" data-filter-search>
+										<div class="filter-group__options">
+											<label class="field__control filter-group__option"><input type="checkbox" name="cooling" value="Воздушное"><span>Воздушное</span><span class="filter-group__count" data-filter-count></span></label>
+											<label class="field__control filter-group__option"><input type="checkbox" name="cooling" value="Жидкостное"><span>Жидкостное</span><span class="filter-group__count" data-filter-count></span></label>
+											<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+										</div>
+									</fieldset>
+									<fieldset class="filter-group" data-filter-group="psm">
+										<legend class="filter-group__title">ПСМ</legend>
+										<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: ПСМ" data-filter-search>
+										<div class="filter-group__options">
+											<label class="field__control filter-group__option"><input type="checkbox" name="psm" value="yes"><span>Есть ПСМ</span><span class="filter-group__count" data-filter-count></span></label>
+											<label class="field__control filter-group__option"><input type="checkbox" name="psm" value="no"><span>Без ПСМ</span><span class="filter-group__count" data-filter-count></span></label>
+											<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+										</div>
+									</fieldset>
+									<fieldset class="filter-range" data-filter-range data-technical-range="mileage">
+										<legend class="filter-group__title">Пробег, км</legend>
+										<div class="filter-range__track">
+											<input type="range" min="0" max="10000" step="1" value="0" aria-label="Пробег, км: от" data-range-min>
+											<input type="range" min="0" max="10000" step="1" value="10000" aria-label="Пробег, км: до" data-range-max>
+										</div>
+										<div class="filter-range__values">
+											<div class="field">
+												<label class="sr-only" for="mileage-min">Пробег, км: от</label>
+												<input class="input" id="mileage-min" name="mileage-min" type="number" min="0" max="10000" step="1" placeholder="0" data-range-value-min>
+											</div>
+											<div class="field">
+												<label class="sr-only" for="mileage-max">Пробег, км: до</label>
+												<input class="input" id="mileage-max" name="mileage-max" type="number" min="0" max="10000" step="1" placeholder="10000" data-range-value-max>
+											</div>
+										</div>
+									</fieldset>
+								</div>
 							</details>
 						</div>
 						<div class="catalog-page__category-fields" data-category-fields="equipment" hidden>
-							<div class="field">
-								<label class="field__label" for="size">
-									Размер
-								</label>
-								<select class="input" id="size" name="size">
-									<option value="">
-										Любой
-									</option>
-									<option value="M">
-										M
-									</option>
-									<option value="L">
-										L
-									</option>
-									<option value="XL">
-										XL
-									</option>
-									<option value="42">
-										42
-									</option>
-								</select>
-							</div>
-							<div class="field">
-								<label class="field__label" for="equipment-type">
-									Категория
-								</label>
-								<select class="input" id="equipment-type" name="equipment-type">
-									<option value="">
-										Все
-									</option>
-									<option value="helmet">
-										Шлемы
-									</option>
-									<option value="suit">
-										Комбинезоны
-									</option>
-									<option value="boots">
-										Ботинки
-									</option>
-									<option value="gloves">
-										Перчатки
-									</option>
-								</select>
-							</div>
+							<fieldset class="filter-group" data-filter-group="size">
+								<legend class="filter-group__title">Размер</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Размер" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="size" value="M"><span>M</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="size" value="L"><span>L</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="size" value="XL"><span>XL</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="size" value="42"><span>42</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
+							<fieldset class="filter-group" data-filter-group="equipment-type">
+								<legend class="filter-group__title">Категория</legend>
+								<input type="search" class="input filter-group__search" placeholder="Поиск" aria-label="Поиск: Категория" data-filter-search>
+								<div class="filter-group__options">
+									<label class="field__control filter-group__option"><input type="checkbox" name="equipment-type" value="helmet"><span>Шлемы</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="equipment-type" value="suit"><span>Комбинезоны</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="equipment-type" value="boots"><span>Ботинки</span><span class="filter-group__count" data-filter-count></span></label>
+									<label class="field__control filter-group__option"><input type="checkbox" name="equipment-type" value="gloves"><span>Перчатки</span><span class="filter-group__count" data-filter-count></span></label>
+									<p class="field__hint" data-filter-empty hidden>Ничего не найдено</p>
+								</div>
+							</fieldset>
 							<p class="field__hint">
 								Температура и параметры мембраны будут доступны после заполнения характеристик.
 							</p>
@@ -372,39 +532,24 @@
 					</form>
 				</details>
 				<div class="product-collection" data-product-view="grid">
-					<form class="catalog-page__search" data-catalog-search>
-						<div class="field">
-							<label class="field__label" for="catalog-query">
-								Поиск по каталогу
-							</label>
-							<input class="input" id="catalog-query" name="catalog-query" type="search" value="">
-						</div>
-						<button class="btn btn--secondary" type="submit">
-							Найти
-						</button>
-					</form>
 					<div class="catalog-toolbar">
-						<p class="catalog-toolbar__result-count" data-result-count role="status">
+						<p class="sr-only catalog-toolbar__result-count" data-result-count role="status">
 							12 демотоваров
 						</p>
-						<div class="field">
-							<label class="field__label" for="sort">
-								Сортировка
-							</label>
-							<select class="input" id="sort" name="sort" data-catalog-sort>
-								<option value="default">
-									По умолчанию
-								</option>
-								<option value="price-asc">
-									Сначала дешевле
-								</option>
-								<option value="price-desc">
-									Сначала дороже
-								</option>
-								<option value="name">
-									По названию
-								</option>
-							</select>
+						<div class="catalog-toolbar__sort">
+							<span class="catalog-toolbar__sort-label" id="sort-label">Сортировка</span>
+							<details class="catalog-toolbar__sort-dropdown" data-sort-dropdown data-catalog-sort>
+								<summary class="catalog-toolbar__sort-trigger" aria-labelledby="sort-label sort-value">
+									<span id="sort-value" data-sort-value>По умолчанию</span>
+									<svg class="icon catalog-toolbar__sort-chevron" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+								</summary>
+								<fieldset class="catalog-toolbar__sort-options" aria-labelledby="sort-label">
+									<label class="catalog-toolbar__sort-option"><input type="radio" name="sort" value="default" checked><span>По умолчанию</span></label>
+									<label class="catalog-toolbar__sort-option"><input type="radio" name="sort" value="price-asc"><span>Сначала дешевле</span></label>
+									<label class="catalog-toolbar__sort-option"><input type="radio" name="sort" value="price-desc"><span>Сначала дороже</span></label>
+									<label class="catalog-toolbar__sort-option"><input type="radio" name="sort" value="name"><span>По названию</span></label>
+								</fieldset>
+							</details>
 						</div>
 						<div class="catalog-toolbar__view-mode" role="group" aria-label="Вид каталога">
 							<button class="catalog-toolbar__view-button" type="button" data-catalog-layout="grid" aria-label="Плитка" title="Плитка" aria-pressed="true" aria-controls="catalog-results" disabled>

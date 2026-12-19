@@ -610,7 +610,20 @@
 						<div class="ds-section__example">
 							<h3 class="ds-section__label">controls.checkbox</h3>
 							<div class="field">
-								<label class="field__control" for="control-29"><input id="control-29" name="control-29" type="checkbox" checked data-part="">Есть в наличии</label>
+								<label class="field__control"><input type="checkbox"  data-part="">Не выбран</label>
+								<label class="field__control"><input type="checkbox" checked data-part="">Выбран</label>
+								<label class="field__control"><input type="checkbox" data-indeterminate data-part="">Частичный выбор</label>
+								<label class="field__control"><input type="checkbox" disabled data-part="">Недоступен</label>
+								<label class="field__control"><input type="checkbox" checked disabled data-part="">Выбран, недоступен</label>
+								<label class="field__control"><input type="checkbox" data-indeterminate disabled data-part="">Частичный, недоступен</label>
+								<label class="field__control"><input type="checkbox" class="field__checkbox--hover" data-part="">Наведение</label>
+								<label class="field__control"><input type="checkbox" class="field__checkbox--hover" checked data-part="">Выбран, наведение</label>
+								<label class="field__control"><input type="checkbox" class="field__checkbox--focus" data-part="">Фокус</label>
+								<label class="field__control"><input type="checkbox" class="field__checkbox--active" data-part="">Нажатие</label>
+								<label class="field__control"><input type="checkbox" class="field__checkbox--focus" checked data-part="">Выбран, фокус</label>
+								<label class="field__control"><input type="checkbox" class="field__checkbox--active" checked data-part="">Выбран, нажатие</label>
+								<label class="field__control"><input type="checkbox" class="field__checkbox--hover" data-indeterminate data-part="">Частичный, наведение</label>
+								<label class="field__control"><input type="checkbox" class="field__checkbox--focus" data-indeterminate data-part="">Частичный, фокус</label>
 							</div>
 						</div>
 						<div class="ds-section__example">

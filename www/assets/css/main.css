@@ -45,6 +45,7 @@
 @import "./blocks/log-filter.css";
 @import "./blocks/log-entry.css";
 @import "./blocks/field.css";
+@import "./blocks/filter-group.css";
 @import "./blocks/ds-layout.css";
 @import "./blocks/ds-sidebar.css";
 @import "./blocks/ds-section.css";

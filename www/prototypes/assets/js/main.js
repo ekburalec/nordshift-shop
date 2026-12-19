@@ -1,3 +1,5 @@
+import { initSortDropdown } from './modules/sort-dropdown.js';
+import { initFilterPanel } from './modules/filter-panel.js';
 import { initModal } from './modules/modal.js';
 import { initTabs } from './modules/tabs.js';
 import { initNotify } from './modules/notify.js';
@@ -21,6 +23,7 @@ import { initPrototypeEditor } from './modules/prototype-editor.js';
 import { initPrototypeOrder } from './modules/prototype-order.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+	initSortDropdown();
 	initPrototypeShell();
 	initPrototypeTestDrive();
 	initPrototypeVideoReviews();
@@ -35,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initProductCardGallery();
 	initCatalogView();
 	initPrototypeCatalog();
+	initFilterPanel();
 	initPrototypeCatalogRails();
 	initPrototypeRouteGallery();
 	initPrototypeProduct();

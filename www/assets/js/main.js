@@ -1,3 +1,5 @@
+import { initSortDropdown } from './modules/sort-dropdown.js';
+import { initFilterPanel } from './modules/filter-panel.js';
 /*
 Точка входа. Здесь только импорты модулей и их вызов.
 Никакой логики в этом файле быть не должно.
@@ -26,6 +28,8 @@ import { initDsCarousel } from './modules/ds-carousel.js';
 import { initCatalogView } from './modules/catalog-view.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+	initSortDropdown();
+	initFilterPanel();
 	initThemeToggle();
 	initConfirmSubmit();
 	initPasswordToggle();

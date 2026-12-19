@@ -80,13 +80,13 @@
     "states": ["empty", "typing", "loading", "results", "no_results", "error"]
   },
   "catalog_filters": {
-    "description": "Подбор товаров с отдельным составом параметров для техники, экипировки и запчастей.",
-    "parts": ["category", "brand", "model", "condition", "snowmobile_type", "year_range", "mileage_range", "price_range", "engine_volume", "engine_cycle", "power", "track_width", "cooling_type", "psm", "gender_age", "size", "color", "temperature_range", "waterproof_rating", "breathability_rating", "insulation", "garage_selector", "assembly", "manufacturer", "selected_filters", "all_parameters", "apply", "reset", "result_count"],
+    "description": "Боковой подбор товаров с диапазоном цены, группами чекбоксов, поиском по значениям и счётчиками товаров для техники, экипировки и запчастей.",
+    "parts": ["category", "brand", "model", "condition", "snowmobile_type", "year_range", "mileage_range", "price_range", "country", "engine_type", "engine_volume", "engine_cycle", "power", "power_watts", "fuel_system", "transmission", "vehicle_color", "driver_age", "dimensions", "seats", "track_width", "vehicle_type", "cooling_type", "psm", "gender_age", "size", "color", "temperature_range", "waterproof_rating", "breathability_rating", "insulation", "garage_selector", "assembly", "manufacturer", "selected_filters", "all_parameters", "apply", "reset", "result_count"],
     "variants": ["snowmobiles", "equipment", "spare_parts"],
     "states": ["default", "changed", "applied", "loading", "no_results"]
   },
   "catalog_toolbar": {
-    "description": "Сортировка, фильтры и три режима товарной выдачи: плитка, список, компактная таблица. Переключатель меняет раскладку существующих карточек.",
+    "description": "Выпадающая сортировка с радиокнопками, фильтры и три режима товарной выдачи: плитка, список, компактная таблица. Переключатель меняет раскладку существующих карточек.",
     "parts": ["result_count", "sort", "view_mode", "mobile_filters_trigger", "selected_filters", "clear_filters", "save_search"],
     "variants": ["desktop", "mobile"],
     "layouts": ["grid", "list", "table"],

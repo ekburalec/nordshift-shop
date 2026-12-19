@@ -106,16 +106,6 @@
 	}
 }
 
-.catalog-page__search {
-	display: flex;
-	gap: var(--space-3);
-	align-items: end;
-}
-
-.catalog-page__search .field {
-	flex: 1;
-}
-
 .catalog-page__selection {
 	display: flex;
 	flex-wrap: wrap;

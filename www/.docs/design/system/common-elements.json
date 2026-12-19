@@ -11,6 +11,7 @@
     "inputs": ["text", "email", "password", "number", "textarea"],
     "select": ["basic", "search_suggestion", "multi_select"],
     "controls": ["checkbox", "radio", "toggle"],
+    "checkbox_states": ["unchecked", "checked", "indeterminate", "hover", "focus", "active", "disabled", "checked_disabled", "indeterminate_disabled"],
     "sliders": ["single_range", "double_range"],
     "special": ["tags_input", "counter_input", "file_dropzone", "color_picker_dots", "size_badges"],
     "states": ["default", "focus", "filled", "error", "disabled"]

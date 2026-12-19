@@ -90,3 +90,118 @@
 		padding-inline: var(--space-2);
 	}
 }
+
+.catalog-toolbar__sort {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-width: 0;
+	max-width: 100%;
+
+	@container product-results (max-width: 519px) {
+		width: 100%;
+	}
+}
+
+.catalog-toolbar__sort-label {
+	flex: none;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+}
+
+.catalog-toolbar__sort-dropdown {
+	position: relative;
+	min-width: 0;
+
+	@container product-results (max-width: 519px) {
+		flex: 1;
+	}
+}
+
+.catalog-toolbar__sort-dropdown[open] {
+	z-index: 5;
+}
+
+.catalog-toolbar__sort-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	min-height: var(--control-hit);
+	min-width: 190px;
+	padding: var(--space-2) var(--space-3);
+	border: var(--border-width) solid var(--color-border-strong);
+	border-radius: var(--radius-input);
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+	font-size: var(--text-sm);
+	cursor: pointer;
+	list-style: none;
+
+	@container product-results (max-width: 519px) {
+		min-width: 0;
+	}
+}
+
+.catalog-toolbar__sort-trigger::-webkit-details-marker {
+	display: none;
+}
+
+.catalog-toolbar__sort-trigger:hover,
+.catalog-toolbar__sort-dropdown[open] .catalog-toolbar__sort-trigger {
+	border-color: var(--color-focus);
+}
+
+.catalog-toolbar__sort-chevron {
+	flex: none;
+	color: var(--color-text-muted);
+	transition: transform var(--transition-base);
+}
+
+.catalog-toolbar__sort-dropdown[open] .catalog-toolbar__sort-chevron {
+	transform: rotate(180deg);
+}
+
+.catalog-toolbar__sort-options {
+	position: absolute;
+	top: calc(100% + var(--space-2));
+	right: 0;
+	left: 0;
+	z-index: 1;
+	min-width: 0;
+	margin: 0;
+	padding: var(--space-1);
+	border: var(--border-width) solid var(--color-border-strong);
+	border-radius: var(--radius-input);
+	background: var(--color-surface);
+	box-shadow: var(--shadow-lg);
+}
+
+.catalog-toolbar__sort-option {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: var(--control-hit);
+	padding: var(--space-2);
+	border-radius: var(--radius-sm);
+	font-size: var(--text-sm);
+	cursor: pointer;
+}
+
+.catalog-toolbar__sort-option:hover,
+.catalog-toolbar__sort-option:focus-within {
+	background: var(--color-background-muted);
+}
+
+.catalog-toolbar__sort-option:has(input:checked) {
+	background: var(--color-accent-soft);
+	font-weight: var(--weight-medium);
+}
+
+.catalog-toolbar__sort-option input {
+	flex: none;
+	width: var(--space-4);
+	height: var(--space-4);
+	margin: 0;
+	accent-color: var(--color-accent);
+}
