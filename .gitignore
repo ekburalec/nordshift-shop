@@ -1,4 +1,4 @@
-# Что не попадает в git. Пояснения к каждому разделу — .docs/app/gitignore-info.md.
+# Что не попадает в git. Пояснения к каждому разделу — www/.docs/app/gitignore-info.md.
 # Правило шаблона: всё, что содержит пароли, ключи, данные пользователей
 # или собирается на месте, — здесь, даже если репозиторий только локальный
 # и на своём сервере. Проверить файл: git check-ignore -v <путь>.
@@ -6,8 +6,8 @@
 # ==========================================
 # Секреты и локальные настройки
 # ==========================================
-config/local.php
-config/secrets.php
+/www/config/local.php
+/www/config/secrets.php
 # .env и любые его варианты; шаблоны с примерами значений — в git
 .env
 .env.*
@@ -55,23 +55,24 @@ deployment.xml
 *.db-journal
 # Дампы базы в корне (схема database/schema.sql и миграции .sql — в git)
 /*.sql
+/www/*.sql
 
 # ==========================================
 # Загруженные пользователями файлы
 # ==========================================
-uploads/*
-!uploads/.gitkeep
-!uploads/.htaccess
+/www/uploads/*
+!/www/uploads/.gitkeep
+!/www/uploads/.htaccess
 
 # ==========================================
 # Хранилище: логи, кеш, временные файлы, письма, резервные копии.
 # Содержимое любой папки storage/ — нет; сами папки (.gitkeep)
 # и их .htaccess с запретом доступа из веба — в git.
 # ==========================================
-/storage/**
-!/storage/**/
-!/storage/**/.gitkeep
-!/storage/**/.htaccess
+/www/storage/**
+!/www/storage/**/
+!/www/storage/**/.gitkeep
+!/www/storage/**/.htaccess
 
 # ==========================================
 # Архивы, бэкапы и копии файлов
@@ -103,7 +104,7 @@ error_log
 # composer.lock хранится в git: на сервере ставятся ровно те версии,
 # что проверены локально.
 # ==========================================
-/vendor/
+/www/vendor/
 composer.phar
 node_modules/
 
@@ -115,7 +116,7 @@ node_modules/
 .php-cs-fixer.cache
 .php_cs.cache
 .phpstan/
-/coverage/
+/www/coverage/
 .playwright-cli/
 .playwright-mcp/
 playwright-report/
@@ -124,7 +125,7 @@ test-results/
 # ==========================================
 # Личные настройки агентов (общие — .claude/settings.json, команды и skills — в git)
 # ==========================================
-.claude/settings.local.json
+/www/.claude/settings.local.json
 CLAUDE.local.md
 
 # ==========================================
