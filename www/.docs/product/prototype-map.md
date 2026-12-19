@@ -1,4 +1,8 @@
-# Карта прототипов NORDSHIFT
+# Prototype Map
+
+Прототипы NORDSHIFT — статические HTML/CSS-страницы без бэкенда, расположенные
+в папке `prototypes/`. Используются как основа для вёрстки при реализации фаз.
+Карта сверена с HTML и CSS 19 декабря 2026 года.
 
 ## Страницы дизайн-системы
 
@@ -32,7 +36,7 @@
 админские — `../assets/`. Это следует правилу `CLAUDE.md` о размещении ассетов
 прототипов. Существующие PHP-страницы и витрина UI продолжают использовать корневые ассеты.
 
-## Прототипы страниц
+## Контекст прототипов
 
 Созданы 14 декабря 2026 года по согласованному набору из четырёх публичных
 и четырёх административных страниц. Один файл товара демонстрирует три типа
@@ -41,16 +45,161 @@
 Изображения — локальные условные SVG. Три образца в «Отзывах райдеров»
 явно обозначены как демонстрационные.
 
-| Файл в `prototypes/` | Назначение и основные блоки | Основные переходы |
-|---|---|---|
-| `home.html` | `.store-header`, `.storefront-hero`, `.home-page__catalog` с двумя `.catalog-rail` и `.home-page__categories`, `.home-page__promotion`, `__benefits`, `__reviews`, `__newsletter`, `.store-footer` | Первый экран → снегоходы; ленты → подборки по категории или бренду; плитки → разделы каталога; промоблок → запчасти; корзина → `cart.html` |
-| `catalog.html` | `.catalog-page`, `__filters`, `.catalog-toolbar`, `.product-collection`, `.product-card`, `__pagination`, `__empty` | Поиск из шапки → `?q=...`; раздел → `?category=...`; подборка снегоходов → `?category=snowmobiles&collection=...` или `?category=snowmobiles&brand=...`; товар → `product.html?id=...` |
-| `product.html` | `.product-page`, `.product-gallery`, `.product-purchase-panel`, `.tabs`, `.product-page__specs`, `__compatibility`, `.product-collection` | Корзина; сопутствующие товары; модальные изображение, таблица размеров и условия доставки |
-| `cart.html` | `.cart-page__layout`, `__item`, `__summary`, `__checkout`, `.checkout-form`, `__empty`, `__success` | Каталог; товар; внутренний шаг оформления; возврат в корзину; результат демозаказа |
-| `admin/products.html` | `.admin-shell`, `.admin-list`, `__toolbar`, `__table`, `__empty` | Товар → `product-form.html?id=...`; создание → `product-form.html?new=1`; заказы; магазин |
-| `admin/product-form.html` | `.admin-shell`, `.admin-editor`, `__body`, `__fields`, `__category`, `__preview`, `__publication` | Список товаров; предпросмотр → `../product.html?id=...&preview=1` |
-| `admin/orders.html` | `.admin-shell`, `.admin-list`, `__toolbar`, `__table`, `__empty` | Заказ → `order.html?id=1042`; товары; магазин |
-| `admin/order.html` | `.admin-shell`, `.order-page`, `__section`, `__facts`, `__timeline`, `__status` | Список заказов; сохранение локального статуса |
+## Страницы публичной части
+
+### Главная — `prototypes/home.html`
+
+**Назначение:** знакомство с магазином, выбор направления каталога и знакомство с сервисом.
+
+**Содержимое:**
+
+- `.store-header`, `.catalog-menu`, `.header-location` — шапка, выбор города, поиск, каталог.
+- `.storefront-hero` — три кадра зимних маршрутов с индикаторами и кнопкой выбора снегохода.
+- `.home-page__catalog` — две ленты `.catalog-rail` (13 подборок снегоходов и 8 брендов), шесть плиток `.category-tile` в `.home-page__categories`.
+- `.home-page__promotion`, `.home-page__benefits`, `.home-page__reviews` — предложение запчастей, преимущества и демонстрационные отзывы.
+- `.video-reviews` — шесть тем видеообзоров и окно просмотра; `.test-drive` — двухэтапная запись на тест-драйв.
+- `.home-page__newsletter` — темы, email и согласия; `.store-footer` — подвал.
+
+**Переходы:**
+
+- → `catalog.html?category=snowmobiles` — «Выбрать снегоход», «Снегоходы».
+- → `catalog.html?category=snowmobiles&collection=…` — лента подборок (2-тактные, 4-тактные, большие, взрослые, двухместные, детские, длинные, для охоты, для рыбалки, короткие, мини, туристические, утилитарные).
+- → `catalog.html?category=snowmobiles&brand=…` — RM, Darex Moto, IRBIS, MotoLand, Stels, BRP, Polaris, Yamaha.
+- → `catalog.html?category=equipment` — «Экипировка», «Шлемы», «Комбинезоны», «Ботинки».
+- → `catalog.html?category=spare_parts` — «Запчасти», «Аксессуары», «Подобрать запчасти».
+
+### Каталог — `prototypes/catalog.html`
+
+**Назначение:** поиск и фильтрация ассортимента с переключением вида.
+
+**Содержимое:**
+
+- `.storefront-page__breadcrumbs`, `.storefront-page__heading` — хлебные крошки и заголовок.
+- `.catalog-page__filters`, `.catalog-page__category-fields`, `.filter-group`, `.filter-range` — параметры категории, диапазоны, выбор техники.
+- `.catalog-toolbar` — сортировка, счётчик, переключение раскладки.
+- `.product-collection`, `.product-card` — карточки с изображениями, ценой, количеством, избранным и действиями; сравнение в табличной раскладке.
+- `.catalog-page__selection`, `.catalog-page__pagination`, `.catalog-page__empty` — выбранные фильтры, страницы, отсутствие результатов.
+
+**Переходы:**
+
+- → `home.html` — «Главная».
+- → `product.html?id=…` — название, изображение или «Подробнее» для 12 демотоваров (summit, viking, polaris, yamaha, helmet, suit, boots, gloves, belt, oil, skids, box).
+
+### Карточка товара — `prototypes/product.html`
+
+**Назначение:** изучение товара, выбор варианта и добавление в корзину.
+
+**Содержимое:**
+
+- `.product-page`, `.product-gallery`, `.product-page__zoom` — изображения и увеличение.
+- `.product-purchase-panel`, `.product-page__price`, `.product-page__buy`, `.product-page__actions` — цена, варианты и действия.
+- `.tabs`, `.product-page__details`, `.product-page__specs`, `.product-page__compatibility` — описание, состояние и документы, характеристики, отзывы, подбор совместимости.
+- `.product-collection`, `.product-card` — сопутствующие товары.
+
+**Переходы:**
+
+- → `home.html` — «Главная», → `catalog.html` — «Перейти в каталог».
+- → `product.html?id=helmet|suit|belt|oil` — сопутствующие товары.
+- Кнопки открывают окна изображения, таблицы размеров и доставки; добавление обновляет демонстрационную корзину.
+
+### Корзина и оформление — `prototypes/cart.html`
+
+**Назначение:** управление составом покупки и оформление демонстрационного заказа.
+
+**Содержимое:**
+
+- `.cart-page__layout`, `.cart-page__item`, `.cart-page__feedback` — строки с товарами, количество, удаление и возврат.
+- `.cart-page__summary`, `.cart-summary`, `.cart-page__total` — суммы.
+- `.cart-page__checkout`, `.checkout-form`, `.cart-page__fields`, `.cart-page__address` — контакты, получение, адрес, оплата и согласие.
+- `.cart-page__empty`, `.cart-page__success` — пустая корзина и результат оформления.
+
+**Переходы:**
+
+- → `home.html` — «Главная», → `catalog.html` — возврат в каталог и продолжение покупок.
+- → `cart.html?checkout=1` — оформление из боковой корзины; экран оформления и возврат к списку также переключаются кнопками.
+
+### Общие переходы публичных страниц
+
+- → `home.html` — логотип NORDSHIFT.
+- → `catalog.html?category=snowmobiles|equipment|spare_parts` — меню «Каталог».
+- → `catalog.html?q=…` — поисковая форма.
+- → `cart.html` — корзина (при включённом JS открывается боковая панель).
+- → `ui/ui.html` — «Дизайн-система», → `admin/products.html` — «Админка».
+
+---
+
+## Страницы админки
+
+### Товары — `prototypes/admin/products.html`
+
+**Назначение:** управление товарным списком.
+
+**Содержимое:**
+
+- `.admin-shell` — сайдбар и рабочая область.
+- `.admin-list__toolbar` — поиск и фильтры, добавление товара.
+- `.admin-list__table`, `.admin-list__product`, `.table` — список из 12 товаров.
+- `.admin-list__empty` — пустая выдача.
+
+**Переходы:**
+
+- → `product-form.html?new=1` — «Добавить товар».
+- → `product-form.html?id=…` — название товара или кнопка «Изменить».
+
+### Редактор товара — `prototypes/admin/product-form.html`
+
+**Назначение:** создание и изменение товара, управление публикацией.
+
+**Содержимое:**
+
+- `.admin-shell`, `.admin-editor__body`, `.admin-editor__fields` — основные поля карточки.
+- `.admin-editor__category` — предметные поля выбранной категории.
+- `.admin-editor__preview` — изображение и предпросмотр.
+- `.admin-editor__publication` — статус публикации и сохранение.
+
+**Переходы:**
+
+- → `products.html` — «К списку товаров».
+- → `../product.html?id=summit` — «Посмотреть товар» (JS подставляет выбранный ID и параметр preview).
+
+### Заказы — `prototypes/admin/orders.html`
+
+**Назначение:** поиск и просмотр заказов.
+
+**Содержимое:**
+
+- `.admin-shell`, `.admin-list__toolbar` — навигация, поиск и фильтры.
+- `.admin-list__table`, `.table` — четыре демонстрационных заказа.
+- `.admin-list__empty` — пустая выдача.
+
+**Переходы:**
+
+- → `order.html?id=1042|1041|1040|1039` — номер заказа или «Открыть заказ».
+
+### Заказ — `prototypes/admin/order.html`
+
+**Назначение:** изучение состава заказа и обработка статуса.
+
+**Содержимое:**
+
+- `.admin-shell`, `.order-page__section`, `.table` — состав заказа.
+- `.order-page__facts` — покупатель и получение.
+- `.order-page__timeline` — история статусов.
+- `.order-page__status` — выбор статуса и комментарий.
+
+**Переходы:**
+
+- → `orders.html` — «К списку заказов».
+- Сохранение статуса обновляет локальную историю.
+
+### Общие переходы админки
+
+- → `products.html` — «Товары» и логотип управления магазином.
+- → `orders.html` — «Заказы».
+- → `../home.html` — «В магазин», «Витрина магазина».
+- → `../ui/ui.html` — «Дизайн-система».
+
+---
 
 Общая служебная полоса `.prototype-bar` обозначает демоданные, открывает
 витрину UI, магазин или админку и переключает тему. В публичной оболочке
@@ -113,6 +262,12 @@
 | `prototype-admin-list.js` | Фильтры таблиц товаров и заказов |
 | `prototype-editor.js` | Локальное сохранение товара и временный предпросмотр файла |
 | `prototype-order.js` | Состав заказа, локальный статус и история |
+| `filter-panel.js`, `sort-dropdown.js` | Управление панелью фильтра и раскрывающейся сортировкой |
+| `product-card-gallery.js` | Переключение изображений карточек |
+| `prototype-catalog-rails.js` | Прокрутка лент главной |
+| `prototype-newsletter.js` | Темы и согласия формы подписки |
+| `prototype-test-drive.js` | Этапы записи на тест-драйв |
+| `prototype-video-reviews.js` | Прокрутка обзоров и окно просмотра |
 | `catalog-view.js`, `modal.js`, `tabs.js`, `notify.js` | Копии общих UI-модулей; переключение вида, окна, клавиатурные табы, уведомления |
 
 Точка входа — `prototypes/assets/js/main.js`. Новая серверная логика
@@ -138,7 +293,124 @@
 и дашборд отложены. Перед первой фазой снимок `prototypes/assets/`
 переносится в `assets/` с сохранением существующих модулей приложения.
 
-## Компоненты приложения
+## Переиспользуемые компоненты
+
+Реестр CSS-файлов из `assets/css/blocks/` (97 файлов).
+В последней колонке указаны HTML-файлы относительно `prototypes/`, в которых
+найден класс блока или его BEM-элемент/модификатор. Если блок используется
+в действующем приложении, приведены примеры путей относительно `templates/`.
+Компоненты, подключаемые только JS либо заменённые собственной разметкой
+прототипа, могут отсутствовать в статическом HTML.
+
+| CSS | BEM-блоки | Назначение | Использование |
+|---|---|---|---|
+| `blocks/accordion.css` | `.accordion` | Раскрывающиеся секции | `ui/general.html` |
+| `blocks/account-profile.css` | `.account-profile` | Профиль покупателя | `ui/app-components.html` |
+| `blocks/admin-order-panel.css` | `.admin-order-panel` | Управление заказом | `ui/app-components.html` |
+| `blocks/admin-product-editor.css` | `.admin-product-editor` | Редактор карточки товара | `ui/app-components.html` |
+| `blocks/alert.css` | `.alert` | Сообщение о результате или ошибке | `ui/general.html` |
+| `blocks/auth-form.css` | `.auth-form` | Формы входа и восстановления | `ui/general.html` |
+| `blocks/avatar.css` | `.avatar` | Аватар | `ui/app-components.html`, `ui/general.html` |
+| `blocks/back-link.css` | `.back-link` | Ссылка назад | Шаблоны: `admin/pages/backups/restore.tpl`, `admin/pages/files/check.tpl`, `admin/pages/files/view.tpl`, `admin/pages/logs/view.tpl` |
+| `blocks/backup-table.css` | `.backup-table` | Таблица резервных копий | Шаблоны: `admin/pages/backups/list.tpl` |
+| `blocks/badge.css` | `.badge` | Метка и счётчик | `ui/app-components.html`, `ui/general.html` |
+| `blocks/benefits-strip.css` | `.benefits-strip` | Преимущества магазина | `ui/app-components.html` |
+| `blocks/brand-card.css` | `.brand-card` | Карточка бренда | `ui/app-components.html` |
+| `blocks/button.css` | `.btn` | Кнопки и их состояния | `admin/order.html`, `admin/orders.html`, `admin/product-form.html`, `admin/products.html`, `cart.html`, `catalog.html`, `home.html`, `product.html`, `ui/app-components.html`, `ui/general.html`, `ui/ui.html` |
+| `blocks/card.css` | `.card` | Контейнер карточки | В HTML-прототипах не найден |
+| `blocks/cart-item.css` | `.cart-item` | Строка товара в корзине | `ui/app-components.html` |
+| `blocks/cart-summary.css` | `.cart-summary` | Итоги корзины | `cart.html`, `ui/app-components.html` |
+| `blocks/catalog-filters.css` | `.catalog-filters` | Предметные фильтры | `ui/app-components.html` |
+| `blocks/catalog-menu.css` | `.catalog-menu` | Меню каталога | `cart.html`, `catalog.html`, `home.html`, `product.html`, `ui/app-components.html` |
+| `blocks/catalog-toolbar.css` | `.catalog-toolbar` | Сортировка и вид выдачи | `catalog.html`, `ui/app-components.html` |
+| `blocks/category-tile.css` | `.category-tile` | Плитка категории | `home.html`, `ui/app-components.html` |
+| `blocks/check-group.css` | `.check-group` | Группа проверок целостности | Шаблоны: `admin/pages/system.tpl`, `admin/pages/files/check.tpl` |
+| `blocks/checkout-form.css` | `.checkout-form` | Форма заказа | `cart.html`, `ui/app-components.html` |
+| `blocks/chip.css` | `.chip` | Чип фильтра | `ui/app-components.html`, `ui/general.html` |
+| `blocks/comparison-table.css` | `.comparison-table` | Сравнение товаров | `ui/app-components.html` |
+| `blocks/compatibility-panel.css` | `.compatibility-panel` | Проверка совместимости | `ui/app-components.html` |
+| `blocks/component-feedback.css` | `.component-feedback` | Сообщение о состоянии компонента | `ui/app-components.html` |
+| `blocks/copy-field.css` | `.copy-field` | Поле с копированием | Шаблоны: `admin/pages/pages/form.tpl` |
+| `blocks/divider.css` | `.divider` | Разделитель | `ui/general.html` |
+| `blocks/ds-intro.css` | `.ds-intro` | Введение витрины UI | `ui/app-components.html`, `ui/general.html`, `ui/ui.html` |
+| `blocks/ds-layout.css` | `.ds-layout` | Раскладка витрины UI | `ui/app-components.html`, `ui/general.html`, `ui/ui.html` |
+| `blocks/ds-section.css` | `.ds-section` | Секция витрины UI | `ui/app-components.html`, `ui/general.html`, `ui/ui.html` |
+| `blocks/ds-sidebar.css` | `.ds-sidebar` | Навигация витрины UI | `ui/app-components.html`, `ui/general.html`, `ui/ui.html` |
+| `blocks/empty-state.css` | `.empty-state` | Пустое состояние | Шаблоны: `pages/home.tpl`, `pages/pages/list.tpl`, `admin/pages/backups/list.tpl`, `admin/pages/blog/list.tpl` и др. |
+| `blocks/equipment-selector.css` | `.equipment-selector` | Выбор варианта экипировки | `ui/app-components.html` |
+| `blocks/expert-request.css` | `.expert-request` | Запрос помощи эксперта | `ui/app-components.html` |
+| `blocks/field.css` | `.field` | Обёртка поля и подпись | `admin/order.html`, `admin/orders.html`, `admin/product-form.html`, `admin/products.html`, `cart.html`, `catalog.html`, `home.html`, `product.html`, `ui/app-components.html`, `ui/general.html` |
+| `blocks/file-card.css` | `.file-card` | Карточка файла | Шаблоны: `admin/pages/files/view.tpl` |
+| `blocks/file-filter.css` | `.file-filter` | Фильтры файлов | Шаблоны: `admin/pages/files/list.tpl` |
+| `blocks/file-input.css` | `.file-input` | Выбор файла | Шаблоны: `admin/pages/backups/list.tpl` |
+| `blocks/file-table.css` | `.file-table` | Таблица файлов | Шаблоны: `admin/pages/files/check.tpl`, `admin/pages/files/list.tpl`, `admin/pages/files/view.tpl` |
+| `blocks/file-thumb.css` | `.file-thumb` | Миниатюра файла | Шаблоны: `admin/components/file-thumb.tpl` |
+| `blocks/file-toolbar.css` | `.file-toolbar` | Панель файлов | Шаблоны: `admin/pages/files/check.tpl`, `admin/pages/files/list.tpl` |
+| `blocks/filter-group.css` | `.filter-panel`, `.filter-group`, `.filter-range` | Фильтры, группы, числовые диапазоны | `catalog.html`, `ui/app-components.html` |
+| `blocks/form.css` | `.form` | Раскладка формы | Шаблоны: `admin/components/password-field.tpl`, `admin/pages/email.tpl`, `admin/pages/password.tpl`, `admin/pages/smtp.tpl` и др. |
+| `blocks/garage-selector.css` | `.garage-selector` | Выбор техники | `ui/app-components.html` |
+| `blocks/header-location.css` | `.header-location` | Индикация города | `cart.html`, `catalog.html`, `home.html`, `product.html`, `ui/app-components.html` |
+| `blocks/icon.css` | `.icon` | Размеры иконок | `admin/order.html`, `admin/orders.html`, `admin/product-form.html`, `admin/products.html`, `cart.html`, `catalog.html`, `home.html`, `product.html`, `ui/app-components.html`, `ui/general.html` |
+| `blocks/image-field.css` | `.image-field` | Поле изображения | Шаблоны: `admin/pages/blog/form.tpl`, `admin/pages/pages/form.tpl` |
+| `blocks/input.css` | `.input` | Ввод и выбор значения | `admin/order.html`, `admin/orders.html`, `admin/product-form.html`, `admin/products.html`, `cart.html`, `catalog.html`, `home.html`, `product.html`, `ui/app-components.html`, `ui/general.html` |
+| `blocks/log-entry.css` | `.log-list`, `.log-entry` | Запись журнала | Шаблоны: `admin/pages/logs/view.tpl` |
+| `blocks/log-filter.css` | `.log-filter` | Фильтр журнала | Шаблоны: `admin/pages/logs/view.tpl` |
+| `blocks/log-table.css` | `.log-table` | Таблица журнала | Шаблоны: `admin/pages/logs/list.tpl` |
+| `blocks/media-placeholder.css` | `.media-placeholder` | Заглушка медиа | `ui/app-components.html` |
+| `blocks/meta-list.css` | `.meta-list` | Список метаданных | Шаблоны: `admin/pages/backups/restore.tpl`, `admin/pages/files/view.tpl` |
+| `blocks/modal.css` | `.modal` | Диалоговые окна | `cart.html`, `catalog.html`, `home.html`, `product.html`, `ui/app-components.html`, `ui/general.html` |
+| `blocks/nav.css` | `.nav` | Навигация | `ui/app-components.html`, `ui/general.html` |
+| `blocks/newsletter-form.css` | `.newsletter-form` | Форма подписки | `ui/app-components.html` |
+| `blocks/order-card.css` | `.order-card` | Карточка заказа | `ui/app-components.html` |
+| `blocks/order-timeline.css` | `.order-timeline` | История заказа | `ui/app-components.html` |
+| `blocks/page-list.css` | `.page-list` | Список страниц | Шаблоны: `pages/pages/list.tpl` |
+| `blocks/pagination.css` | `.pagination` | Постраничная навигация | `ui/general.html` |
+| `blocks/password-field.css` | `.password-field` | Поле пароля | Шаблоны: `admin/components/password-field.tpl` |
+| `blocks/post-list.css` | `.post-list` | Список публикаций | Шаблоны: `pages/home.tpl` |
+| `blocks/post.css` | `.post` | Публикация и её текст | Шаблоны: `pages/home.tpl`, `pages/blog/view.tpl`, `pages/pages/view.tpl` |
+| `blocks/presets.css` | `.presets` | Предустановки | Шаблоны: `admin/pages/smtp.tpl` |
+| `blocks/product-card-preview.css` | `.product-card-preview` | Демонстрация карточки товара | `ui/app-components.html` |
+| `blocks/product-card.css` | `.product-card` | Карточка товара | `catalog.html`, `product.html`, `ui/app-components.html` |
+| `blocks/product-collection.css` | `.product-collection` | Товарная выдача | `catalog.html`, `product.html`, `ui/app-components.html` |
+| `blocks/product-gallery.css` | `.product-gallery` | Галерея товара | `product.html`, `ui/app-components.html` |
+| `blocks/product-purchase-panel.css` | `.product-purchase-panel` | Панель покупки | `product.html`, `ui/app-components.html` |
+| `blocks/product-review-form.css` | `.product-review-form` | Форма отзыва | `ui/app-components.html` |
+| `blocks/promotion-banner.css` | `.promotion-banner` | Промобаннер | `ui/app-components.html` |
+| `blocks/requirement-table.css` | `.requirement-table` | Таблица требований сервера | Шаблоны: `admin/components/requirement-table.tpl` |
+| `blocks/review-card.css` | `.review-card` | Карточка отзыва | `ui/app-components.html` |
+| `blocks/saved-search.css` | `.saved-search` | Сохранённый поиск | `ui/app-components.html` |
+| `blocks/search-panel.css` | `.search-panel` | Поисковая панель | `ui/app-components.html` |
+| `blocks/site-footer.css` | `.site-footer` | Подвал приложения | Шаблоны: `partials/footer.tpl`, `admin/partials/footer.tpl` |
+| `blocks/site-header.css` | `.site-header` | Шапка приложения | Шаблоны: `partials/header.tpl`, `admin/partials/header.tpl` |
+| `blocks/skeleton.css` | `.skeleton` | Заглушка загрузки | `ui/app-components.html`, `ui/general.html` |
+| `blocks/special-input.css` | `.special-input` | Специальные контролы | `ui/app-components.html`, `ui/general.html` |
+| `blocks/specification-table.css` | `.specification-table` | Таблица характеристик | `ui/app-components.html` |
+| `blocks/starter-kit.css` | `.starter-kit` | Стартовый комплект | `ui/app-components.html` |
+| `blocks/status.css` | `.status` | Метка состояния | Шаблоны: `admin/components/requirement-table.tpl`, `admin/pages/backups/list.tpl`, `admin/pages/blog/list.tpl`, `admin/pages/files/list.tpl` и др. |
+| `blocks/store-footer.css` | `.store-footer` | Подвал магазина | `cart.html`, `catalog.html`, `home.html`, `product.html`, `ui/app-components.html` |
+| `blocks/store-header.css` | `.store-header` | Шапка магазина | `cart.html`, `catalog.html`, `home.html`, `product.html`, `ui/app-components.html` |
+| `blocks/storefront-hero.css` | `.storefront-hero` | Первый экран магазина | `home.html`, `ui/app-components.html` |
+| `blocks/table.css` | `.table`, `.table-scroll` | Таблицы | `admin/order.html`, `admin/orders.html`, `admin/products.html`, `product.html`, `ui/app-components.html` |
+| `blocks/tabs.css` | `.tabs` | Вкладки | `product.html`, `ui/general.html` |
+| `blocks/theme-toggle.css` | `.theme-toggle` | Переключение темы | Шаблоны: `partials/header.tpl`, `admin/partials/header.tpl` |
+| `blocks/toast.css` | `.toast` | Всплывающие сообщения | `ui/general.html` |
+| `blocks/toggle-field.css` | `.toggle-field` | Поле-переключатель | Шаблоны: `admin/pages/smtp.tpl` |
+| `blocks/token-fixtures.css` | `.token` | Варианты образцов токенов | `ui/ui.html` |
+| `blocks/token.css` | `.token` | Образец токена | `ui/ui.html` |
+| `blocks/tooltip.css` | `.tooltip` | Подсказка | `ui/general.html` |
+| `blocks/type-sample.css` | `.type-sample` | Образцы типографики | `ui/general.html` |
+| `blocks/usage-list.css` | `.usage-list` | Список использования файла | Шаблоны: `admin/pages/files/view.tpl` |
+| `blocks/used-snowmobile-report.css` | `.used-snowmobile-report` | Отчёт о технике с пробегом | `ui/app-components.html` |
+
+Дополнительные блоки снимка `prototypes/assets/css/blocks/`:
+
+- `admin-shell.css`, `admin-list.css`, `admin-editor.css` — оболочка, списки и редактор админки.
+- `catalog-rail.css` — ленты категорий и брендов на главной.
+- `cart-drawer.css` — боковая корзина публичных страниц.
+- `city-picker.css` — окно выбора города.
+- `prototype-bar.css` — служебная полоса всех восьми прототипов.
+
+## Компоненты приложения в дизайн-системе
 
 Все строки относятся к `prototypes/ui/app-components.html`.
 В колонке «Якорь» указан переход из левого сайдбара.
@@ -268,7 +540,7 @@ JS: `catalog-view.js`, `modal.js`, `tabs.js`, `accordion.js`, `ds-sidebar.js`, `
 
 ### Рабочая галерея карточек
 
-В прототипах главной, каталога и товара три `.product-card__indicator` под
+В прототипах каталога и товара три `.product-card__indicator` под
 картинкой — кнопки, а не декор. `product-card-gallery.js` переключает общий вид
 и два фрагмента локальной SVG-иллюстрации, обновляет alt и aria-pressed.
 Реальных фотографий пока нет. В списке и таблице каталога индикаторы находятся
