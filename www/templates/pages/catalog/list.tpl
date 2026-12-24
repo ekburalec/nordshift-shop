@@ -12,6 +12,16 @@
                 <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#filter"></use></svg>
                 Фильтры
             </h2>
+            <?php if ($categoryLinks !== []): ?>
+                <nav class="catalog-page__categories" aria-labelledby="catalog-categories-title">
+                    <h3 id="catalog-categories-title"><?= e($categoryLinksTitle) ?></h3>
+                    <ul class="catalog-page__category-links" role="list">
+                        <?php foreach ($categoryLinks as $link): ?>
+                            <li><a class="catalog-page__category-link" href="<?= e($link['url']) ?>"><?= e($link['title']) ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </nav>
+            <?php endif; ?>
             <form method="get" action="<?= HOST ?>catalog">
                 <?php foreach ($filterGroups as $group): ?>
                     <?php include ROOT . 'templates/components/catalog-filter-group.tpl'; ?>

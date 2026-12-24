@@ -23,7 +23,7 @@ $pageDescription = truncateText($product['description'], 160);
             <?php else: ?><div class="media-placeholder product-gallery__empty"><span>Фото пока нет</span></div><?php endif; ?>
         </section>
         <section class="product-page__purchase product-purchase-panel" aria-label="Информация о товаре">
-            <p class="product-purchase-panel__brand"><?= e($product['brand_title']) ?></p>
+            <p class="product-purchase-panel__brand"><a href="<?= e($brandCatalogUrl) ?>"><?= e($product['brand_title']) ?></a></p>
             <h1><?= e($product['title']) ?></h1>
             <p class="product-page__price"><?= e(formatPrice((int)$product['price'])) ?></p>
             <a class="btn btn--secondary" href="<?= HOST ?>catalog?category=<?= e($product['category_slug']) ?>">Перейти в каталог</a>
@@ -31,7 +31,19 @@ $pageDescription = truncateText($product['description'], 160);
     </div>
     <div class="product-page__details">
         <section aria-labelledby="description-heading"><h2 id="description-heading">Описание</h2><?php if ($product['description'] !== ''): ?><p><?= nl2br(e($product['description'])) ?></p><?php else: ?><p>Описание пока не добавлено.</p><?php endif; ?></section>
-        <section aria-labelledby="specifications-heading"><h2 id="specifications-heading">Характеристики</h2><dl class="product-page__specs"><div><dt>Раздел</dt><dd><?= e($product['category_title']) ?></dd></div><div><dt>Бренд</dt><dd><?= e($product['brand_title']) ?></dd></div><?php foreach ($specifications as $label => $value): ?><div><dt><?= e((string)$label) ?></dt><dd><?= e((string)$value) ?></dd></div><?php endforeach; ?></dl></section>
+        <section aria-labelledby="specifications-heading">
+            <h2 id="specifications-heading">Характеристики</h2>
+            <dl class="product-page__specs">
+                <div><dt>Раздел</dt><dd><?= e($categoryPath[0]['title'] ?? $product['category_title']) ?></dd></div>
+                <?php if (count($categoryPath) > 1): ?>
+                    <div><dt>Категория</dt><dd><?= e($product['category_title']) ?></dd></div>
+                <?php endif; ?>
+                <div><dt>Бренд</dt><dd><?= e($product['brand_title']) ?></dd></div>
+                <?php foreach ($specifications as $label => $value): ?>
+                    <div><dt><?= e((string)$label) ?></dt><dd><?= e((string)$value) ?></dd></div>
+                <?php endforeach; ?>
+            </dl>
+        </section>
     </div>
 </main>
 <?php if ($photos !== []): ?>

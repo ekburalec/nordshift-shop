@@ -16,4 +16,10 @@ $byId = array_column($catalogNavigation, null, 'id');
 for ($node = $byId[$product['category_id']] ?? null; $node; $node = $byId[$node['parent_id']] ?? null) {
     array_unshift($categoryPath, $node);
 }
-renderTemplate('pages/catalog/product.tpl', compact('product', 'photos', 'specifications', 'catalogNavigation', 'categoryPath') + ['storefront' => true]);
+$brandCatalogUrl = HOST . 'catalog?' . http_build_query([
+    'category' => $product['category_slug'],
+    'brand' => $product['brand_slug'],
+]);
+renderTemplate('pages/catalog/product.tpl', compact(
+    'product', 'photos', 'specifications', 'catalogNavigation', 'categoryPath', 'brandCatalogUrl'
+) + ['storefront' => true]);

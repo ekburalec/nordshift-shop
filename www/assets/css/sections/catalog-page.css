@@ -38,6 +38,24 @@
 	margin-bottom: var(--space-3);
 }
 
+.catalog-page__categories {
+	margin-block-start: var(--space-4);
+}
+
+.catalog-page__category-links {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.catalog-page__category-link {
+	display: flex;
+	align-items: center;
+	min-block-size: var(--control-hit);
+	font-size: var(--text-sm);
+	overflow-wrap: anywhere;
+}
+
 .catalog-page__filters select.input {
 	grid-area: 2 / 1;
 	appearance: none;
