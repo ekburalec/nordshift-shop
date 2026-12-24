@@ -19,7 +19,7 @@
 через `details`. Все части помечены `data-part`; разделы следуют порядку JSON.
 В секциях `#product-card`, `#product-collection` и `#catalog-toolbar` есть
 три раскладки (`layouts`): плитка, список и компактная таблица. Основной пример
-содержит рабочий переключатель; список и таблица доступны также отдельными
+содержит рабочий переключатель с иконками; список и таблица доступны также отдельными
 раскрываемыми примерами. Результаты — семантический список `ul` с `article`,
 компактная таблица здесь означает внешний вид строк, а не таблицу характеристик.
 Карточка: `.product-card__media`, `__body`, `__purchase`, `__actions`;
@@ -276,26 +276,26 @@
 
 ### Ориентир для PHP-шаблонов
 
-Это будущий маппинг, перечисленные товарные/заказные шаблоны пока не созданы:
+В Phase 1 реализованы главная, каталог, карточка товара, список и форма товаров. Корзина и заказные шаблоны запланированы для будущих фаз.
 
-| Прототип | Будущий шаблон |
-|---|---|
-| `home.html` | `templates/pages/home.tpl` |
-| `catalog.html` | `templates/pages/catalog/list.tpl` |
-| `product.html` | `templates/pages/catalog/product.tpl` |
-| `cart.html` | `templates/pages/cart/index.tpl` + компоненты оформления |
-| `admin/products.html` | `templates/admin/pages/products/list.tpl` |
-| `admin/product-form.html` | `templates/admin/pages/products/form.tpl` |
-| `admin/orders.html` | `templates/admin/pages/orders/list.tpl` |
-| `admin/order.html` | `templates/admin/pages/orders/show.tpl` |
+| Прототип | PHP-шаблон | Статус |
+|---|---|---|
+| `home.html` | `templates/pages/home.tpl` | Phase 1, `/` |
+| `catalog.html` | `templates/pages/catalog/list.tpl` | Phase 1, `/catalog` |
+| `product.html` | `templates/pages/catalog/product.tpl` | Phase 1, `/product/{slug}` |
+| `cart.html` | `templates/pages/cart/index.tpl` + компоненты оформления | Запланирован |
+| `admin/products.html` | `templates/admin/pages/products/list.tpl` | Phase 1, `/admin/products` |
+| `admin/product-form.html` | `templates/admin/pages/products/form.tpl` | Phase 1, создание и редактирование |
+| `admin/orders.html` | `templates/admin/pages/orders/list.tpl` | Запланирован |
+| `admin/order.html` | `templates/admin/pages/orders/show.tpl` | Запланирован |
 
 Кабинет покупателя, отдельное сравнение, гараж как страница, самостоятельные страницы брендов
-и дашборд отложены. Перед первой фазой снимок `prototypes/assets/`
-переносится в `assets/` с сохранением существующих модулей приложения.
+и дашборд отложены. В первой фазе снимок `prototypes/assets/`
+перенесён в `assets/` с сохранением существующих модулей приложения. Рабочие страницы используют данные SQLite и подключают только активные модули. Функции прототипов вне Phase 1 остаются в статических прототипах.
 
 ## Переиспользуемые компоненты
 
-Реестр CSS-файлов из `assets/css/blocks/` (97 файлов).
+Реестр CSS-файлов из `assets/css/blocks/` (104 файла после переноса снимка Phase 1; базовые 97 блоков ниже и семь дополнительных блоков снимка).
 В последней колонке указаны HTML-файлы относительно `prototypes/`, в которых
 найден класс блока или его BEM-элемент/модификатор. Если блок используется
 в действующем приложении, приведены примеры путей относительно `templates/`.
@@ -586,3 +586,6 @@ NORDSHIFT и наклонный Roboto Condensed, без добавления н
 Стрелки видеообзоров отнесены от превью: на широком экране внешнее смещение
 32px, на 1024–1399px дорожка получает боковой отступ 32px для отдельного места
 кнопкам без переполнения страницы. На мобильном управление остаётся под списком.
+## Дополнение Phase 2
+
+Рабочая главная отображает шесть плиток, совпадающих с `home.html`, со ссылками на корневые и дочерние категории. Существующие прототипы `admin/products.html` и `admin/product-form.html` служат основой для справочников `/admin/categories` и `/admin/brands`. Каталог использует реальные пути дерева; параметры `category`, `brand`, `collection` совместимы с прежними переходами.

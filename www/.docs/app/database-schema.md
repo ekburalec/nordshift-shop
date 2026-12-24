@@ -102,6 +102,19 @@ return function (PDO $pdo): void {
 
 ## Таблицы
 
+### `categories`, `brands`, `products`, `product_images` — каталог
+
+Миграция `2026_12_21_120000_create_catalog.sql` создаёт четыре таблицы и начальные справочники.
+
+| Таблица | Поля и назначение |
+|---|---|
+| `categories` | `id`, `title`, уникальный `slug`, `position`, `parent_id` (nullable FK на `categories.id`, ON DELETE RESTRICT). Три постоянных корня: `snowmobiles`, `equipment`, `spare_parts`; дочерние категории наследуют корневой раздел. Индекс по родителю и позиции, триггеры защищают корни, предотвращают циклы и перемещения между разделами. |
+| `brands` | `id`, уникальные `title` и `slug`. Справочник производителей. |
+| `products` | `id`, `category_id`, `brand_id`, `title`, уникальный `slug`, `price` (целые рубли, >= 0), `description`, `specifications` (JSON-объект текстовых характеристик), `collections` (JSON-массив идентификаторов подборок снегоходов, по умолчанию `[]`, миграция `2026_12_21_130000_add_product_collections.sql`), `status` (`draft` или `published`), `created_at`, `updated_at`. |
+| `product_images` | `id`, `product_id`, `file_id`, `position`. Уникальная пара товар/файл; при удалении товара связи удаляются, при удалении файла ссылка обнуляется. |
+
+Индексы: `idx_products_category`, `idx_products_brand`, `idx_products_status`, `idx_product_images_product`, `idx_product_images_file`.
+
 ### `posts` — референс-сущность
 
 Пример, по которому строятся остальные таблицы. Удалить при старте

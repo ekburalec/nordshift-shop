@@ -1,3 +1,21 @@
+<?php if (!empty($storefront)): ?>
+<a class="skip-link" href="#main">К содержимому</a>
+<header class="store-header store-header--page dark-mode">
+    <div class="store-header__service-row">
+        <span class="header-location"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#pin"></use></svg><span class="visually-hidden">Город: </span>Екатеринбург</span>
+        <span class="store-header__service-message">Техника, экипировка и детали для зимних маршрутов</span>
+    </div>
+    <div class="store-header__row">
+        <a class="store-header__logo" href="<?= HOST ?>">NORDSHIFT</a>
+        <?php include ROOT . 'templates/components/catalog-menu.tpl'; ?>
+        <div class="store-header__actions">
+            <?php if (isAdmin()): ?><a class="btn btn--ghost" href="<?= HOST ?>admin/products">Админка</a><?php endif; ?>
+            <?php if (isLoggedIn()): ?><form method="post" action="<?= HOST ?>logout"><?= csrfField() ?><button class="btn btn--ghost" type="submit">Выйти</button></form><?php else: ?><a class="btn btn--ghost" href="<?= HOST ?>login">Войти</a><?php endif; ?>
+            <button type="button" class="btn btn--ghost" data-theme-toggle aria-label="Сменить тему"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#theme"></use></svg></button>
+        </div>
+    </div>
+</header>
+<?php else: ?>
 <header class="site-header">
 	<div class="site-header__inner">
 		<a class="site-header__logo" href="<?= HOST ?>"><?= e(APP_NAME) ?></a>
@@ -37,3 +55,4 @@
 		</div>
 	</div>
 </header>
+<?php endif; ?>

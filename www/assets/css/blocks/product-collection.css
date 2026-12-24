@@ -21,6 +21,12 @@
 	align-items: center;
 }
 
+.product-collection__head > a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--control-hit);
+}
+
 .product-collection__product-cards {
 	display: grid;
 	grid-template-columns: repeat(4,minmax(0,1fr));

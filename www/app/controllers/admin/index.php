@@ -30,6 +30,16 @@ if ($adminSection === 'blog') {
     return;
 }
 
+if ($adminSection === 'products') {
+    require ROOT . 'app/controllers/admin/products/index.php';
+    return;
+}
+
+if (in_array($adminSection, ['categories', 'brands'], true)) {
+    require ROOT . 'app/controllers/admin/' . $adminSection . '/index.php';
+    return;
+}
+
 if ($adminSection === 'pages') {
     require ROOT . 'app/controllers/admin/pages/index.php';
     return;

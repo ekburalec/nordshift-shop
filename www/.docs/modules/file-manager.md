@@ -183,3 +183,6 @@ formatUtcDateTime(string $utc, string $format = 'd.m.Y H:i'): string  // UTC и�
   `zip` (рекомендуемое, `suggest` в `composer.json`; видно в `/admin/system`).
 - Clipboard API работает на HTTPS и localhost; на HTTP ссылка копируется
   запасным способом через `execCommand`.
+## Фотографии товаров
+
+`product_images.file_id` зарегистрирована в `FILE_REFERENCES`. Поле `edit_id` позволяет использовать ID товара (`product_id`) в ссылке на редактор, сохраняя ID строки связи для исправления битой ссылки. При отвязке фотография остаётся в реестре файлов и становится доступной для удаления, если у неё больше нет использований.

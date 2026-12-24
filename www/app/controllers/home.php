@@ -1,26 +1,21 @@
 <?php
-
-/*
-Контроллер главной страницы.
-Принимает запрос → зовёт модель → отдаёт данные в шаблон. Без SQL.
-
-Для карточки к записи добавляются обложка (версия card, если загружена)
-и начало текста — первые 150 символов.
-*/
-
-require ROOT . 'app/models/posts.php';
-require_once ROOT . 'app/services/images.php';
-
-const HOME_POST_PREVIEW_LENGTH = 150;
-
-$posts = [];
-
-foreach (getPublishedPosts(10) as $post) {
-    $post['cover']   = getImageVariant($post['cover_variants'], 'card');
-    $post['preview'] = truncateText((string)$post['content'], HOME_POST_PREVIEW_LENGTH);
-    $posts[]         = $post;
+require_once ROOT . 'app/models/categories.php';
+require_once ROOT . 'app/models/brands.php';
+require_once ROOT . 'app/helpers/catalog-collections.php';
+$brands = array_column(getBrands(), 'title', 'slug');
+$railBrands = [];
+$catalogNavigation = getCategoryTree();
+$tiles = array_column($catalogNavigation, null, 'slug');
+$homeCategories = [];
+foreach (['snowmobiles','helmets','suits','boots','spare_parts','accessories'] as $slug) {
+    if (isset($tiles[$slug])) $homeCategories[] = $tiles[$slug];
 }
-
+foreach (['rm', 'darex-moto', 'irbis', 'motoland', 'stels', 'brp', 'polaris', 'yamaha'] as $slug) {
+    if (isset($brands[$slug])) $railBrands[$slug] = $slug === 'rm' ? 'RM' : $brands[$slug];
+}
 renderTemplate('pages/home.tpl', [
-    'posts' => $posts,
+    'storefront' => true, 'categories' => $homeCategories, 'railBrands' => $railBrands,
+    'catalogNavigation' => $catalogNavigation,
+    'collections' => getSnowmobileCollections(),
+    'categoryImages' => ['snowmobiles'=>'snowmobile.svg','helmets'=>'helmet.svg','suits'=>'suit.svg','boots'=>'boots.svg','spare_parts'=>'belt.svg','accessories'=>'box.svg'],
 ]);

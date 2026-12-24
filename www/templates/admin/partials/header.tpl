@@ -10,6 +10,9 @@ $adminSection = $adminSection === '' ? 'blog' : $adminSection;
 
 		<?php if (isAdmin()): ?>
 			<nav class="site-header__nav" aria-label="Разделы админки">
+				<a class="site-header__link" href="<?= HOST ?>admin/products"<?= $adminSection === 'products' ? ' aria-current="page"' : '' ?>>Товары</a>
+				<a class="site-header__link" href="<?= HOST ?>admin/categories"<?= $adminSection === 'categories' ? ' aria-current="page"' : '' ?>>Категории</a>
+				<a class="site-header__link" href="<?= HOST ?>admin/brands"<?= $adminSection === 'brands' ? ' aria-current="page"' : '' ?>>Бренды</a>
 				<a class="site-header__link" href="<?= HOST ?>admin"<?= $adminSection === 'blog' ? ' aria-current="page"' : '' ?>>Записи</a>
 				<a class="site-header__link" href="<?= HOST ?>admin/pages"<?= $adminSection === 'pages' ? ' aria-current="page"' : '' ?>>Страницы</a>
 				<a class="site-header__link" href="<?= HOST ?>admin/files"<?= $adminSection === 'files' ? ' aria-current="page"' : '' ?>>Файлы</a>

@@ -27,3 +27,99 @@
 	margin-bottom: var(--space-4);
 	color: var(--color-brand-muted);
 }
+
+.storefront-hero--page {
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	align-items: center;
+	gap: var(--space-10);
+	padding: var(--space-8) max(var(--space-8), calc((100% - var(--container-width)) / 2 + var(--space-8)));
+	border-radius: 0;
+	@media (max-width: 767px) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-6);
+		padding: var(--space-8) var(--space-4) var(--space-4);
+	}
+}
+
+.storefront-hero--page .storefront-hero__heading {
+	font-size: var(--text-display);
+	max-width: 18ch;
+	margin-top: 0;
+	@media (max-width: 1023px) {
+		font-size: var(--text-4xl);
+	}
+	@media (max-width: 599px) {
+		font-size: 2.5rem;
+	}
+}
+
+.storefront-hero--page .storefront-hero__description {
+	margin-bottom: var(--space-6);
+}
+
+.storefront-hero__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	border-radius: var(--radius-xl);
+}
+
+.storefront-hero__gallery {
+	min-width: 0;
+}
+
+.storefront-hero__track {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.storefront-hero__slide {
+	flex: 0 0 100%;
+	min-width: 0;
+	margin: 0;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+}
+
+.storefront-hero__slide figcaption {
+	margin-top: var(--space-2);
+	padding-inline: var(--space-1);
+	color: var(--color-brand-text);
+	font-weight: var(--weight-semibold);
+}
+
+.storefront-hero__gallery-controls {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.storefront-hero__gallery-step {
+	display: grid;
+	place-items: center;
+	width: var(--control-hit);
+	height: var(--control-hit);
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-input);
+	background: transparent;
+	color: var(--color-brand-text);
+	cursor: pointer;
+}
+
+.storefront-hero__gallery-step::before {
+	content: "";
+	width: var(--space-4);
+	height: var(--space-1);
+	border-radius: var(--radius-pill);
+	background: var(--color-brand-muted);
+}
+
+.storefront-hero__gallery-step[aria-current="true"]::before {
+	width: var(--space-6);
+	background: var(--color-accent);
+}

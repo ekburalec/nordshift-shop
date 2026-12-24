@@ -107,11 +107,19 @@
 @import "./blocks/token-fixtures.css";
 @import "./blocks/product-card-preview.css";
 
+@import "./blocks/admin-shell.css";
+@import "./blocks/admin-list.css";
+@import "./blocks/admin-editor.css";
+@import "./blocks/catalog-rail.css";
 /* sections */
 @import "./sections/auth.css";
 @import "./sections/backups.css";
 @import "./sections/logs.css";
 @import "./sections/hero.css";
+@import "./sections/storefront-page.css";
+@import "./sections/home-page.css";
+@import "./sections/catalog-page.css";
+@import "./sections/product-page.css";
 
 /* utils */
 @import "./utils/meta.css";

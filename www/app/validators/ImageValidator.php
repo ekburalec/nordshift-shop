@@ -50,9 +50,12 @@ function validateImageUpload(array $uploadedFile, string $presetName): array
     }
 
     $mimeType  = (string)(new finfo(FILEINFO_MIME_TYPE))->file($tmpPath);
+    if (!in_array($mimeType, IMAGE_ALLOWED_TYPES, true)) {
+        return ['file' => 'Файл не похож на изображение JPG, PNG или WebP'];
+    }
     $imageInfo = @getimagesize($tmpPath);
 
-    if (!in_array($mimeType, IMAGE_ALLOWED_TYPES, true) || $imageInfo === false || $imageInfo['mime'] !== $mimeType) {
+    if ($imageInfo === false || $imageInfo['mime'] !== $mimeType) {
         return ['file' => 'Файл не похож на изображение JPG, PNG или WebP'];
     }
 

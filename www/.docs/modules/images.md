@@ -25,6 +25,7 @@
 | `app/controllers/admin/blog/edit.php` | замена обложки, галочка «Удалить обложку» |
 | `app/controllers/admin/blog/delete.php` | удаление обложки вместе с записью |
 | `app/controllers/home.php` | версия `card` для списка записей |
+| `app/services/product-images.php` | множественная загрузка фотографий товаров, сохранение связей и формирование галереи; пресет `product_photo` с версиями `card` 400×300 и `full` 720×540 |
 | `app/controllers/blog/view.php` | версия `full` для страницы записи |
 | `templates/admin/pages/blog/form.tpl` | поле обложки (блок `image-field`) |
 | `templates/components/responsive-image.tpl` | вывод `<img srcset>` на публичных страницах |

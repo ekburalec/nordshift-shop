@@ -1,0 +1,119 @@
+.product-page {
+	display: grid;
+	grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+	gap: var(--space-12);
+	align-items: start;
+	@media (max-width: 899px) {
+		grid-template-columns: minmax(0,1fr);
+		gap: var(--space-8);
+	}
+}
+
+.product-page__zoom {
+	display: block;
+	width: 100%;
+	padding: var(--space-8);
+	border: var(--border-width) solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+	cursor: zoom-in;
+}
+
+.product-page__zoom img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1.15;
+	object-fit: contain;
+}
+
+.product-page__enlarged {
+	width: 100%;
+	max-height: 65vh;
+	object-fit: contain;
+}
+
+.product-page__purchase {
+	display: grid;
+	gap: var(--space-5);
+	min-width: 0;
+}
+
+.product-page__purchase h1 {
+	font-size: var(--text-3xl);
+	@media (max-width: 599px) {
+		font-size: 1.75rem;
+	}
+}
+
+.product-page__price {
+	font-size: var(--text-3xl);
+	font-weight: var(--weight-bold);
+	font-variant-numeric: tabular-nums;
+}
+
+.product-page__buy {
+	display: grid;
+	grid-template-columns: 120px minmax(0,1fr);
+	align-items: end;
+	gap: var(--space-4);
+}
+
+.product-page__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+}
+
+.product-page__details {
+	margin-top: var(--space-12);
+}
+
+.product-page__details section {
+	display: grid;
+	gap: var(--space-5);
+	padding-block: var(--space-6);
+}
+
+.product-page__specs {
+	display: grid;
+	gap: var(--space-3);
+	max-width: 720px;
+}
+
+.product-page__specs div {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-4);
+	padding-bottom: var(--space-3);
+	border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.product-page__specs dt {
+	color: var(--color-text-muted);
+}
+
+.product-page__compatibility {
+	margin-top: var(--space-8);
+	display: grid;
+	gap: var(--space-4);
+	max-width: 720px;
+}
+
+.product-gallery__thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+.product-gallery__thumbnail {
+    width: 88px;
+    padding: var(--space-1);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    cursor: pointer;
+    &[aria-pressed='true'] { border-color: var(--color-accent); }
+}
+.product-gallery__thumbnail-image { width: 100%; height: auto; }
+.product-gallery__empty { aspect-ratio: 4 / 3; min-height: 180px; }
+.product-page__details p { max-width: 72ch; overflow-wrap: anywhere; }
+.product-page__specs dd { overflow-wrap: anywhere; }

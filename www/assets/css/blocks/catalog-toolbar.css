@@ -55,10 +55,6 @@
 	cursor: not-allowed;
 }
 
-.catalog-toolbar__view-label {
-	font-size: var(--text-sm);
-}
-
 .catalog-toolbar--mobile {
 	flex-direction: column;
 	align-items: stretch;
@@ -145,6 +141,11 @@
 
 .catalog-toolbar__sort-trigger::-webkit-details-marker {
 	display: none;
+}
+
+.catalog-toolbar__sort-trigger:disabled {
+	opacity: var(--disabled-opacity);
+	cursor: not-allowed;
 }
 
 .catalog-toolbar__sort-trigger:hover,

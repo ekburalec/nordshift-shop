@@ -1,0 +1,44 @@
+<?php
+$pageTitle = $product['title'] . ' — NORDSHIFT';
+$pageDescription = truncateText($product['description'], 160);
+?>
+<!DOCTYPE html>
+<html lang="ru">
+<head><?php include ROOT . 'templates/partials/head.tpl'; ?></head>
+<body>
+<?php include ROOT . 'templates/partials/header.tpl'; ?>
+<main id="main" class="storefront-page storefront-page--inner">
+    <nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки"><a href="<?= HOST ?>">Главная</a><span aria-hidden="true">/</span><a href="<?= HOST ?>catalog">Каталог</a><span aria-hidden="true">/</span><?php foreach ($categoryPath as $node): ?><a href="<?= HOST ?>catalog?category=<?= e($node['slug']) ?>"><?= e($node['title']) ?></a><span aria-hidden="true">/</span><?php endforeach; ?><span aria-current="page"><?= e($product['title']) ?></span></nav>
+    <div class="product-page">
+        <section class="product-gallery" aria-label="Фотографии товара" data-product-gallery>
+            <?php if ($photos !== []): ?>
+                <button class="product-page__zoom" type="button" data-modal="gallery-dialog" aria-label="Увеличить изображение товара">
+                    <?php $image = $photos[0]['image']; $imageAlt = $product['title']; $imageClass = 'product-gallery__image'; $imageSizes = '(min-width: 900px) 55vw, 100vw'; $imagePriority = true; include ROOT . 'templates/components/responsive-image.tpl'; ?>
+                </button>
+                <?php if (count($photos) > 1): ?><div class="product-gallery__thumbnails"><?php foreach ($photos as $index => $photo): ?>
+                    <button class="product-gallery__thumbnail" type="button" data-gallery-source="<?= e($photo['image']['src']) ?>" data-gallery-srcset="<?= e($photo['image']['srcset']) ?>" aria-label="Фото <?= $index + 1 ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>">
+                        <?php $image = $photo['image']; $imageClass = 'product-gallery__thumbnail-image'; $imageAlt = ''; $imageSizes = '88px'; $imagePriority = false; include ROOT . 'templates/components/responsive-image.tpl'; ?>
+                    </button>
+                <?php endforeach; ?></div><?php endif; ?>
+            <?php else: ?><div class="media-placeholder product-gallery__empty"><span>Фото пока нет</span></div><?php endif; ?>
+        </section>
+        <section class="product-page__purchase product-purchase-panel" aria-label="Информация о товаре">
+            <p class="product-purchase-panel__brand"><?= e($product['brand_title']) ?></p>
+            <h1><?= e($product['title']) ?></h1>
+            <p class="product-page__price"><?= e(formatPrice((int)$product['price'])) ?></p>
+            <a class="btn btn--secondary" href="<?= HOST ?>catalog?category=<?= e($product['category_slug']) ?>">Перейти в каталог</a>
+        </section>
+    </div>
+    <div class="product-page__details">
+        <section aria-labelledby="description-heading"><h2 id="description-heading">Описание</h2><?php if ($product['description'] !== ''): ?><p><?= nl2br(e($product['description'])) ?></p><?php else: ?><p>Описание пока не добавлено.</p><?php endif; ?></section>
+        <section aria-labelledby="specifications-heading"><h2 id="specifications-heading">Характеристики</h2><dl class="product-page__specs"><div><dt>Раздел</dt><dd><?= e($product['category_title']) ?></dd></div><div><dt>Бренд</dt><dd><?= e($product['brand_title']) ?></dd></div><?php foreach ($specifications as $label => $value): ?><div><dt><?= e((string)$label) ?></dt><dd><?= e((string)$value) ?></dd></div><?php endforeach; ?></dl></section>
+    </div>
+</main>
+<?php if ($photos !== []): ?>
+<dialog class="modal modal--lg" id="gallery-dialog" data-dialog aria-labelledby="gallery-heading">
+    <div class="modal__header"><h2 id="gallery-heading">Фото товара</h2><button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#close"></use></svg></button></div>
+    <div class="modal__body"><?php $image = $photos[0]['image']; $imageClass = 'product-page__enlarged'; $imageAlt = $product['title']; $imageSizes = '90vw'; $imagePriority = false; include ROOT . 'templates/components/responsive-image.tpl'; ?></div>
+</dialog>
+<?php endif; ?>
+<?php include ROOT . 'templates/partials/footer.tpl'; ?>
+</body></html>

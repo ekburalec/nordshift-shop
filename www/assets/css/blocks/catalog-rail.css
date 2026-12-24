@@ -1,0 +1,101 @@
+:root {
+	--catalog-rail-category-bg: #dfe3e8;
+	--catalog-rail-category-text: #20232a;
+	--catalog-rail-category-hover-bg: #000;
+	--catalog-rail-category-hover-text: #fff;
+	--catalog-rail-track: #e0e3e6;
+	--catalog-rail-thumb: #98c93c;
+}
+
+.dark-mode {
+	--catalog-rail-category-bg: #d8dee9;
+	--catalog-rail-track: #596579;
+}
+
+.catalog-rail {
+	min-width: 0;
+}
+
+.catalog-rail__viewport {
+	overflow-x: auto;
+	overscroll-behavior-inline: contain;
+}
+
+.catalog-rail--enhanced .catalog-rail__viewport {
+	scrollbar-width: none;
+}
+
+.catalog-rail__list {
+	display: flex;
+	gap: var(--space-3);
+	width: max-content;
+	padding-block: var(--space-1);
+}
+
+.catalog-rail__list > li {
+	flex: none;
+}
+
+.catalog-rail__link {
+	display: grid;
+	place-items: center;
+	min-height: var(--control-hit);
+	text-decoration: none;
+}
+
+.catalog-rail__link:focus-visible {
+	outline-offset: -3px;
+}
+
+.catalog-rail--categories .catalog-rail__link {
+	min-width: 112px;
+	padding-inline: var(--space-5);
+	background: var(--catalog-rail-category-bg);
+	color: var(--catalog-rail-category-text);
+	clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+	font-family: var(--font-accent);
+	font-style: italic;
+	font-weight: var(--weight-bold);
+	white-space: nowrap;
+
+	&:hover, &:focus-visible {
+		background: var(--catalog-rail-category-hover-bg);
+		color: var(--catalog-rail-category-hover-text);
+	}
+}
+
+.catalog-rail--brands .catalog-rail__link {
+	width: 138px;
+	height: 62px;
+	padding: var(--space-2) var(--space-3);
+
+	&:hover {
+		background: var(--color-secondary-accent-soft);
+	}
+
+	@media (min-width: 1200px) {
+		width: 168px;
+	}
+}
+
+.catalog-rail__wordmark {
+	color: var(--color-text-primary);
+	font-family: var(--font-accent);
+	font-size: var(--text-lg);
+	font-style: italic;
+	font-weight: var(--weight-extrabold);
+	white-space: nowrap;
+}
+
+.catalog-rail__track {
+	height: 3px;
+	margin-top: var(--space-2);
+	background: var(--catalog-rail-track);
+	overflow: hidden;
+}
+
+.catalog-rail__thumb {
+	display: block;
+	height: 100%;
+	background: var(--catalog-rail-thumb);
+}

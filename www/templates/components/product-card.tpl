@@ -1,0 +1,60 @@
+<article class="product-card product-card--default product-card--grid" data-product-card>
+    <div class="product-card__gallery">
+        <a class="product-card__media" href="<?= HOST ?>product/<?= e($product['slug']) ?>" aria-label="<?= e($product['title']) ?>">
+            <?php if ($product['photos']): ?>
+                <?php
+                $image = $product['photos'][0]['image'];
+                $imageClass = 'product-card__image';
+                $imageAlt = ($product['isIllustration'] ? 'Схематичное изображение: ' : '') . $product['title'];
+                $imageSizes = '(min-width: 900px) 240px, (min-width: 440px) 50vw, 100vw';
+                $imagePriority = false;
+                include ROOT . 'templates/components/responsive-image.tpl';
+                ?>
+            <?php else: ?>
+                <div class="media-placeholder" data-part="image">
+                    <svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8" cy="8" r="1"/>
+                        <path d="m3 17 6-6 5 5 3-3 4 4"/>
+                    </svg>
+                    <span>Фото не добавлено</span>
+                </div>
+            <?php endif; ?>
+        </a>
+    <?php if (count($product['photos']) > 1): ?>
+        <div class="product-card__media-indicators product-card__media-indicators--interactive" role="group" aria-label="Изображения товара" data-part="media_indicators">
+            <?php foreach ($product['photos'] as $index => $photo): ?>
+                <button class="product-card__indicator product-card__indicator--interactive<?= $index === 0 ? ' product-card__indicator--active' : '' ?>" type="button" aria-label="Фото <?= $index + 1 ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" data-card-src="<?= e($photo['image']['src']) ?>" data-card-srcset="<?= e($photo['image']['srcset']) ?>"></button>
+            <?php endforeach; ?>
+        </div>
+    <?php else: ?>
+        <div class="product-card__media-indicators" data-part="media_indicators" aria-hidden="true">
+            <span class="product-card__indicator product-card__indicator--active"></span>
+        </div>
+    <?php endif; ?>
+    </div>
+    <div class="product-card__body">
+        <h2 class="product-card__title" data-part="title">
+            <a href="<?= HOST ?>product/<?= e($product['slug']) ?>"><?= e($product['title']) ?></a>
+        </h2>
+        <div class="product-card__meta">
+            <span class="product-card__availability" data-part="availability">
+                <span class="product-card__availability-mark" aria-hidden="true"></span>Наличие уточняется
+            </span>
+            <p class="product-card__review-count" data-part="review_count">Нет оценок</p>
+        </div>
+    </div>
+    <div class="product-card__purchase">
+        <div class="product-card__prices">
+            <p class="product-card__price" data-part="price"><?= e(formatPrice((int)$product['price'])) ?></p>
+            <p class="product-card__financing" data-part="financing" role="note" aria-label="Условия кредита пока не заданы">
+                В кредит
+                <span class="product-card__financing-value">По запросу</span>
+            </p>
+        </div>
+        <div class="product-card__purchase-controls">
+            <a class="btn btn--primary product-card__details-link" href="<?= HOST ?>product/<?= e($product['slug']) ?>" data-part="details_link">Подробнее<span class="visually-hidden"> о товаре <?= e($product['title']) ?></span></a>
+            <button class="btn btn--secondary product-card__purchase-action" data-part="purchase_action" type="button" disabled title="Оформление покупки пока недоступно">В корзину</button>
+        </div>
+    </div>
+</article>

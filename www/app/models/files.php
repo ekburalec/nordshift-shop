@@ -206,7 +206,7 @@ function getFileReferences(): array
             $columns = $pdo->query('PRAGMA table_info(' . quoteSqlIdentifier($table) . ')')->fetchAll(PDO::FETCH_COLUMN, 1);
         }
 
-        $required = ['id', (string)($reference['column'] ?? ''), (string)($reference['title'] ?? '')];
+        $required = ['id', (string)($reference['column'] ?? ''), (string)($reference['title'] ?? ''), (string)($reference['edit_id'] ?? 'id')];
 
         if (array_diff($required, $columns) !== []) {
             app_write_error_log('Files', 'Строка FILE_REFERENCES #' . $index . ' не совпадает со схемой БД', __FILE__, __LINE__);
@@ -219,6 +219,7 @@ function getFileReferences(): array
             'title'  => (string)$reference['title'],
             'label'  => (string)($reference['label'] ?? ''),
             'edit'   => (string)($reference['edit'] ?? ''),
+            'edit_id' => (string)($reference['edit_id'] ?? 'id'),
         ];
     }
 
@@ -271,9 +272,10 @@ function getFileUsages(int $fileId): array
         $table  = quoteSqlIdentifier($reference['table']);
         $column = quoteSqlIdentifier($reference['column']);
         $title  = quoteSqlIdentifier($reference['title']);
+        $editId = quoteSqlIdentifier($reference['edit_id']);
 
         $stmt = $pdo->prepare(
-            'SELECT id, ' . $title . ' AS title FROM ' . $table . ' WHERE ' . $column . ' = :file_id ORDER BY id'
+            'SELECT id, ' . $title . ' AS title, ' . $editId . ' AS edit_id FROM ' . $table . ' WHERE ' . $column . ' = :file_id ORDER BY id'
         );
         $stmt->execute([':file_id' => $fileId]);
 
@@ -281,7 +283,7 @@ function getFileUsages(int $fileId): array
             $usages[] = [
                 'label' => $reference['label'],
                 'title' => (string)$row['title'],
-                'url'   => buildFileReferenceUrl($reference, (int)$row['id']),
+                'url'   => buildFileReferenceUrl($reference, (int)$row['edit_id']),
             ];
         }
     }
@@ -358,9 +360,10 @@ function getBrokenFileReferences(): array
         $table  = quoteSqlIdentifier($reference['table']);
         $column = quoteSqlIdentifier($reference['column']);
         $title  = quoteSqlIdentifier($reference['title']);
+        $editId = quoteSqlIdentifier($reference['edit_id']);
 
         $rows = $pdo->query(
-            'SELECT id, ' . $title . ' AS title, ' . $column . ' AS file_id FROM ' . $table
+            'SELECT id, ' . $title . ' AS title, ' . $editId . ' AS edit_id, ' . $column . ' AS file_id FROM ' . $table
             . ' WHERE ' . $column . ' IS NOT NULL'
             . ' AND NOT EXISTS (SELECT 1 FROM files WHERE files.id = ' . $table . '.' . $column . ')'
             . ' ORDER BY id'
@@ -373,7 +376,7 @@ function getBrokenFileReferences(): array
                 'entity_id' => (int)$row['id'],
                 'title'     => (string)$row['title'],
                 'file_id'   => (int)$row['file_id'],
-                'url'       => buildFileReferenceUrl($reference, (int)$row['id']),
+                'url'       => buildFileReferenceUrl($reference, (int)$row['edit_id']),
             ];
         }
     }

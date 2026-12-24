@@ -13,6 +13,7 @@ column — колонка с ID файла (files.id)
 label  — что за место, как его показать в менеджере
 title  — колонка с названием сущности
 edit   — ссылка на редактирование от HOST, {id} — ID сущности
+edit_id — необязательное имя колонки с ID редактируемой сущности (по умолчанию id)
 
 Имена таблиц и колонок подставляются в SQL, поэтому берутся только отсюда
 и перед запросом сверяются со схемой (PRAGMA table_info) в app/models/files.php.
@@ -32,5 +33,13 @@ define('FILE_REFERENCES', [
         'label'  => 'Обложка страницы',
         'title'  => 'title',
         'edit'   => 'admin/pages/{id}/edit',
+    ],
+    [
+        'table' => 'product_images',
+        'column' => 'file_id',
+        'label' => 'Фотография товара',
+        'title' => 'product_id',
+        'edit' => 'admin/products/{id}/edit',
+        'edit_id' => 'product_id',
     ],
 ]);

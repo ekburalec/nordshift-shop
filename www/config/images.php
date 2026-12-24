@@ -53,6 +53,16 @@ webp_quality    — необязательно, иначе IMAGE_DEFAULT_WEBP_QU
 variants        — версии: имя → размер в CSS-пикселях
 */
 define('IMAGE_PRESETS', [
+    'product_photo' => [
+        'module' => 'products',
+        'min_width' => 400,
+        'min_height' => 300,
+        'webp_quality' => 85,
+        'variants' => [
+            'card' => ['width' => 400, 'height' => 300],
+            'full' => ['width' => 720, 'height' => 540],
+        ],
+    ],
     'post_cover' => [
         'module'       => 'blog',
         'min_width'    => 400,

@@ -25,7 +25,13 @@ import { initDsTheme } from './modules/ds-theme.js';
 import { initNotify } from './modules/notify.js';
 import { initDsControls } from './modules/ds-controls.js';
 import { initDsCarousel } from './modules/ds-carousel.js';
+import { initCatalogMenu } from './modules/catalog-menu.js';
 import { initCatalogView } from './modules/catalog-view.js';
+import { initProductEditor } from './modules/product-editor.js';
+import { initPrototypeRouteGallery } from './modules/prototype-route-gallery.js';
+import { initPrototypeCatalogRails } from './modules/prototype-catalog-rails.js';
+import { initProductCardGallery } from './modules/product-card-gallery.js';
+import { initProductGallery } from './modules/product-gallery.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initSortDropdown();
@@ -44,5 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
 	initNotify();
 	initDsControls();
 	initDsCarousel();
+	initCatalogMenu();
 	initCatalogView();
+	initProductEditor();
+	initPrototypeRouteGallery();
+	initPrototypeCatalogRails();
+	initProductCardGallery();
+	initProductGallery();
 });

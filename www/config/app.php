@@ -38,7 +38,7 @@ define('HOST', (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
 */
 
 // Название проекта — выводится в <title> и в шапке.
-define('APP_NAME', 'Новый проект');
+define('APP_NAME', 'NORDSHIFT');
 
 // Символ валюты для formatPrice(). Префикс APP_ обязателен: CURRENCY_SYMBOL —
 // встроенная константа PHP (nl_langinfo), define() с этим именем не срабатывает.
