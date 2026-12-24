@@ -63,7 +63,7 @@ function catalogFilterSelection(array $definitions, array $query): array
     return $selected;
 }
 
-function applyCatalogFilters(array $products, array $definitions, array $selected, array $brands): array
+function applyCatalogFilters(array $products, array $definitions, array $selected, array $brands, array $categories): array
 {
     $groups = [];
     foreach ($definitions as $key => $definition) {
@@ -73,6 +73,20 @@ function applyCatalogFilters(array $products, array $definitions, array $selecte
             'options' => $key === 'brand' ? array_fill_keys(array_keys($brands), 0) : [],
             'bounds' => [],
         ];
+    }
+
+    $crossoverCategoryIds = [];
+    $crossoverOption = 'Кроссоверы';
+    if (isset($groups['vehicle-type'])) {
+        foreach ($categories as $category) {
+            if ($category['root_slug'] === 'snowmobiles'
+                && ($category['slug'] === 'crossover' || isset($crossoverCategoryIds[$category['parent_id']]))) {
+                $crossoverCategoryIds[$category['id']] = true;
+            }
+        }
+        if ($crossoverCategoryIds !== []) {
+            $groups['vehicle-type']['options'][$crossoverOption] = 0;
+        }
     }
 
     $results = [];
@@ -104,6 +118,9 @@ function applyCatalogFilters(array $products, array $definitions, array $selecte
                 continue;
             }
             $values[$key] = $key === 'size' ? array_map('trim', explode(',', (string)$value)) : [(string)$value];
+            if ($key === 'vehicle-type' && isset($crossoverCategoryIds[$product['category_id']])) {
+                $values[$key][] = $crossoverOption;
+            }
             foreach ($values[$key] as $option) {
                 if ($option !== '') {
                     $groups[$key]['options'][$option] ??= 0;

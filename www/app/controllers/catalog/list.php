@@ -18,7 +18,7 @@ $brandNames = array_column($brands, 'title', 'slug');
 $definitions = catalogFilterDefinitions($selectedCategory['root_slug'] ?? '');
 $selection = catalogFilterSelection($definitions, $_GET);
 [$products, $filterGroups] = applyCatalogFilters(
-    getPublishedProducts($category, '', $collection), $definitions, $selection, $brandNames
+    getPublishedProducts($category, '', $collection), $definitions, $selection, $brandNames, $categories
 );
 foreach ($products as &$product) {
     $product['photos'] = getProductPhotoVariants((int)$product['id'], 'card');

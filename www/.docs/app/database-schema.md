@@ -104,6 +104,8 @@ return function (PDO $pdo): void {
 
 ### `categories`, `brands`, `products`, `product_images` — каталог
 
+Миграция `2026_12_24_191548_add_crossover_category.sql` добавляет дочернюю категорию «Кроссоверы» (`crossover`) в раздел `snowmobiles`.
+
 Миграция `2026_12_21_120000_create_catalog.sql` создаёт четыре таблицы и начальные справочники.
 
 | Таблица | Поля и назначение |
