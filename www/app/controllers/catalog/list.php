@@ -17,22 +17,6 @@ $brands = getBrands();
 $brandNames = array_column($brands, 'title', 'slug');
 $definitions = catalogFilterDefinitions($selectedCategory['root_slug'] ?? '');
 $selection = catalogFilterSelection($definitions, $_GET);
-$categoryLinks = [];
-$selectedCategoryId = $selectedCategory['id'] ?? null;
-$categoryLinksTitle = $selectedCategoryId === null ? 'Разделы' : 'Подкатегории';
-foreach ($categories as $node) {
-    if ($node['parent_id'] !== $selectedCategoryId) {
-        continue;
-    }
-    $query = ['category' => $node['slug']];
-    if ($node['root_slug'] === 'snowmobiles' && $collection !== '') {
-        $query['collection'] = $collection;
-    }
-    if (!empty($selection['brand'])) {
-        $query['brand'] = $selection['brand'];
-    }
-    $categoryLinks[] = ['title' => $node['title'], 'url' => HOST . 'catalog?' . http_build_query($query)];
-}
 [$products, $filterGroups] = applyCatalogFilters(
     getPublishedProducts($category, '', $collection), $definitions, $selection, $brandNames, $categories
 );
@@ -67,6 +51,5 @@ $additionalFilters = array_intersect_key($filterGroups, array_flip(['cooling', '
 $filterGroups = array_diff_key($filterGroups, $additionalFilters);
 renderTemplate('pages/catalog/list.tpl', compact(
     'category', 'products', 'title', 'brandTitle', 'collection', 'collectionTitle',
-    'catalogNavigation', 'categoryLinks', 'categoryLinksTitle', 'filterGroups', 'additionalFilters',
-    'brandNames', 'selection', 'resetUrl'
+    'catalogNavigation', 'filterGroups', 'additionalFilters', 'brandNames', 'selection', 'resetUrl'
 ) + ['storefront' => true]);
