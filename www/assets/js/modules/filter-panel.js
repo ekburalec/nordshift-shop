@@ -23,7 +23,7 @@ export function initFilterPanel() {
 		const to = group.querySelector('[data-range-value-max]');
 		const track = group.querySelector('.filter-range__track');
 		const paint = () => {
-			const length = Number(max.max) - Number(min.min);
+			const length = Math.max(1, Number(max.max) - Number(min.min));
 			track.style.setProperty('--range-start', ((Number(min.value) - Number(min.min)) / length * 100) + '%');
 			track.style.setProperty('--range-end', ((Number(max.value) - Number(min.min)) / length * 100) + '%');
 		};

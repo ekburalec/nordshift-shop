@@ -15,27 +15,12 @@
 	min-width: 0;
 }
 
-.catalog-page__filters > summary {
+.catalog-page__filters-title {
 	min-height: var(--control-hit);
-	cursor: pointer;
 	font-weight: var(--weight-semibold);
 	display: flex;
 	align-items: center;
 	gap: var(--space-2);
-	list-style: none;
-}
-
-.catalog-page__filters > summary::-webkit-details-marker {
-	display: none;
-}
-
-.catalog-page__filters > summary .icon:last-child {
-	margin-left: auto;
-}
-
-.catalog-page__filters > summary .icon {
-	vertical-align: middle;
-	margin-right: var(--space-2);
 }
 
 .catalog-page__filters form {

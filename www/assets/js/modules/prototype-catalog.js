@@ -23,7 +23,6 @@ export function initPrototypeCatalog() {
 	if (!root) return;
 	const form = root.querySelector('[data-catalog-filter]');
 	const sortControl = root.querySelector('[data-catalog-sort]');
-	if (form && matchMedia('(max-width: 899px)').matches) form.closest('details').open = false;
 	const headerQuery = document.querySelector('#header-query');
 	const results = root.querySelector('#catalog-results');
 	const items = [...results.querySelectorAll('[data-catalog-item]')];

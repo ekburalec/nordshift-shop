@@ -1,9 +1,15 @@
 <?php
 
+require_once ROOT . 'app/helpers/catalog-filters.php';
+
 function productSpecificationFields(): array
 {
+    $snowmobile = ['Модель', 'Тип', 'Состояние', 'Год', 'Двигатель'];
+    foreach (snowmobileFilterFields() as $definition) {
+        $snowmobile[] = $definition[1] ?? $definition[0];
+    }
     return [
-        'snowmobiles' => ['Модель', 'Тип', 'Состояние', 'Год', 'Двигатель'],
+        'snowmobiles' => array_values(array_unique($snowmobile)),
         'equipment' => ['Тип', 'Материал', 'Размер'],
         'spare_parts' => ['Артикул', 'Назначение'],
     ];

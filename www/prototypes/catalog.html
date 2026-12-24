@@ -133,18 +133,14 @@
 				</p>
 			</div>
 			<div class="catalog-page" data-catalog>
-				<details class="catalog-page__filters" open>
-					<summary>
+				<aside class="catalog-page__filters" aria-labelledby="catalog-filters-title">
+					<h2 class="catalog-page__filters-title" id="catalog-filters-title">
 						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
 							<use href="assets/img/icons/sprite.svg#filter">
 							</use>
 						</svg>
 						Фильтры
-						<svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
-							<use href="assets/img/icons/sprite.svg#chevron">
-							</use>
-						</svg>
-					</summary>
+					</h2>
 					<form id="catalog-filter" data-catalog-filter>
 						<fieldset class="filter-range" data-filter-range>
 							<legend class="filter-group__title">Цена, ₽</legend>
@@ -530,7 +526,7 @@
 						<p class="field__error" data-filter-error role="alert">
 						</p>
 					</form>
-				</details>
+				</aside>
 				<div class="product-collection" data-product-view="grid">
 					<div class="catalog-toolbar">
 						<p class="sr-only catalog-toolbar__result-count" data-result-count role="status">
