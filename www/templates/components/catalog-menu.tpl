@@ -4,7 +4,13 @@ foreach ($catalogNavigation ?? [] as $catalogMenuNode) {
     $catalogMenuChildren[$catalogMenuNode['parent_id'] ?? 0][] = $catalogMenuNode;
 }
 
-$renderCatalogMenuChildren = static function (int $parentId) use (&$renderCatalogMenuChildren, $catalogMenuChildren): void {
+$catalogMenuSearch = ($searchQuery ?? '') === '' ? '' : 'q=' . rawurlencode($searchQuery);
+$catalogMenuUrl = static function (string $category = '') use ($catalogMenuSearch): string {
+    $params = array_filter([$category === '' ? '' : 'category=' . rawurlencode($category), $catalogMenuSearch]);
+    return HOST . 'catalog' . ($params === [] ? '' : '?' . implode('&', $params));
+};
+
+$renderCatalogMenuChildren = static function (int $parentId) use (&$renderCatalogMenuChildren, $catalogMenuChildren, $catalogMenuUrl): void {
     if (empty($catalogMenuChildren[$parentId])) {
         return;
     }
@@ -12,7 +18,7 @@ $renderCatalogMenuChildren = static function (int $parentId) use (&$renderCatalo
     <ul class="catalog-menu__children" role="list">
         <?php foreach ($catalogMenuChildren[$parentId] as $child): ?>
             <li>
-                <a href="<?= HOST ?>catalog?category=<?= e($child['slug']) ?>"><?= e($child['title']) ?></a>
+                <a href="<?= e($catalogMenuUrl($child['slug'])) ?>"><?= e($child['title']) ?></a>
                 <?php $renderCatalogMenuChildren((int) $child['id']); ?>
             </li>
         <?php endforeach; ?>
@@ -29,11 +35,11 @@ $catalogMenuIcons = asset('assets/img/icons/sprite.svg');
     </summary>
     <nav class="catalog-menu__panel catalog-menu__panel--hierarchical" aria-label="Разделы каталога">
         <ul class="catalog-menu__sections" role="list">
-            <li><a class="catalog-menu__section-link" href="<?= HOST ?>catalog">Все товары</a></li>
+            <li><a class="catalog-menu__section-link" href="<?= e($catalogMenuUrl()) ?>">Все товары</a></li>
             <?php foreach ($catalogMenuChildren[0] ?? [] as $section): ?>
                 <li>
                     <?php if (empty($catalogMenuChildren[$section['id']])): ?>
-                        <a class="catalog-menu__section-link" href="<?= HOST ?>catalog?category=<?= e($section['slug']) ?>"><?= e($section['title']) ?></a>
+                        <a class="catalog-menu__section-link" href="<?= e($catalogMenuUrl($section['slug'])) ?>"><?= e($section['title']) ?></a>
                     <?php else: ?>
                         <details class="catalog-menu__section" name="catalog-menu-section">
                             <summary class="catalog-menu__section-link">
@@ -41,7 +47,7 @@ $catalogMenuIcons = asset('assets/img/icons/sprite.svg');
                                 <svg class="icon catalog-menu__chevron" width="16" height="16" aria-hidden="true"><use href="<?= $catalogMenuIcons ?>#chevron"></use></svg>
                             </summary>
                             <div class="catalog-menu__submenu">
-                                <a class="catalog-menu__section-all" href="<?= HOST ?>catalog?category=<?= e($section['slug']) ?>">Весь раздел «<?= e($section['title']) ?>»</a>
+                                <a class="catalog-menu__section-all" href="<?= e($catalogMenuUrl($section['slug'])) ?>">Весь раздел «<?= e($section['title']) ?>»</a>
                                 <?php $renderCatalogMenuChildren((int) $section['id']); ?>
                             </div>
                         </details>

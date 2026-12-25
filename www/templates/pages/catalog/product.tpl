@@ -42,6 +42,17 @@ $pageDescription = truncateText($product['description'], 160);
                 <?php foreach ($specifications as $label => $value): ?>
                     <div><dt><?= e((string)$label) ?></dt><dd><?= e((string)$value) ?></dd></div>
                 <?php endforeach; ?>
+                <?php if ($compatibleVehicles !== []): ?>
+                    <div>
+                        <dt>Совместимая техника</dt>
+                        <dd>
+                            <?php foreach ($compatibleVehicles as $index => $vehicle): ?>
+                                <?php if ($index > 0): ?><br><?php endif; ?>
+                                <?= e($vehicle['garage-brand'] . ' ' . $vehicle['garage-model'] . ', ' . $vehicle['garage-year']) ?>
+                            <?php endforeach; ?>
+                        </dd>
+                    </div>
+                <?php endif; ?>
             </dl>
         </section>
     </div>

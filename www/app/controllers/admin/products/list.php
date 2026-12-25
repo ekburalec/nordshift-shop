@@ -7,4 +7,8 @@ foreach ($products as &$product) {
     $product['cover'] = getProductPhotoVariants((int)$product['id'], 'card')[0]['image'] ?? null;
 }
 unset($product);
-renderTemplate('admin/pages/products/list.tpl', ['products' => $products, 'success' => getFlash('success')]);
+renderTemplate('admin/pages/products/list.tpl', [
+    'products' => $products,
+    'success' => getFlash('success'),
+    'savedProductId' => (int)getFlash('saved_product'),
+]);

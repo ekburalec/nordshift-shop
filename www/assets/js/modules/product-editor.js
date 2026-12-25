@@ -2,17 +2,26 @@ export function initProductEditor() {
     const category = document.querySelector('[data-product-category]');
     if (!category) return;
 
-    const groups = document.querySelectorAll('[data-product-fields]');
-    const update = () => {
-        const slug = category.selectedOptions[0]?.dataset.slug;
+    const form = category.form;
+    const groups = form.querySelectorAll('[data-product-fields]');
+    const hint = form.querySelector('[data-product-fields-hint]');
+    const classification = form.querySelector('[data-product-classification]');
+    const update = (applyDefault = false) => {
+        const option = category.selectedOptions[0];
+        const slug = option?.dataset.slug;
+        const defaultClassification = option?.dataset.defaultClassification;
+        if (applyDefault && defaultClassification && !classification.value) {
+            classification.value = defaultClassification;
+        }
+        hint.hidden = Boolean(slug);
         groups.forEach(group => {
             const active = group.dataset.productFields === slug;
             group.hidden = !active;
-            group.querySelectorAll('input').forEach(input => { input.disabled = !active; });
+            group.querySelectorAll('input, select, textarea').forEach(control => { control.disabled = !active; });
         });
     };
-    category.addEventListener('change', update);
-    update();
+    category.addEventListener('change', () => update(true));
+    update(!category.selectedOptions[0]?.defaultSelected);
 
     const photos = document.querySelector('[data-product-photos]');
     const preview = document.querySelector('[data-product-preview]');

@@ -8,6 +8,21 @@
     <div class="store-header__row">
         <a class="store-header__logo" href="<?= HOST ?>">NORDSHIFT</a>
         <?php include ROOT . 'templates/components/catalog-menu.tpl'; ?>
+        <form class="store-header__search" method="get" action="<?= HOST ?>catalog" role="search">
+            <label class="visually-hidden" for="header-query">Название, марка, модель, артикул или OEM-номер</label>
+            <input class="input" id="header-query" name="q" type="search" placeholder="Название, модель или артикул"
+                maxlength="500" value="<?= e($searchQuery ?? '') ?>">
+            <?php foreach ($searchContext ?? [] as $name => $values): ?>
+                <?php foreach ((array)$values as $value): ?>
+                    <input type="hidden" name="<?= e(is_array($values) ? $name . '[]' : $name) ?>" value="<?= e((string)$value) ?>">
+                <?php endforeach; ?>
+            <?php endforeach; ?>
+            <button class="btn btn--ghost" type="submit" aria-label="Найти товары">
+                <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+                    <use href="<?= asset('assets/img/icons/sprite.svg') ?>#search"></use>
+                </svg>
+            </button>
+        </form>
         <div class="store-header__actions">
             <?php if (isAdmin()): ?><a class="btn btn--ghost" href="<?= HOST ?>admin/products">Админка</a><?php endif; ?>
             <?php if (isLoggedIn()): ?><form method="post" action="<?= HOST ?>logout"><?= csrfField() ?><button class="btn btn--ghost" type="submit">Выйти</button></form><?php else: ?><a class="btn btn--ghost" href="<?= HOST ?>login">Войти</a><?php endif; ?>

@@ -1,5 +1,7 @@
 <?php
 
+require_once ROOT . 'app/helpers/catalog-collections.php';
+
 function getAllProducts(): array
 {
     return getDB()->query(
@@ -24,12 +26,15 @@ function getPublishedProducts(string $category = '', string $brand = '', string 
          JOIN brands ON brands.id = products.brand_id JOIN tree ON tree.id=categories.id
          WHERE products.status = :status AND (:category = \'\' OR products.category_id IN (SELECT id FROM selected))
            AND (:brand = \'\' OR brands.slug = :brand)
-           AND (:collection = \'\' OR (tree.root_slug = \'snowmobiles\' AND EXISTS (
-               SELECT 1 FROM json_each(products.collections) WHERE value = :collection
-           ))) ORDER BY products.id DESC'
+         ORDER BY products.id DESC'
     );
-    $stmt->execute([':status' => 'published', ':category' => $category, ':brand' => $brand, ':collection' => $collection]);
-    return $stmt->fetchAll();
+    $stmt->execute([':status' => 'published', ':category' => $category, ':brand' => $brand]);
+    $products = $stmt->fetchAll();
+    if ($collection === '') {
+        return $products;
+    }
+    return array_values(array_filter($products,
+        static fn(array $product): bool => productMatchesSnowmobileCollection($product, $collection)));
 }
 
 function getProductById(int $id): array|false

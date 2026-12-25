@@ -2,6 +2,7 @@
 export function initSortDropdown() {
 	document.querySelectorAll('[data-sort-dropdown]').forEach(dropdown => {
 		const trigger = dropdown.querySelector('summary');
+		const form = dropdown.closest('[data-sort-form]');
 		const value = dropdown.querySelector('[data-sort-value]');
 		const selected = () => dropdown.querySelector('input:checked');
 		const update = () => { value.textContent = selected().nextElementSibling.textContent; };
@@ -10,7 +11,10 @@ export function initSortDropdown() {
 			if (restoreFocus) trigger.focus();
 		};
 		update();
-		dropdown.addEventListener('change', update);
+		dropdown.addEventListener('change', () => {
+			update();
+			form?.requestSubmit();
+		});
 		dropdown.addEventListener('click', event => {
 			if (event.target.matches('input[type="radio"]') && event.detail > 0) close(true);
 		});

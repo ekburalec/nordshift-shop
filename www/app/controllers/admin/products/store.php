@@ -15,10 +15,11 @@ if ($errors !== []) {
     redirectProductForm($input, $errors);
 }
 try {
-    saveProductWithImages(productDataForSave($input), $uploads, []);
+    $productId = saveProductWithImages(productDataForSave($input), $uploads, []);
 } catch (Throwable $exception) {
     app_write_error_log('Products', $exception->getMessage(), __FILE__, __LINE__);
     redirectProductForm($input, ['photos' => 'Не удалось сохранить товар. Проверьте данные и повторите загрузку.']);
 }
 setFlash('success', 'Товар создан.');
+setFlash('saved_product', (string)$productId);
 redirectTo('admin/products');

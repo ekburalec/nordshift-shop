@@ -10,6 +10,9 @@ function productFormInput(): array
         $input[$key] = is_string($value) ? trim($value) : '';
     }
     $input['description'] = str_replace(["\r\n", "\r"], "\n", $input['description']);
+    $removed = is_array($_POST['remove_photos'] ?? null) ? $_POST['remove_photos'] : [];
+    $input['remove_photos'] = array_values(array_filter($removed,
+        static fn($id): bool => is_string($id) && ctype_digit($id)));
     foreach (['category_id', 'brand_id'] as $key) {
         $value = $_POST[$key] ?? '';
         $input[$key] = is_string($value) && ctype_digit($value) ? (int)$value : 0;
@@ -17,7 +20,7 @@ function productFormInput(): array
     $category = getCategoryRoot($input['category_id']);
     $input['collections'] = [];
     if (($category['slug'] ?? '') === 'snowmobiles' && is_array($_POST['collections'] ?? null)) {
-        $input['collections'] = array_values(array_filter(array_keys(getSnowmobileCollections()),
+        $input['collections'] = array_values(array_filter(array_keys(getManualSnowmobileCollections()),
             static fn(string $slug): bool => in_array($slug, $_POST['collections'], true)));
     }
     $fields = productSpecificationFields()[$category['slug'] ?? ''] ?? [];
@@ -25,8 +28,8 @@ function productFormInput(): array
     $submitted = $_POST['specifications'][$category['slug'] ?? ''] ?? [];
     foreach ($fields as $field) {
         $value = $submitted[$field] ?? '';
-        if (is_string($value) && trim($value) !== '') {
-            $input['specifications'][$field] = trim($value);
+        if (!is_string($value) || trim($value) !== '') {
+            $input['specifications'][$field] = is_string($value) ? trim($value) : null;
         }
     }
     return $input;
@@ -45,8 +48,16 @@ function productDataForSave(array $input, int $excludeId = 0): array
         }
     }
     $input['price'] = (int)$input['price'];
+    if (isset($input['specifications'][PART_COMPATIBILITY_FIELD])) {
+        $vehicles = parsePartCompatibility($input['specifications'][PART_COMPATIBILITY_FIELD]);
+        $input['specifications'][PART_COMPATIBILITY_FIELD] = implode("\n", array_map(
+            static fn(array $vehicle): string => implode(' | ', $vehicle),
+            $vehicles
+        ));
+    }
     $input['specifications'] = json_encode((object)$input['specifications'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     $input['collections'] = json_encode($input['collections'] ?? [], JSON_THROW_ON_ERROR);
+    unset($input['remove_photos']);
     return $input;
 }
 
@@ -72,11 +83,16 @@ function renderProductForm(?array $product): void
     $key = 'product_form_' . ($product['id'] ?? 'new');
     $feedback = $_SESSION[$key] ?? [];
     unset($_SESSION[$key]);
+    $input = $feedback['input'] ?? $input;
+    $categories = getCategoryTree();
+    $activeCategory = array_column($categories, null, 'id')[$input['category_id']] ?? null;
     renderTemplate('admin/pages/products/form.tpl', [
-        'product' => $product, 'input' => $feedback['input'] ?? $input,
-        'errors' => $feedback['errors'] ?? [], 'categories' => getCategoryTree(), 'brands' => getBrands(),
+        'product' => $product, 'input' => $input, 'activeSection' => $activeCategory['root_slug'] ?? '',
+        'errors' => $feedback['errors'] ?? [], 'categories' => $categories, 'brands' => getBrands(),
         'specificationFields' => productSpecificationFields(),
-        'collections' => getSnowmobileCollections(),
+        'specificationOptions' => productSpecificationOptions(),
+        'numericEquipmentFields' => equipmentNumericSpecifications(),
+        'collections' => getManualSnowmobileCollections(),
         'photos' => $product ? getProductPhotoVariants((int)$product['id'], 'card') : [],
     ]);
 }

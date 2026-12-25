@@ -1,9 +1,12 @@
 <?php
 
+require_once ROOT . 'app/helpers/snowmobile-specifications.php';
+
 function snowmobileFilterFields(): array
 {
     return [
-        'kind' => ['Классификация', 'Тип'],
+        'kind' => ['Классификация'],
+        'model' => ['Модель'],
         'country' => ['Страна'],
         'engine-type' => ['Тип двигателя'],
         'engine-volume' => ['Объём двигателя (см³)', 'Объём двигателя (см³)', true],
@@ -17,9 +20,9 @@ function snowmobileFilterFields(): array
         'dimensions' => ['Габаритный тип'],
         'seats' => ['Количество мест', 'Количество мест', true],
         'track-width' => ['Ширина гусеницы, мм'],
-        'vehicle-type' => ['Тип', 'Тип техники'],
+        'vehicle-type' => ['Тип техники'],
         'condition' => ['Состояние'],
-        'year' => ['Год выпуска', 'Год', true],
+        'year' => ['Год выпуска', 'Год выпуска', true],
         'cooling' => ['Охлаждение'],
         'psm' => ['ПСМ'],
         'mileage' => ['Пробег, км', 'Пробег, км', true],
@@ -32,10 +35,23 @@ function catalogFilterDefinitions(string $section): array
     if ($section === '' || $section === 'snowmobiles') {
         $snowmobile = snowmobileFilterFields();
         return ['price' => $fields['price'], 'kind' => $snowmobile['kind']]
-            + $fields + $snowmobile;
+            + $fields + ['model' => $snowmobile['model']] + $snowmobile;
     }
     if ($section === 'equipment') {
-        $fields += ['size' => ['Размер'], 'equipment-type' => ['Категория', 'Тип']];
+        $fields += [
+            'size' => ['Размер'],
+            'equipment-type' => ['Категория', 'Тип'],
+            'equipment-color' => ['Цвет'],
+            'equipment-gender' => ['Пол'],
+            'equipment-age' => ['Возрастная группа'],
+            'temperature' => ['Температурный режим'],
+            'waterproofing' => ['Влагозащита мембраны, мм', 'Влагозащита мембраны, мм', true],
+            'breathability' => ['Паропроницаемость мембраны, г/м²/24 ч', 'Паропроницаемость мембраны, г/м²/24 ч', true],
+            'insulation' => ['Утеплитель'],
+        ];
+    }
+    if ($section === 'spare_parts') {
+        $fields['part-node'] = ['Узел техники'];
     }
     return $fields;
 }
@@ -57,36 +73,45 @@ function catalogFilterSelection(array $definitions, array $query): array
         $values = array_slice((array)($query[$key] ?? []), 0, 100);
         $values = array_filter($values, static fn($value): bool => is_string($value) && $value !== '' && strlen($value) <= 2000);
         if ($values !== []) {
-            $selected[$key] = array_values(array_unique($values));
+            $selected[$key] = array_values(array_unique(array_map(
+                static fn(string $value): string => normalizeSnowmobileFilterValue($key, $value),
+                $values
+            )));
         }
     }
     return $selected;
 }
 
-function applyCatalogFilters(array $products, array $definitions, array $selected, array $brands, array $categories): array
+function catalogFilterQuery(array $definitions, array $selection): array
 {
+    $query = [];
+    foreach ($selection as $key => $values) {
+        if ($definitions[$key][2] ?? false) {
+            foreach ($values as $edge => $value) {
+                $query[$key . '-' . $edge] = $value;
+            }
+        } else {
+            $query[$key] = $values;
+        }
+    }
+    return $query;
+}
+
+function applyCatalogFilters(array $products, array $definitions, array $selected, array $brands): array
+{
+    $specificationOptions = snowmobileSpecificationOptions();
     $groups = [];
     foreach ($definitions as $key => $definition) {
         $groups[$key] = [
             'title' => $definition[0],
             'isRange' => $definition[2] ?? false,
-            'options' => $key === 'brand' ? array_fill_keys(array_keys($brands), 0) : [],
+            'options' => match ($key) {
+                'brand' => array_fill_keys(array_keys($brands), 0),
+                'driver-age' => array_fill_keys($specificationOptions[$definition[0]], 0),
+                default => [],
+            },
             'bounds' => [],
         ];
-    }
-
-    $crossoverCategoryIds = [];
-    $crossoverOption = 'Кроссоверы';
-    if (isset($groups['vehicle-type'])) {
-        foreach ($categories as $category) {
-            if ($category['root_slug'] === 'snowmobiles'
-                && ($category['slug'] === 'crossover' || isset($crossoverCategoryIds[$category['parent_id']]))) {
-                $crossoverCategoryIds[$category['id']] = true;
-            }
-        }
-        if ($crossoverCategoryIds !== []) {
-            $groups['vehicle-type']['options'][$crossoverOption] = 0;
-        }
     }
 
     $results = [];
@@ -99,6 +124,8 @@ function applyCatalogFilters(array $products, array $definitions, array $selecte
             $value = match ($key) {
                 'price' => $product['price'],
                 'brand' => $product['brand_slug'],
+                'part-node' => $specifications[$definition[0]]
+                    ?? ($product['category_slug'] !== 'spare_parts' ? $product['category_title'] : ''),
                 default => $specifications[$definition[1] ?? $definition[0]] ?? '',
             };
             if (isset($snowmobileFields[$key]) && $product['root_slug'] !== 'snowmobiles') {
@@ -117,10 +144,12 @@ function applyCatalogFilters(array $products, array $definitions, array $selecte
                 }
                 continue;
             }
-            $values[$key] = $key === 'size' ? array_map('trim', explode(',', (string)$value)) : [(string)$value];
-            if ($key === 'vehicle-type' && isset($crossoverCategoryIds[$product['category_id']])) {
-                $values[$key][] = $crossoverOption;
+            $value = normalizeSnowmobileFilterValue($key, (string)$value);
+            $allowed = isset($snowmobileFields[$key]) ? ($specificationOptions[$definition[0]] ?? null) : null;
+            if ($allowed !== null && !in_array($value, $allowed, true)) {
+                $value = '';
             }
+            $values[$key] = $key === 'size' ? array_map('trim', explode(',', $value)) : [$value];
             foreach ($values[$key] as $option) {
                 if ($option !== '') {
                     $groups[$key]['options'][$option] ??= 0;
@@ -147,8 +176,14 @@ function applyCatalogFilters(array $products, array $definitions, array $selecte
         $group['key'] = $key;
         $group['selected'] = $selected[$key] ?? [];
         if (!$group['isRange']) {
+            $allowed = match ($key) {
+                'engine-type', 'vehicle-type' => $specificationOptions[$definitions[$key][0]],
+                default => null,
+            };
             foreach ($group['selected'] as $option) {
-                $group['options'][$option] ??= 0;
+                if ($allowed === null || in_array($option, $allowed, true)) {
+                    $group['options'][$option] ??= 0;
+                }
             }
         } elseif ($group['bounds'] !== []) {
             [$min, $max] = $group['bounds'];

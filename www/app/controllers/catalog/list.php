@@ -5,8 +5,12 @@ require_once ROOT . 'app/models/products.php';
 require_once ROOT . 'app/services/product-images.php';
 require_once ROOT . 'app/helpers/catalog-collections.php';
 require_once ROOT . 'app/helpers/catalog-filters.php';
+require_once ROOT . 'app/helpers/part-compatibility.php';
+require_once ROOT . 'app/helpers/catalog-search.php';
+require_once ROOT . 'app/helpers/catalog-results.php';
 $category = is_string($_GET['category'] ?? null) ? trim($_GET['category']) : '';
 $collection = is_string($_GET['collection'] ?? null) ? trim($_GET['collection']) : '';
+$searchQuery = catalogSearchQuery($_GET['q'] ?? null);
 $collections = getSnowmobileCollections();
 if ($collection !== '' && $category === '') $category = 'snowmobiles';
 $categories = getCategoryTree();
@@ -15,11 +19,27 @@ $selectedCategory = array_column($categories, null, 'slug')[$category] ?? null;
 if ($selectedCategory && $selectedCategory['root_slug'] !== 'snowmobiles') $collection = '';
 $brands = getBrands();
 $brandNames = array_column($brands, 'title', 'slug');
-$definitions = catalogFilterDefinitions($selectedCategory['root_slug'] ?? '');
+$section = $selectedCategory['root_slug'] ?? '';
+$definitions = catalogFilterDefinitions($section);
 $selection = catalogFilterSelection($definitions, $_GET);
+$catalogProducts = searchCatalogProducts(getPublishedProducts($category, '', $collection), $searchQuery);
+$vehicleFilters = [];
+$vehicleSelection = [];
+$compatibleVehicles = [];
+if ($section === 'spare_parts') {
+    $vehicleFilters = partCompatibilityFields();
+    $vehicleSelection = partCompatibilitySelection($_GET);
+    [$catalogProducts, $compatibleVehicles] = filterPartsByVehicle($catalogProducts, $vehicleSelection);
+}
 [$products, $filterGroups] = applyCatalogFilters(
-    getPublishedProducts($category, '', $collection), $definitions, $selection, $brandNames, $categories
+    $catalogProducts, $definitions, $selection, $brandNames
 );
+$sort = catalogSortSelection($_GET['sort'] ?? null);
+$sortOptions = CATALOG_SORT_OPTIONS;
+$resultCount = count($products);
+$pageCount = max(1, (int)ceil($resultCount / CATALOG_PAGE_SIZE));
+$page = catalogPageSelection($_GET['page'] ?? null, $pageCount);
+$products = array_slice(sortCatalogProducts($products, $sort), ($page - 1) * CATALOG_PAGE_SIZE, CATALOG_PAGE_SIZE);
 foreach ($products as &$product) {
     $product['photos'] = getProductPhotoVariants((int)$product['id'], 'card');
     $product['isIllustration'] = $product['photos'] === [];
@@ -46,10 +66,27 @@ $brandTitle = implode(', ', array_intersect_key($brandNames, array_flip($selecti
 $collectionTitle = $collections[$collection] ?? '';
 $context = array_filter(['category' => $category, 'collection' => $collection],
     static fn(string $value): bool => $value !== '');
-$resetUrl = HOST . 'catalog' . ($context === [] ? '' : '?' . http_build_query($context));
+$filterQuery = catalogFilterQuery($definitions, $selection) + $vehicleSelection;
+$sortQuery = $sort === 'default' ? [] : ['sort' => $sort];
+$searchContext = $context + $filterQuery + $sortQuery;
+if ($searchQuery !== '') {
+    $context['q'] = $searchQuery;
+}
+$resetQuery = $context + $sortQuery;
+$resetUrl = HOST . 'catalog' . ($resetQuery === [] ? '' : '?' . http_build_query($resetQuery));
+$sortContext = $context + $filterQuery;
+$pageUrls = [];
+if ($pageCount > 1) {
+    for ($number = 1; $number <= $pageCount; $number++) {
+        $params = $sortContext + $sortQuery + ($number === 1 ? [] : ['page' => $number]);
+        $pageUrls[$number] = HOST . 'catalog' . ($params === [] ? '' : '?' . http_build_query($params)) . '#catalog-results';
+    }
+}
 $additionalFilters = array_intersect_key($filterGroups, array_flip(['cooling', 'psm', 'mileage']));
 $filterGroups = array_diff_key($filterGroups, $additionalFilters);
 renderTemplate('pages/catalog/list.tpl', compact(
     'category', 'products', 'title', 'brandTitle', 'collection', 'collectionTitle',
-    'catalogNavigation', 'filterGroups', 'additionalFilters', 'brandNames', 'selection', 'resetUrl'
+    'catalogNavigation', 'filterGroups', 'additionalFilters', 'brandNames', 'selection', 'resetUrl',
+    'vehicleFilters', 'vehicleSelection', 'compatibleVehicles', 'searchQuery', 'searchContext',
+    'sort', 'sortOptions', 'sortContext', 'sortQuery', 'resultCount', 'page', 'pageUrls'
 ) + ['storefront' => true]);

@@ -7,7 +7,14 @@
 <?php include ROOT . 'templates/admin/partials/shop-sidebar.tpl'; ?>
 <div class="admin-shell__workspace">
 <main id="main" class="admin-shell__main">
-        <?php if ($success !== null): ?><p class="alert alert--success" role="status"><?= e($success) ?></p><?php endif; ?>
+        <?php if ($success !== null): ?>
+            <p class="alert alert--success" role="status">
+                <?= e($success) ?>
+                <?php if ($savedProductId > 0): ?>
+                    <a href="<?= HOST ?>admin/products/<?= $savedProductId ?>/edit">Продолжить редактирование</a>
+                <?php endif; ?>
+            </p>
+        <?php endif; ?>
          <div class="admin-shell__heading"><div><p class="admin-shell__breadcrumb">Магазин / Товары</p><h1 >Товары</h1></div><a class="btn btn--primary" href="<?= HOST ?>admin/products/create">Добавить товар</a></div>
         <div class="admin-list__toolbar"><p>Всего товаров: <?= count($products) ?></p></div>
         <?php if ($products === []): ?>
