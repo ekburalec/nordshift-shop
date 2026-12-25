@@ -83,6 +83,9 @@ if ($pageCount > 1) {
         $pageUrls[$number] = HOST . 'catalog' . ($params === [] ? '' : '?' . http_build_query($params)) . '#catalog-results';
     }
 }
+$filterGroups = array_filter($filterGroups, static fn(array $group): bool =>
+    $group['selected'] !== [] || $group['options'] !== [] || $group['bounds'] !== []
+);
 $additionalFilters = array_intersect_key($filterGroups, array_flip(['cooling', 'psm', 'mileage']));
 $filterGroups = array_diff_key($filterGroups, $additionalFilters);
 renderTemplate('pages/catalog/list.tpl', compact(

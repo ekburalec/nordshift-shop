@@ -1,0 +1,55 @@
+<?php
+
+// Populate the local catalog with products for checking filters.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
+define('ROOT', dirname(__DIR__) . '/');
+require ROOT . 'config/database.php';
+require ROOT . 'app/core/db.php';
+require ROOT . 'app/models/brands.php';
+require ROOT . 'app/models/categories.php';
+require ROOT . 'app/models/products.php';
+
+$categories = array_column(getCategoryTree(), 'id', 'slug');
+$products = require ROOT . 'database/seeds/demo-catalog.php';
+$db = getDB();
+$db->beginTransaction();
+
+try {
+    $brands = array_column(getBrands(), 'id', 'slug');
+    $brandId = $brands['nordshift'] ?? createBrand(['title' => 'NORDSHIFT', 'slug' => 'nordshift']);
+    $existing = array_column(getAllProducts(), 'id', 'slug');
+    $added = 0;
+
+    foreach ($products as $product) {
+        if (isset($existing[$product['slug']])) {
+            continue;
+        }
+
+        $categoryId = $categories[$product['category']] ?? throw new RuntimeException(
+            'Категория не найдена: ' . $product['category']
+        );
+        createProduct([
+            'category_id' => $categoryId,
+            'brand_id' => $brandId,
+            'title' => $product['title'] . ' (демо)',
+            'slug' => $product['slug'],
+            'price' => $product['price'],
+            'description' => 'Демонстрационная карточка для проверки фильтров каталога.',
+            'specifications' => json_encode($product['specifications'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            'status' => 'published',
+            'stock' => 0,
+        ]);
+        $added++;
+    }
+
+    $db->commit();
+    echo "Добавлено демотоваров: {$added}.\n";
+} catch (Throwable $error) {
+    $db->rollBack();
+    fwrite(STDERR, $error->getMessage() . PHP_EOL);
+    exit(1);
+}

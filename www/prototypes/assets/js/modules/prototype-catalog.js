@@ -92,7 +92,7 @@ export function initPrototypeCatalog() {
 	let query = params.get('q') || '';
 	if (headerQuery) headerQuery.value = query;
 	let page = 1;
-	const pageSize = 6;
+	const pageSize = 12;
 	const categoryGroups = root.querySelectorAll('[data-category-fields]');
 	const error = root.querySelector('[data-filter-error]');
 	const render = () => {

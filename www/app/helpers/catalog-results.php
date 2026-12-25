@@ -1,6 +1,6 @@
 <?php
 
-const CATALOG_PAGE_SIZE = 6;
+const CATALOG_PAGE_SIZE = 12;
 const CATALOG_SORT_OPTIONS = [
     'default' => 'По умолчанию',
     'price-asc' => 'Сначала дешевле',
