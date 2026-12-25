@@ -1,6 +1,7 @@
 <?php
 
 require_once ROOT . 'app/helpers/snowmobile-specifications.php';
+require_once ROOT . 'app/helpers/catalog-collections.php';
 
 function snowmobileFilterFields(): array
 {
@@ -34,8 +35,8 @@ function catalogFilterDefinitions(string $section): array
     $fields = ['price' => ['Цена, ₽', '', true], 'brand' => ['Бренд']];
     if ($section === '' || $section === 'snowmobiles') {
         $snowmobile = snowmobileFilterFields();
-        return ['price' => $fields['price'], 'kind' => $snowmobile['kind']]
-            + $fields + ['model' => $snowmobile['model']] + $snowmobile;
+        return $fields + ['collection' => ['Подборки снегоходов'], 'engine-type' => $snowmobile['engine-type']]
+            + $snowmobile;
     }
     if ($section === 'equipment') {
         $fields += [
@@ -97,16 +98,18 @@ function catalogFilterQuery(array $definitions, array $selection): array
     return $query;
 }
 
-function applyCatalogFilters(array $products, array $definitions, array $selected, array $brands): array
+function applyCatalogFilters(array $products, array $definitions, array $selected, array $brandOptions): array
 {
     $specificationOptions = snowmobileSpecificationOptions();
+    $collections = getSnowmobileCollections();
     $groups = [];
     foreach ($definitions as $key => $definition) {
         $groups[$key] = [
             'title' => $definition[0],
             'isRange' => $definition[2] ?? false,
             'options' => match ($key) {
-                'brand' => array_fill_keys(array_keys($brands), 0),
+                'brand' => array_fill_keys($brandOptions, 0),
+                'collection' => array_fill_keys(array_keys($collections), 0),
                 'engine-type', 'driver-age' => array_fill_keys($specificationOptions[$definition[0]], 0),
                 default => [],
             },
@@ -123,7 +126,7 @@ function applyCatalogFilters(array $products, array $definitions, array $selecte
         foreach ($definitions as $key => $definition) {
             $value = match ($key) {
                 'price' => $product['price'],
-                'brand' => $product['brand_slug'],
+                'brand' => in_array($product['brand_slug'], $brandOptions, true) ? $product['brand_slug'] : '',
                 'part-node' => $specifications[$definition[0]]
                     ?? ($product['category_slug'] !== 'spare_parts' ? $product['category_title'] : ''),
                 default => $specifications[$definition[1] ?? $definition[0]] ?? '',
@@ -150,6 +153,10 @@ function applyCatalogFilters(array $products, array $definitions, array $selecte
                 $value = '';
             }
             $values[$key] = $key === 'size' ? array_map('trim', explode(',', $value)) : [$value];
+            if ($key === 'collection') {
+                $values[$key] = array_keys(array_filter($collections, static fn(string $collection): bool =>
+                    productMatchesSnowmobileCollection($product, $collection, $specifications), ARRAY_FILTER_USE_KEY));
+            }
             if ($product['root_slug'] === 'equipment' && in_array($key, ['size', 'equipment-color'], true)) {
                 $variantField = $key === 'size' ? 'variant_sizes' : 'variant_colors';
                 $variantValues = array_diff(json_decode($product[$variantField] ?? '[]', true), ['']);

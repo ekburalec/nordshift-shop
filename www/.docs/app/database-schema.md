@@ -111,7 +111,7 @@ return function (PDO $pdo): void {
 | Таблица | Поля и назначение |
 |---|---|
 | `categories` | `id`, `title`, уникальный `slug`, `position`, `parent_id` (nullable FK на `categories.id`, ON DELETE RESTRICT). Три постоянных корня: `snowmobiles`, `equipment`, `spare_parts`; дочерние категории наследуют корневой раздел. Индекс по родителю и позиции, триггеры защищают корни, предотвращают циклы и перемещения между разделами. |
-| `brands` | `id`, уникальные `title` и `slug`. Справочник производителей. |
+| `brands` | `id`, уникальные `title` и `slug`. Справочник производителей и служебная запись `brand-unspecified` для товара без указанного производителя. |
 | `products` | `id`, `category_id`, `brand_id`, `title`, уникальный `slug`, `price` (целые рубли, >= 0), `description`, `specifications` (JSON-объект текстовых характеристик), `collections` (JSON-массив ручных подборок снегоходов `hunting` и `fishing`, по умолчанию `[]`), `status` (`draft` или `published`), `created_at`, `updated_at`. |
 | `product_images` | `id`, `product_id`, `file_id`, `position`. Уникальная пара товар/файл; при удалении товара связи удаляются, при удалении файла ссылка обнуляется. |
 | `product_variants` | `id`, `product_id`, `size`, `color`, `configuration`, `price`, `stock`. Цена в целых рублях, цена и остаток неотрицательны. Хотя бы один параметр сочетания заполнен. Сочетание уникально внутри товара. Удаление товара каскадно удаляет его варианты. |

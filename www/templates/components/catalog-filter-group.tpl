@@ -25,7 +25,7 @@
             <?php foreach ($group['options'] as $option => $count): ?>
                 <label class="field__control filter-group__option">
                     <input type="checkbox" name="<?= e($group['key']) ?>[]" value="<?= e((string)$option) ?>"<?= in_array((string)$option, $group['selected'], true) ? ' checked' : '' ?>>
-                    <span><?= e((string)($group['key'] === 'brand' ? ($brandNames[$option] ?? $option) : $option)) ?></span>
+                    <span><?= e((string)($filterLabels[$group['key']][$option] ?? $option)) ?></span>
                     <span class="filter-group__count" data-filter-count><?= (int)$count ?></span>
                 </label>
             <?php endforeach; ?>

@@ -59,9 +59,6 @@
                 <?php if ($category !== ''): ?>
                     <input type="hidden" name="category" value="<?= e($category) ?>">
                 <?php endif; ?>
-                <?php if ($collection !== ''): ?>
-                    <input type="hidden" name="collection" value="<?= e($collection) ?>">
-                <?php endif; ?>
                 <?php if ($sortQuery !== []): ?>
                     <input type="hidden" name="sort" value="<?= e($sort) ?>">
                 <?php endif; ?>

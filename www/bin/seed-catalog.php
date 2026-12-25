@@ -20,7 +20,8 @@ $db->beginTransaction();
 
 try {
     $brands = array_column(getBrands(), 'id', 'slug');
-    $brandId = $brands['nordshift'] ?? createBrand(['title' => 'NORDSHIFT', 'slug' => 'nordshift']);
+    $brandId = $brands[UNSPECIFIED_BRAND_SLUG]
+        ?? createBrand(['title' => 'Не указан', 'slug' => UNSPECIFIED_BRAND_SLUG]);
     $existing = array_column(getAllProducts(), 'id', 'slug');
     $added = 0;
 

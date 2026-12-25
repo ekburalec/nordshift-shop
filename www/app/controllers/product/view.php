@@ -1,6 +1,7 @@
 <?php
 
 require_once ROOT . 'app/models/products.php';
+require_once ROOT . 'app/models/brands.php';
 require_once ROOT . 'app/models/categories.php';
 require_once ROOT . 'app/services/product-images.php';
 require_once ROOT . 'app/helpers/part-compatibility.php';
@@ -23,7 +24,7 @@ $byId = array_column($catalogNavigation, null, 'id');
 for ($node = $byId[$product['category_id']] ?? null; $node; $node = $byId[$node['parent_id']] ?? null) {
     array_unshift($categoryPath, $node);
 }
-$brandCatalogUrl = HOST . 'catalog?' . http_build_query([
+$brandCatalogUrl = $product['brand_slug'] === UNSPECIFIED_BRAND_SLUG ? null : HOST . 'catalog?' . http_build_query([
     'category' => $product['category_slug'],
     'brand' => $product['brand_slug'],
 ]);

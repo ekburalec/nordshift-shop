@@ -1,5 +1,7 @@
 <?php
 
+const UNSPECIFIED_BRAND_SLUG = 'brand-unspecified';
+
 function getBrands(): array
 {
     return getDB()->query('SELECT brands.*, (SELECT COUNT(*) FROM products WHERE brand_id=brands.id) AS products_count FROM brands ORDER BY title COLLATE NOCASE')->fetchAll();

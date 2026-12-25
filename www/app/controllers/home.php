@@ -10,7 +10,7 @@ $homeCategories = [];
 foreach (['snowmobiles','helmets','suits','boots','spare_parts','accessories'] as $slug) {
     if (isset($tiles[$slug])) $homeCategories[] = $tiles[$slug];
 }
-foreach (['rm', 'darex-moto', 'irbis', 'motoland', 'stels', 'brp', 'polaris', 'yamaha'] as $slug) {
+foreach (snowmobileRailBrandSlugs() as $slug) {
     if (isset($brands[$slug])) $railBrands[$slug] = $slug === 'rm' ? 'RM' : $brands[$slug];
 }
 renderTemplate('pages/home.tpl', [

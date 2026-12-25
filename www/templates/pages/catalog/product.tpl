@@ -23,7 +23,9 @@ $pageDescription = truncateText($product['description'], 160);
             <?php else: ?><div class="media-placeholder product-gallery__empty"><span>Фото пока нет</span></div><?php endif; ?>
         </section>
         <section class="product-page__purchase product-purchase-panel" aria-label="Информация о товаре">
-            <p class="product-purchase-panel__brand"><a href="<?= e($brandCatalogUrl) ?>"><?= e($product['brand_title']) ?></a></p>
+            <?php if ($brandCatalogUrl !== null): ?>
+                <p class="product-purchase-panel__brand"><a href="<?= e($brandCatalogUrl) ?>"><?= e($product['brand_title']) ?></a></p>
+            <?php endif; ?>
             <h1><?= e($product['title']) ?></h1>
             <?php include ROOT . 'templates/components/product-purchase.tpl'; ?>
         </section>

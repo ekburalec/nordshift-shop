@@ -1,5 +1,10 @@
 <?php
 
+function snowmobileRailBrandSlugs(): array
+{
+    return ['rm', 'darex-moto', 'irbis', 'motoland', 'stels', 'brp', 'polaris', 'yamaha'];
+}
+
 function getSnowmobileCollections(): array
 {
     return [
@@ -15,7 +20,7 @@ function getManualSnowmobileCollections(): array
     return ['hunting' => 'Для охоты', 'fishing' => 'Для рыбалки'];
 }
 
-function productMatchesSnowmobileCollection(array $product, string $collection): bool
+function productMatchesSnowmobileCollection(array $product, string $collection, ?array $specifications = null): bool
 {
     if ($product['root_slug'] !== 'snowmobiles') {
         return false;
@@ -24,7 +29,7 @@ function productMatchesSnowmobileCollection(array $product, string $collection):
         return in_array($collection, json_decode($product['collections'], true) ?: [], true);
     }
 
-    $specifications = json_decode($product['specifications'], true) ?: [];
+    $specifications ??= json_decode($product['specifications'], true) ?: [];
     $criterion = match ($collection) {
         '2-stroke' => ['Тактность', '2-тактный'],
         '4-stroke' => ['Тактность', '4-тактный'],

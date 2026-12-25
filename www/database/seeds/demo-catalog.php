@@ -4,7 +4,7 @@ return [
     [
         'slug' => 'demo-snowmobile-diesel',
         'category' => 'utility',
-        'title' => 'Дизельный снегоход NORDSHIFT Diesel 700',
+        'title' => 'Дизельный снегоход Diesel 700',
         'price' => 890000,
         'specifications' => [
             'Модель' => 'Diesel 700',
@@ -34,7 +34,7 @@ return [
     [
         'slug' => 'demo-snowmobile-electric',
         'category' => 'kids',
-        'title' => 'Детский электроснегоход NORDSHIFT Snow Mini',
+        'title' => 'Детский электроснегоход Snow Mini',
         'price' => 149000,
         'specifications' => [
             'Модель' => 'Snow Mini',
@@ -53,7 +53,7 @@ return [
     [
         'slug' => 'demo-snowmobile-hybrid',
         'category' => 'crossover',
-        'title' => 'Гибридный снегоход NORDSHIFT Hybrid 650',
+        'title' => 'Гибридный снегоход Hybrid 650',
         'price' => 1290000,
         'specifications' => [
             'Модель' => 'Hybrid 650',
@@ -74,7 +74,7 @@ return [
     [
         'slug' => 'demo-suit-membrane',
         'category' => 'suits',
-        'title' => 'Мембранный комбинезон NORDSHIFT North',
+        'title' => 'Мембранный комбинезон North',
         'price' => 42900,
         'specifications' => [
             'Тип' => 'Комбинезоны',
@@ -92,13 +92,13 @@ return [
     [
         'slug' => 'demo-drive-belt-tundra',
         'category' => 'variator',
-        'title' => 'Приводной ремень для NORDSHIFT Tundra 600',
+        'title' => 'Приводной ремень для Tundra 600',
         'price' => 7900,
         'specifications' => [
             'Артикул' => 'NS-DEMO-DRIVE-T600',
             'Назначение' => 'Приводной ремень вариатора',
             'Узел техники' => 'Вариатор',
-            'Совместимая техника' => 'NORDSHIFT | Tundra 600 | 2026',
+            'Совместимая техника' => 'Демо | Tundra 600 | 2026',
         ],
     ],
 ];
