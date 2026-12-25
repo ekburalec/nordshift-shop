@@ -107,7 +107,7 @@ function applyCatalogFilters(array $products, array $definitions, array $selecte
             'isRange' => $definition[2] ?? false,
             'options' => match ($key) {
                 'brand' => array_fill_keys(array_keys($brands), 0),
-                'driver-age' => array_fill_keys($specificationOptions[$definition[0]], 0),
+                'engine-type', 'driver-age' => array_fill_keys($specificationOptions[$definition[0]], 0),
                 default => [],
             },
             'bounds' => [],

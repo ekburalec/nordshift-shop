@@ -141,7 +141,7 @@ export function initPrototypeCatalog() {
 			choices(name).forEach(input => {
 				const count = baseMatches.filter(product => matchesChoices(product, name) && values[name](product).includes(input.value)).length;
 				input.closest('label').querySelector('[data-filter-count]').textContent = count;
-				input.disabled = count === 0 && !input.checked;
+				input.disabled = name !== 'engine-type' && count === 0 && !input.checked;
 			});
 		});
 		let matches = baseMatches.filter(product => matchesChoices(product));
