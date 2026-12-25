@@ -25,8 +25,7 @@ $pageDescription = truncateText($product['description'], 160);
         <section class="product-page__purchase product-purchase-panel" aria-label="Информация о товаре">
             <p class="product-purchase-panel__brand"><a href="<?= e($brandCatalogUrl) ?>"><?= e($product['brand_title']) ?></a></p>
             <h1><?= e($product['title']) ?></h1>
-            <p class="product-page__price"><?= e(formatPrice((int)$product['price'])) ?></p>
-            <a class="btn btn--secondary" href="<?= HOST ?>catalog?category=<?= e($product['category_slug']) ?>">Перейти в каталог</a>
+            <?php include ROOT . 'templates/components/product-purchase.tpl'; ?>
         </section>
     </div>
     <div class="product-page__details">
@@ -57,6 +56,24 @@ $pageDescription = truncateText($product['description'], 160);
         </section>
     </div>
 </main>
+<?php if ($sizeChart): ?>
+<dialog class="modal" id="size-chart-dialog" data-dialog aria-labelledby="size-chart-heading">
+    <div class="modal__header">
+        <h2 id="size-chart-heading">Таблица размеров</h2>
+        <button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть таблицу размеров">
+            <svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#close"></use></svg>
+        </button>
+    </div>
+    <div class="modal__body">
+        <table class="table table--size-chart">
+            <thead><tr><th scope="col">Размер</th><th scope="col">Мерки</th></tr></thead>
+            <tbody><?php foreach ($sizeChart as [$size, $measurements]): ?>
+                <tr><th scope="row"><?= e($size) ?></th><td><?= e($measurements) ?></td></tr>
+            <?php endforeach; ?></tbody>
+        </table>
+    </div>
+</dialog>
+<?php endif; ?>
 <?php if ($photos !== []): ?>
 <dialog class="modal modal--lg" id="gallery-dialog" data-dialog aria-labelledby="gallery-heading">
     <div class="modal__header"><h2 id="gallery-heading">Фото товара</h2><button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#close"></use></svg></button></div>

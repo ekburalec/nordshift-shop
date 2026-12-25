@@ -1,6 +1,7 @@
 <?php
 
 require_once ROOT . 'app/models/product_images.php';
+require_once ROOT . 'app/models/product_variants.php';
 require_once ROOT . 'app/services/images.php';
 require_once ROOT . 'app/validators/ImageValidator.php';
 
@@ -39,6 +40,8 @@ function validateProductImages(array $uploads): array
 
 function saveProductWithImages(array $data, array $uploads, array $removed, int $productId = 0): int
 {
+    $variants = $data['variants'] ?? null;
+    unset($data['variants']);
     $newFiles = [];
     $pdo = getDB();
     try {
@@ -54,6 +57,9 @@ function saveProductWithImages(array $data, array $uploads, array $removed, int 
             $productId = createProduct($data);
         } else {
             updateProduct($productId, $data);
+        }
+        if ($variants !== null) {
+            saveProductVariants($productId, $variants);
         }
         foreach ($removed as $imageId) {
             if (is_string($imageId) && ctype_digit($imageId)) {

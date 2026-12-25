@@ -25,6 +25,7 @@ $routes = [
     '/'               => ROOT . 'app/controllers/home.php',
     'catalog'         => ROOT . 'app/controllers/catalog/index.php',
     'product'         => ROOT . 'app/controllers/product/index.php',
+    'cart'            => ROOT . 'app/controllers/cart/index.php',
     'blog'            => ROOT . 'app/controllers/blog/index.php',
     'pages'           => ROOT . 'app/controllers/pages/index.php',
 

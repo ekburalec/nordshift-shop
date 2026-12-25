@@ -26,10 +26,28 @@
         <div class="store-header__actions">
             <?php if (isAdmin()): ?><a class="btn btn--ghost" href="<?= HOST ?>admin/products">Админка</a><?php endif; ?>
             <?php if (isLoggedIn()): ?><form method="post" action="<?= HOST ?>logout"><?= csrfField() ?><button class="btn btn--ghost" type="submit">Выйти</button></form><?php else: ?><a class="btn btn--ghost" href="<?= HOST ?>login">Войти</a><?php endif; ?>
+            <a class="btn btn--ghost" href="<?= HOST ?>cart" data-cart-trigger>
+                <svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#cart"></use></svg>
+                <span class="visually-hidden">Корзина, товаров:</span> <span data-cart-count><?= (int)$cartCount ?></span>
+            </a>
             <button type="button" class="btn btn--ghost" data-theme-toggle aria-label="Сменить тему"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#theme"></use></svg></button>
         </div>
     </div>
 </header>
+<?php if (!isset($cart)): ?>
+<dialog class="modal cart-drawer" id="cart-drawer" data-cart-drawer data-cart-url="<?= HOST ?>cart/drawer" aria-labelledby="cart-drawer-title">
+    <div class="modal__header">
+        <h2 id="cart-drawer-title">Корзина</h2>
+        <button class="btn btn--ghost" type="button" data-cart-close aria-label="Закрыть корзину">
+            <svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#close"></use></svg>
+        </button>
+    </div>
+    <div class="modal__body cart-drawer__body" data-cart-body aria-live="polite"></div>
+    <div class="modal__footer cart-drawer__footer" data-cart-footer>
+        <a class="btn btn--primary" href="<?= HOST ?>cart">Перейти в корзину</a>
+    </div>
+</dialog>
+<?php endif; ?>
 <?php else: ?>
 <header class="site-header">
 	<div class="site-header__inner">

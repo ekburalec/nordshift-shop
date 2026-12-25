@@ -155,6 +155,14 @@
 	padding-inline: var(--space-3);
 }
 
+.product-card__purchase-controls form {
+	min-width: 0;
+}
+
+.product-card__purchase-controls form .product-card__purchase-action {
+	width: 100%;
+}
+
 .product-card__actions {
 	grid-area: actions;
 	display: flex;

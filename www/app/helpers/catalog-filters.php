@@ -150,6 +150,13 @@ function applyCatalogFilters(array $products, array $definitions, array $selecte
                 $value = '';
             }
             $values[$key] = $key === 'size' ? array_map('trim', explode(',', $value)) : [$value];
+            if ($product['root_slug'] === 'equipment' && in_array($key, ['size', 'color'], true)) {
+                $variantField = $key === 'size' ? 'variant_sizes' : 'variant_colors';
+                $variantValues = array_diff(json_decode($product[$variantField] ?? '[]', true), ['']);
+                if ($variantValues !== []) {
+                    $values[$key] = $variantValues;
+                }
+            }
             foreach ($values[$key] as $option) {
                 if ($option !== '') {
                     $groups[$key]['options'][$option] ??= 0;

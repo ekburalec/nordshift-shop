@@ -1,0 +1,32 @@
+<form class="product-purchase-panel" method="post" action="<?= HOST ?>cart/update" data-cart-form data-product-purchase>
+    <?= csrfField() ?>
+    <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
+    <div aria-live="polite">
+        <p class="product-page__price" data-purchase-price><?= $variants === [] ? '' : 'от ' ?><?= e(formatPrice($startingPrice)) ?></p>
+        <p data-purchase-stock><?= $variants === [] ? e(productStockLabel($product['stock'])) : 'Выберите вариант, чтобы узнать наличие.' ?></p>
+    </div>
+    <?php if ($variants !== []): ?>
+        <div class="field">
+            <label class="field__label" for="product-variant">Вариант</label>
+            <select class="input" id="product-variant" name="variant_id" data-purchase-variant required>
+                <option value="" data-price="<?= e('от ' . formatPrice($startingPrice)) ?>" data-stock="Выберите вариант, чтобы узнать наличие.">Выберите вариант</option>
+                <?php foreach ($variants as $variant): ?>
+                    <?php $priceLabel = formatPrice((int)$variant['price']); $stockLabel = productStockLabel((int)$variant['stock']); ?>
+                    <option value="<?= (int)$variant['id'] ?>" data-price="<?= e($priceLabel) ?>"
+                        data-stock="<?= e($stockLabel) ?>" data-available="<?= (int)$variant['stock'] > 0 ? '1' : '0' ?>">
+                        <?= e(productVariantLabel($variant) . ' — ' . $priceLabel . ((int)$variant['stock'] === 0 ? ' (нет в наличии)' : '')) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+    <?php else: ?>
+        <input type="hidden" name="variant_id" value="0">
+    <?php endif; ?>
+    <div class="product-page__actions">
+        <button class="btn btn--primary" type="submit" name="operation" value="add" data-purchase-submit
+            <?= $variants === [] && $product['stock'] === 0 ? 'disabled' : '' ?>>В корзину</button>
+        <?php if ($sizeChart): ?>
+            <button class="btn btn--secondary" type="button" data-modal="size-chart-dialog">Таблица размеров</button>
+        <?php endif; ?>
+    </div>
+</form>

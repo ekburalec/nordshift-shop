@@ -102,7 +102,7 @@ return function (PDO $pdo): void {
 
 ## Таблицы
 
-### `categories`, `brands`, `products`, `product_images` — каталог
+### `categories`, `brands`, `products`, `product_images`, `product_variants` — каталог
 
 Миграция `2026_12_24_191548_add_crossover_category.sql` добавляет дочернюю категорию «Кроссоверы» (`crossover`) в раздел `snowmobiles`.
 
@@ -114,12 +114,19 @@ return function (PDO $pdo): void {
 | `brands` | `id`, уникальные `title` и `slug`. Справочник производителей. |
 | `products` | `id`, `category_id`, `brand_id`, `title`, уникальный `slug`, `price` (целые рубли, >= 0), `description`, `specifications` (JSON-объект текстовых характеристик), `collections` (JSON-массив ручных подборок снегоходов `hunting` и `fishing`, по умолчанию `[]`), `status` (`draft` или `published`), `created_at`, `updated_at`. |
 | `product_images` | `id`, `product_id`, `file_id`, `position`. Уникальная пара товар/файл; при удалении товара связи удаляются, при удалении файла ссылка обнуляется. |
+| `product_variants` | `id`, `product_id`, `size`, `color`, `configuration`, `price`, `stock`. Цена в целых рублях, цена и остаток неотрицательны. Хотя бы один параметр сочетания заполнен. Сочетание уникально внутри товара. Удаление товара каскадно удаляет его варианты. |
 
 Индексы: `idx_products_category`, `idx_products_brand`, `idx_products_status`, `idx_product_images_product`, `idx_product_images_file`.
 
 В `products.specifications` у запчастей поле «Совместимая техника» хранит
 необязательный текст со строками `Марка | Модель | Год`. Параметры мембраны
 экипировки хранятся как текстовые представления неотрицательных целых чисел.
+
+Миграция `2026_12_25_120000_add_product_variants.sql` также добавляет
+`products.stock` (пустое значение означает, что остаток обычного товара не
+учитывается) и `products.size_chart` (текст экипировки со строками
+`Размер | Мерки`). Старые товары получают прежнюю цену, пустую таблицу
+размеров и неучитываемый остаток. Корзина хранится в PHP-сессии.
 
 ### `posts` — референс-сущность
 

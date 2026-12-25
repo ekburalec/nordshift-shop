@@ -29,10 +29,13 @@ import { initDsCarousel } from './modules/ds-carousel.js';
 import { initCatalogMenu } from './modules/catalog-menu.js';
 import { initCatalogView } from './modules/catalog-view.js';
 import { initProductEditor } from './modules/product-editor.js';
+import { initProductVariantEditor } from './modules/product-variant-editor.js';
 import { initPrototypeRouteGallery } from './modules/prototype-route-gallery.js';
 import { initPrototypeCatalogRails } from './modules/prototype-catalog-rails.js';
 import { initProductCardGallery } from './modules/product-card-gallery.js';
 import { initProductGallery } from './modules/product-gallery.js';
+import { initProductPurchase } from './modules/product-purchase.js';
+import { initCartDrawer } from './modules/cart-drawer.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initSortDropdown();
@@ -55,8 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
 	initCatalogMenu();
 	initCatalogView();
 	initProductEditor();
+	initProductVariantEditor();
 	initPrototypeRouteGallery();
 	initPrototypeCatalogRails();
 	initProductCardGallery();
 	initProductGallery();
+	initProductPurchase();
+	initCartDrawer();
 });

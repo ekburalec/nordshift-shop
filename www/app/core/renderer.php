@@ -9,5 +9,8 @@ function renderTemplate(string $template, array $data = []): void
     }
 
     extract($data, EXTR_SKIP);
+    if (!empty($storefront) || isset($cart)) {
+        $cartCount = array_sum(array_column($_SESSION['cart'] ?? [], 'quantity'));
+    }
     include $templatePath;
 }

@@ -39,14 +39,14 @@
         </h2>
         <div class="product-card__meta">
             <span class="product-card__availability" data-part="availability">
-                <span class="product-card__availability-mark" aria-hidden="true"></span>Наличие уточняется
+                <span class="product-card__availability-mark" aria-hidden="true"></span><?= e(productStockLabel($product['variant_stock'] ?? $product['stock'])) ?>
             </span>
             <p class="product-card__review-count" data-part="review_count">Нет оценок</p>
         </div>
     </div>
     <div class="product-card__purchase">
         <div class="product-card__prices">
-            <p class="product-card__price" data-part="price"><?= e(formatPrice((int)$product['price'])) ?></p>
+            <p class="product-card__price" data-part="price"><?= $product['variant_count'] ? 'от ' : '' ?><?= e(formatPrice((int)$product['price'])) ?></p>
             <p class="product-card__financing" data-part="financing" role="note" aria-label="Условия кредита пока не заданы">
                 В кредит
                 <span class="product-card__financing-value">По запросу</span>
@@ -54,7 +54,18 @@
         </div>
         <div class="product-card__purchase-controls">
             <a class="btn btn--primary product-card__details-link" href="<?= HOST ?>product/<?= e($product['slug']) ?>" data-part="details_link">Подробнее<span class="visually-hidden"> о товаре <?= e($product['title']) ?></span></a>
-            <button class="btn btn--secondary product-card__purchase-action" data-part="purchase_action" type="button" disabled title="Оформление покупки пока недоступно">В корзину</button>
+            <?php if ($product['variant_count']): ?>
+                <a class="btn btn--secondary product-card__purchase-action" data-part="purchase_action"
+                    href="<?= HOST ?>product/<?= e($product['slug']) ?>#product-variant">Выбрать вариант</a>
+            <?php else: ?>
+                <form method="post" action="<?= HOST ?>cart/update" data-cart-form>
+                    <?= csrfField() ?>
+                    <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
+                    <input type="hidden" name="variant_id" value="0">
+                    <button class="btn btn--secondary product-card__purchase-action" data-part="purchase_action"
+                        type="submit" name="operation" value="add" <?= $product['stock'] === 0 ? 'disabled' : '' ?>>В корзину</button>
+                </form>
+            <?php endif; ?>
         </div>
     </div>
 </article>

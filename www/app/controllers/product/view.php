@@ -4,12 +4,16 @@ require_once ROOT . 'app/models/products.php';
 require_once ROOT . 'app/models/categories.php';
 require_once ROOT . 'app/services/product-images.php';
 require_once ROOT . 'app/helpers/part-compatibility.php';
+require_once ROOT . 'app/helpers/product-purchase.php';
+require_once ROOT . 'app/validators/ProductVariantValidator.php';
 
 $product = getProductBySlug($slug);
 if (!$product || $product['status'] !== 'published') {
     abort404();
 }
 $photos = getProductPhotoVariants((int)$product['id'], 'full');
+$variants = getProductVariants((int)$product['id']);
+$startingPrice = $variants === [] ? (int)$product['price'] : productStartingPrice($variants);
 $specifications = json_decode($product['specifications'], true) ?: [];
 $compatibleVehicles = parsePartCompatibility($specifications[PART_COMPATIBILITY_FIELD] ?? '') ?? [];
 unset($specifications[PART_COMPATIBILITY_FIELD]);
@@ -23,6 +27,8 @@ $brandCatalogUrl = HOST . 'catalog?' . http_build_query([
     'category' => $product['category_slug'],
     'brand' => $product['brand_slug'],
 ]);
+$sizeChart = ($categoryPath[0]['slug'] ?? '') === 'equipment' ? parseProductSizeChart($product['size_chart']) : [];
 renderTemplate('pages/catalog/product.tpl', compact(
-    'product', 'photos', 'specifications', 'catalogNavigation', 'categoryPath', 'brandCatalogUrl', 'compatibleVehicles'
+    'product', 'photos', 'specifications', 'catalogNavigation', 'categoryPath', 'brandCatalogUrl', 'compatibleVehicles',
+    'variants', 'startingPrice', 'sizeChart'
 ) + ['storefront' => true]);

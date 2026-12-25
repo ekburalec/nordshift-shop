@@ -1,11 +1,13 @@
 <?php
 
 require_once ROOT . 'app/helpers/catalog-collections.php';
+require_once ROOT . 'app/validators/ProductVariantValidator.php';
+require_once ROOT . 'app/models/product_variants.php';
 
 function productFormInput(): array
 {
     $input = [];
-    foreach (['title', 'slug', 'price', 'status', 'description'] as $key) {
+    foreach (['title', 'slug', 'price', 'stock', 'status', 'description'] as $key) {
         $value = $_POST[$key] ?? '';
         $input[$key] = is_string($value) ? trim($value) : '';
     }
@@ -18,6 +20,9 @@ function productFormInput(): array
         $input[$key] = is_string($value) && ctype_digit($value) ? (int)$value : 0;
     }
     $category = getCategoryRoot($input['category_id']);
+    $input['size_chart'] = ($category['slug'] ?? '') === 'equipment' && is_string($_POST['size_chart'] ?? null)
+        ? postText('size_chart') : '';
+    $input['variants'] = productVariantInput($_POST['variants'] ?? []);
     $input['collections'] = [];
     if (($category['slug'] ?? '') === 'snowmobiles' && is_array($_POST['collections'] ?? null)) {
         $input['collections'] = array_values(array_filter(array_keys(getManualSnowmobileCollections()),
@@ -48,6 +53,7 @@ function productDataForSave(array $input, int $excludeId = 0): array
         }
     }
     $input['price'] = (int)$input['price'];
+    $input['stock'] = $input['stock'] === '' ? null : (int)$input['stock'];
     if (isset($input['specifications'][PART_COMPATIBILITY_FIELD])) {
         $vehicles = parsePartCompatibility($input['specifications'][PART_COMPATIBILITY_FIELD]);
         $input['specifications'][PART_COMPATIBILITY_FIELD] = implode("\n", array_map(
@@ -63,7 +69,7 @@ function productDataForSave(array $input, int $excludeId = 0): array
 
 function productFormErrors(array $input, int $id = 0): array
 {
-    $errors = validateProductData($input, getCategoryTree(), getBrands());
+    $errors = validateProductData($input, getCategoryTree(), getBrands()) + validateProductPurchaseData($input);
     if ($input['slug'] !== '' && ($existing = getProductBySlug($input['slug'])) && (int)$existing['id'] !== $id) {
         $errors['slug'] = 'Этот адрес уже используется.';
     }
@@ -75,10 +81,12 @@ function renderProductForm(?array $product): void
     $input = $product === null ? [
         'title' => '', 'slug' => '', 'price' => '', 'description' => '', 'status' => 'draft',
         'category_id' => 0, 'brand_id' => 0, 'specifications' => [], 'collections' => [],
+        'variants' => [], 'stock' => '', 'size_chart' => '',
     ] : $product;
     if ($product !== null) {
         $input['specifications'] = json_decode($product['specifications'], true) ?: [];
         $input['collections'] = json_decode($product['collections'], true) ?: [];
+        $input['variants'] = getProductVariants((int)$product['id']);
     }
     $key = 'product_form_' . ($product['id'] ?? 'new');
     $feedback = $_SESSION[$key] ?? [];

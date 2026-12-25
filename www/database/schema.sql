@@ -120,6 +120,18 @@ CREATE INDEX idx_product_images_file ON product_images(file_id);
 
 CREATE INDEX idx_product_images_product ON product_images(product_id, position);
 
+CREATE TABLE product_variants (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    size TEXT NOT NULL DEFAULT '',
+    color TEXT NOT NULL DEFAULT '',
+    configuration TEXT NOT NULL DEFAULT '',
+    price INTEGER NOT NULL CHECK (price >= 0),
+    stock INTEGER NOT NULL CHECK (stock >= 0),
+    CHECK (size <> '' OR color <> '' OR configuration <> ''),
+    UNIQUE (product_id, size, color, configuration)
+);
+
 CREATE TABLE products (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     category_id INTEGER NOT NULL REFERENCES categories(id),
@@ -132,7 +144,7 @@ CREATE TABLE products (
     status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published')),
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-    , collections TEXT NOT NULL DEFAULT '[]');
+    , collections TEXT NOT NULL DEFAULT '[]', stock INTEGER CHECK (stock >= 0), size_chart TEXT NOT NULL DEFAULT '');
 
 CREATE INDEX idx_products_brand ON products(brand_id);
 

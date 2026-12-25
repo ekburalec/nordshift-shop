@@ -85,6 +85,7 @@
 @import "./blocks/product-purchase-panel.css";
 @import "./blocks/specification-table.css";
 @import "./blocks/cart-item.css";
+@import "./blocks/cart-drawer.css";
 @import "./blocks/cart-summary.css";
 @import "./blocks/order-timeline.css";
 @import "./blocks/comparison-table.css";
@@ -117,6 +118,7 @@
 @import "./sections/logs.css";
 @import "./sections/hero.css";
 @import "./sections/storefront-page.css";
+@import "./sections/cart-page.css";
 @import "./sections/home-page.css";
 @import "./sections/catalog-page.css";
 @import "./sections/product-page.css";

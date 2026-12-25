@@ -12,6 +12,11 @@
 	font-variant-numeric: tabular-nums;
 }
 
+.table--size-chart {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
 .table caption {
 	text-align: left;
 	padding-bottom: var(--space-4);

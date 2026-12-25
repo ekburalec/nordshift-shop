@@ -8,6 +8,7 @@ require_once ROOT . 'app/helpers/catalog-filters.php';
 require_once ROOT . 'app/helpers/part-compatibility.php';
 require_once ROOT . 'app/helpers/catalog-search.php';
 require_once ROOT . 'app/helpers/catalog-results.php';
+require_once ROOT . 'app/helpers/product-purchase.php';
 $category = is_string($_GET['category'] ?? null) ? trim($_GET['category']) : '';
 $collection = is_string($_GET['collection'] ?? null) ? trim($_GET['collection']) : '';
 $searchQuery = catalogSearchQuery($_GET['q'] ?? null);
