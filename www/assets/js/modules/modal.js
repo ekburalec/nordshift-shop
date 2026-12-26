@@ -1,7 +1,6 @@
 /** Native dialogs provide focus trapping, Escape handling and modal isolation. */
 export function initModal() {
 	const triggers = document.querySelectorAll('[data-modal]');
-	if (!triggers.length) return;
 	triggers.forEach(trigger => {
 		const modal = document.getElementById(trigger.dataset.modal);
 		if (!(modal instanceof HTMLDialogElement)) return;

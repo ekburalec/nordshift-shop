@@ -103,6 +103,9 @@
             </ul>
         </section>
     <?php endif; ?>
+    <?php if ($videoReviews !== []): ?>
+        <?php include ROOT . 'templates/components/home-video-reviews.tpl'; ?>
+    <?php endif; ?>
 </main>
 <?php include ROOT . 'templates/partials/footer.tpl'; ?>
 </body></html>

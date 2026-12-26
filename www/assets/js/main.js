@@ -32,6 +32,7 @@ import { initProductEditor } from './modules/product-editor.js';
 import { initProductVariantEditor } from './modules/product-variant-editor.js';
 import { initPrototypeRouteGallery } from './modules/prototype-route-gallery.js';
 import { initPrototypeCatalogRails } from './modules/prototype-catalog-rails.js';
+import { initVideoReviews } from './modules/video-reviews.js';
 import { initProductCardGallery } from './modules/product-card-gallery.js';
 import { initProductGallery } from './modules/product-gallery.js';
 import { initProductPurchase } from './modules/product-purchase.js';
@@ -62,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initProductVariantEditor();
 	initPrototypeRouteGallery();
 	initPrototypeCatalogRails();
+	initVideoReviews();
 	initProductCardGallery();
 	initProductGallery();
 	initProductPurchase();
