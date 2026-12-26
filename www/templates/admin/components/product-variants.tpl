@@ -1,9 +1,9 @@
 <fieldset data-variant-editor data-variant-limit="<?= PRODUCT_VARIANT_LIMIT ?>">
     <legend>Варианты товара</legend>
-    <p class="field__hint">Каждая строка задаёт доступное сочетание. Заполните хотя бы один параметр, цену и количество. Ноль означает, что вариант закончился.</p>
+    <p class="field__hint">Для каждого варианта укажите хотя бы один параметр, цену и физический остаток.</p>
     <div data-variant-rows>
         <?php
-        $variantLabels = ['size' => 'Размер', 'color' => 'Цвет', 'configuration' => 'Комплектация', 'price' => 'Цена, ₽', 'stock' => 'Количество'];
+        $variantLabels = ['size' => 'Размер', 'color' => 'Цвет', 'configuration' => 'Комплектация', 'price' => 'Цена, ₽', 'stock' => 'Физ. остаток'];
         foreach (($input['variants'] ?: [[], []]) as $variantIndex => $variant) {
             include ROOT . 'templates/admin/components/product-variant-row.tpl';
         }

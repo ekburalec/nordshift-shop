@@ -58,6 +58,10 @@
 	}
 }
 
+.admin-editor__variant > .field__hint {
+	grid-column: 1 / -1;
+}
+
 .admin-editor__preview {
 	width: 240px;
 	max-width: 100%;

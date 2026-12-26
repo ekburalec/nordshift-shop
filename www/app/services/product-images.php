@@ -4,6 +4,7 @@ require_once ROOT . 'app/models/product_images.php';
 require_once ROOT . 'app/models/product_variants.php';
 require_once ROOT . 'app/services/images.php';
 require_once ROOT . 'app/validators/ImageValidator.php';
+require_once ROOT . 'app/helpers/product-purchase.php';
 
 function productImageUploads(array $files): array
 {
@@ -57,6 +58,8 @@ function saveProductWithImages(array $data, array $uploads, array $removed, int 
             $productId = createProduct($data);
         } else {
             updateProduct($productId, $data);
+            // SQLite уже удерживает блокировку записи до проверки резерва и сохранения вариантов.
+            assertProductStockCoversReservations($productId, $variants);
         }
         if ($variants !== null) {
             saveProductVariants($productId, $variants);
@@ -80,6 +83,36 @@ function saveProductWithImages(array $data, array $uploads, array $removed, int 
         throw $exception;
     }
     return $productId;
+}
+
+function assertProductStockCoversReservations(int $productId, ?array $variants): void
+{
+    $stock = getProductStockAvailability($productId);
+    if ($stock['reserved_stock'] > 0
+        && ($stock['physical_stock'] === null || $stock['physical_stock'] < $stock['reserved_stock'])) {
+        throw new DomainException('Физический остаток товара должен быть не меньше резерва (' . $stock['reserved_stock'] . ' шт.).');
+    }
+    if ($variants === null) {
+        return;
+    }
+
+    $submitted = [];
+    foreach ($variants as $variant) {
+        $submitted[productVariantKey($variant)] = (int)$variant['stock'];
+    }
+    foreach (getProductVariants($productId) as $variant) {
+        if ($variant['reserved_stock'] === 0) {
+            continue;
+        }
+        $quantity = $submitted[productVariantKey($variant)] ?? null;
+        $label = productVariantLabel($variant);
+        if ($quantity === null) {
+            throw new DomainException('Вариант «' . $label . '» нельзя удалить или переименовать, пока на него есть резерв.');
+        }
+        if ($quantity < $variant['reserved_stock']) {
+            throw new DomainException('Физический остаток варианта «' . $label . '» должен быть не меньше резерва (' . $variant['reserved_stock'] . ' шт.).');
+        }
+    }
 }
 
 function getProductPhotoVariants(int $productId, string $variant): array

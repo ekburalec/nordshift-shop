@@ -20,18 +20,27 @@ function getPublishedProducts(string $category = '', string $brand = '', string 
          ), tree(id,root_slug) AS (
             SELECT id,slug FROM categories WHERE parent_id IS NULL
             UNION ALL SELECT c.id,t.root_slug FROM categories c JOIN tree t ON c.parent_id=t.id
+         ), reservations AS (
+            SELECT product_id, variant_id, SUM(quantity) AS quantity
+            FROM order_items WHERE stock_reservation_state = \'active\'
+            GROUP BY product_id, variant_id
+         ), variant_inventory AS (
+            SELECT v.*, MAX(0, v.stock - COALESCE(r.quantity, 0)) AS available_stock
+            FROM product_variants v LEFT JOIN reservations r ON r.product_id = v.product_id AND r.variant_id = v.id
          ), variants AS (
-            SELECT product_id, COUNT(*) AS variant_count, MAX(stock) AS variant_stock,
-                   COALESCE(MIN(CASE WHEN stock > 0 THEN price END), MIN(price)) AS variant_price,
+            SELECT product_id, COUNT(*) AS variant_count, CAST(TOTAL(available_stock) AS INTEGER) AS variant_available_stock,
+                   COALESCE(MIN(CASE WHEN available_stock > 0 THEN price END), MIN(price)) AS variant_price,
                    json_group_array(DISTINCT size) AS variant_sizes,
                    json_group_array(DISTINCT color) AS variant_colors
-            FROM product_variants GROUP BY product_id
+            FROM variant_inventory GROUP BY product_id
          ) SELECT products.*, categories.title AS category_title, categories.slug AS category_slug, tree.root_slug AS root_slug,
-                variants.variant_count, variants.variant_stock, variants.variant_price, variants.variant_sizes, variants.variant_colors,
+                CASE WHEN products.stock IS NOT NULL THEN MAX(0, products.stock - COALESCE(r.quantity, 0)) END AS available_stock,
+                variants.variant_count, variants.variant_available_stock, variants.variant_price, variants.variant_sizes, variants.variant_colors,
                 brands.title AS brand_title, brands.slug AS brand_slug
          FROM products JOIN categories ON categories.id = products.category_id
          JOIN brands ON brands.id = products.brand_id JOIN tree ON tree.id=categories.id
          LEFT JOIN variants ON variants.product_id = products.id
+         LEFT JOIN reservations r ON r.product_id = products.id AND r.variant_id IS NULL
          WHERE products.status = :status AND (:category = \'\' OR products.category_id IN (SELECT id FROM selected))
            AND (:brand = \'\' OR brands.slug = :brand)
          ORDER BY products.id DESC'

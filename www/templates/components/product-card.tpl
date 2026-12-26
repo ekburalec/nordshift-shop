@@ -1,4 +1,5 @@
-<article class="product-card product-card--default product-card--grid" data-product-card>
+<?php $cardStock = $product['variant_available_stock'] ?? $product['available_stock']; ?>
+<article class="product-card product-card--default product-card--grid<?= $cardStock === 0 ? ' product-card--out-of-stock' : '' ?>" data-product-card>
     <div class="product-card__gallery">
         <a class="product-card__media" href="<?= HOST ?>product/<?= e($product['slug']) ?>" aria-label="<?= e($product['title']) ?>">
             <?php if ($product['photos']): ?>
@@ -39,7 +40,7 @@
         </h2>
         <div class="product-card__meta">
             <span class="product-card__availability" data-part="availability">
-                <span class="product-card__availability-mark" aria-hidden="true"></span><?= e(productStockLabel($product['variant_stock'] ?? $product['stock'])) ?>
+                <span class="product-card__availability-mark" aria-hidden="true"></span><?= e(productStockLabel($cardStock)) ?>
             </span>
             <p class="product-card__review-count" data-part="review_count">Нет оценок</p>
         </div>
@@ -63,7 +64,7 @@
                     <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
                     <input type="hidden" name="variant_id" value="0">
                     <button class="btn btn--secondary product-card__purchase-action" data-part="purchase_action"
-                        type="submit" name="operation" value="add" <?= $product['stock'] === 0 ? 'disabled' : '' ?>>В корзину</button>
+                        type="submit" name="operation" value="add" <?= $product['available_stock'] === 0 ? 'disabled' : '' ?>>В корзину</button>
                 </form>
             <?php endif; ?>
         </div>

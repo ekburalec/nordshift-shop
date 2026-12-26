@@ -3,7 +3,7 @@
     <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
     <div aria-live="polite">
         <p class="product-page__price" data-purchase-price><?= $variants === [] ? '' : 'от ' ?><?= e(formatPrice($startingPrice)) ?></p>
-        <p data-purchase-stock><?= $variants === [] ? e(productStockLabel($product['stock'])) : 'Выберите вариант, чтобы узнать наличие.' ?></p>
+        <p data-purchase-stock><?= $variants === [] ? e(productStockLabel($availableStock)) : 'Выберите вариант, чтобы узнать наличие.' ?></p>
     </div>
     <?php if ($variants !== []): ?>
         <div class="field">
@@ -11,10 +11,10 @@
             <select class="input" id="product-variant" name="variant_id" data-purchase-variant required>
                 <option value="" data-price="<?= e('от ' . formatPrice($startingPrice)) ?>" data-stock="Выберите вариант, чтобы узнать наличие.">Выберите вариант</option>
                 <?php foreach ($variants as $variant): ?>
-                    <?php $priceLabel = formatPrice((int)$variant['price']); $stockLabel = productStockLabel((int)$variant['stock']); ?>
+                    <?php $priceLabel = formatPrice((int)$variant['price']); $stockLabel = productStockLabel($variant['available_stock']); ?>
                     <option value="<?= (int)$variant['id'] ?>" data-price="<?= e($priceLabel) ?>"
-                        data-stock="<?= e($stockLabel) ?>" data-available="<?= (int)$variant['stock'] > 0 ? '1' : '0' ?>">
-                        <?= e(productVariantLabel($variant) . ' — ' . $priceLabel . ((int)$variant['stock'] === 0 ? ' (нет в наличии)' : '')) ?>
+                        data-stock="<?= e($stockLabel) ?>" data-available="<?= $variant['available_stock'] > 0 ? '1' : '0' ?>">
+                        <?= e(productVariantLabel($variant) . ' — ' . $priceLabel . ($variant['available_stock'] === 0 ? ' (нет в наличии)' : '')) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
@@ -24,7 +24,7 @@
     <?php endif; ?>
     <div class="product-page__actions">
         <button class="btn btn--primary" type="submit" name="operation" value="add" data-purchase-submit
-            <?= $variants === [] && $product['stock'] === 0 ? 'disabled' : '' ?>>В корзину</button>
+            <?= $variants === [] && $availableStock === 0 ? 'disabled' : '' ?>>В корзину</button>
         <?php if ($sizeChart): ?>
             <button class="btn btn--secondary" type="button" data-modal="size-chart-dialog">Таблица размеров</button>
         <?php endif; ?>

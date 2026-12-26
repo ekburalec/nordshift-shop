@@ -17,6 +17,8 @@ if ($errors !== []) {
 }
 try {
     saveProductWithImages(productDataForSave($input, $productId), $uploads, $input['remove_photos'], $productId);
+} catch (DomainException $exception) {
+    redirectProductForm($input, ['inventory' => $exception->getMessage()], $productId);
 } catch (Throwable $exception) {
     app_write_error_log('Products', $exception->getMessage(), __FILE__, __LINE__);
     redirectProductForm($input, ['photos' => 'Не удалось сохранить товар. Проверьте данные и повторите загрузку.'], $productId);

@@ -14,6 +14,7 @@ if (!$product || $product['status'] !== 'published') {
 }
 $photos = getProductPhotoVariants((int)$product['id'], 'full');
 $variants = getProductVariants((int)$product['id']);
+$availableStock = $variants === [] ? getProductStockAvailability((int)$product['id'])['available_stock'] : null;
 $startingPrice = $variants === [] ? (int)$product['price'] : productStartingPrice($variants);
 $specifications = json_decode($product['specifications'], true) ?: [];
 $compatibleVehicles = parsePartCompatibility($specifications[PART_COMPATIBILITY_FIELD] ?? '') ?? [];
@@ -31,5 +32,5 @@ $brandCatalogUrl = $product['brand_slug'] === UNSPECIFIED_BRAND_SLUG ? null : HO
 $sizeChart = ($categoryPath[0]['slug'] ?? '') === 'equipment' ? parseProductSizeChart($product['size_chart']) : [];
 renderTemplate('pages/catalog/product.tpl', compact(
     'product', 'photos', 'specifications', 'catalogNavigation', 'categoryPath', 'brandCatalogUrl', 'compatibleVehicles',
-    'variants', 'startingPrice', 'sizeChart'
+    'variants', 'availableStock', 'startingPrice', 'sizeChart'
 ) + ['storefront' => true]);

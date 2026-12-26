@@ -2,7 +2,16 @@
 
 function getProductVariants(int $productId): array
 {
-    $stmt = getDB()->prepare('SELECT * FROM product_variants WHERE product_id = :product_id ORDER BY id');
+    $stmt = getDB()->prepare(
+        "SELECT inventory.*, MAX(0, stock - reserved_stock) AS available_stock
+         FROM (
+            SELECT v.*, (
+                SELECT COALESCE(SUM(quantity), 0) FROM order_items
+                WHERE product_id = v.product_id AND variant_id = v.id AND stock_reservation_state = 'active'
+            ) AS reserved_stock
+            FROM product_variants v WHERE v.product_id = :product_id
+         ) inventory ORDER BY id"
+    );
     $stmt->execute(['product_id' => $productId]);
     return $stmt->fetchAll();
 }

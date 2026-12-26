@@ -3,6 +3,7 @@
 require_once ROOT . 'app/helpers/catalog-collections.php';
 require_once ROOT . 'app/validators/ProductVariantValidator.php';
 require_once ROOT . 'app/models/product_variants.php';
+require_once ROOT . 'app/helpers/product-purchase.php';
 
 function productFormInput(): array
 {
@@ -78,6 +79,8 @@ function productFormErrors(array $input, int $id = 0): array
 
 function renderProductForm(?array $product): void
 {
+    $inventory = null;
+    $variantInventory = [];
     $input = $product === null ? [
         'title' => '', 'slug' => '', 'price' => '', 'description' => '', 'status' => 'draft',
         'category_id' => 0, 'brand_id' => 0, 'specifications' => [], 'collections' => [],
@@ -87,6 +90,10 @@ function renderProductForm(?array $product): void
         $input['specifications'] = json_decode($product['specifications'], true) ?: [];
         $input['collections'] = json_decode($product['collections'], true) ?: [];
         $input['variants'] = getProductVariants((int)$product['id']);
+        $inventory = getProductStockAvailability((int)$product['id']);
+        foreach ($input['variants'] as $variant) {
+            $variantInventory[productVariantKey($variant)] = $variant;
+        }
     }
     $key = 'product_form_' . ($product['id'] ?? 'new');
     $feedback = $_SESSION[$key] ?? [];
@@ -96,6 +103,7 @@ function renderProductForm(?array $product): void
     $activeCategory = array_column($categories, null, 'id')[$input['category_id']] ?? null;
     renderTemplate('admin/pages/products/form.tpl', [
         'product' => $product, 'input' => $input, 'activeSection' => $activeCategory['root_slug'] ?? '',
+        'inventory' => $inventory, 'variantInventory' => $variantInventory,
         'errors' => $feedback['errors'] ?? [], 'categories' => $categories, 'brands' => getBrands(),
         'specificationFields' => productSpecificationFields(),
         'specificationOptions' => productSpecificationOptions(),

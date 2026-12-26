@@ -31,7 +31,17 @@ $action = HOST . 'admin/products/' . ($product ? (int)$product['id'] . '/edit' :
                     </div>
                     <div class="field"><label class="field__label" for="brand_id">Бренд</label><select class="input" id="brand_id" name="brand_id" required><option value="">Выберите бренд</option><?php foreach ($brands as $brand): ?><option value="<?= (int)$brand['id'] ?>" <?= (int)$input['brand_id'] === (int)$brand['id'] ? 'selected' : '' ?>><?= e($brand['title']) ?></option><?php endforeach; ?></select></div>
                     <div class="field"><label class="field__label" for="price">Цена, ₽</label><input class="input" id="price" name="price" type="number" min="0" step="1" value="<?= e((string)$input['price']) ?>" required></div>
-                    <div class="field"><label class="field__label" for="stock">Остаток товара без вариантов</label><input class="input" id="stock" name="stock" type="number" min="0" step="1" value="<?= e((string)$input['stock']) ?>" aria-describedby="stock-hint"><p class="field__hint" id="stock-hint">Оставьте пустым, если остаток не отслеживается.</p></div>
+                    <div class="field">
+                        <label class="field__label" for="stock">Физический остаток товара без вариантов</label>
+                        <input class="input" id="stock" name="stock" type="number" min="0" step="1" value="<?= e((string)$input['stock']) ?>" aria-describedby="stock-hint">
+                        <p class="field__hint" id="stock-hint">
+                            <?php if ($inventory !== null && $inventory['physical_stock'] !== null): ?>
+                                На складе <?= (int)$inventory['physical_stock'] ?>, в резерве <?= (int)$inventory['reserved_stock'] ?>, доступно <?= (int)$inventory['available_stock'] ?>.
+                            <?php else: ?>
+                                Пустое поле отключает количественный учёт.
+                            <?php endif; ?>
+                        </p>
+                    </div>
                 </div>
                 <div class="field"><label class="field__label" for="description">Описание</label><textarea class="input" id="description" name="description" rows="5" maxlength="20000"><?= e($input['description']) ?></textarea></div>
             </fieldset>

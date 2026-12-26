@@ -51,7 +51,7 @@ function submitGuestOrder(string $key, array $input): array
         // Читаем каталог и условия согласия в той же транзакции, что создаёт заказ.
         $orderId = getOrderIdByCheckoutKey($key);
         if ($orderId === null) {
-            $cart = getCartView(forCheckout: true);
+            $cart = getCartView();
             $consentPage = checkoutConsentPage();
             $errors = validateOrderData($input);
             if ($cart['items'] === [] || $cart['has_unavailable']) {
@@ -212,7 +212,7 @@ function adjustOrderStock(array $items, bool $returning): void
 }
 
 /*
-Принимает актуальный снимок из getCartView(forCheckout: true).
+Принимает актуальный снимок из getCartView().
 Вызывающий код проверяет остатки и сохраняет заказ в одной транзакции записи.
 */
 function saveOrder(string $checkoutKey, array $customer, array $cart): int
