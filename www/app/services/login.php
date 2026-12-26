@@ -12,6 +12,8 @@ require_once ROOT . 'app/models/login_attempts.php';
 
 const LOGIN_MAX_ATTEMPTS = 5;
 const LOGIN_LOCK_MINUTES = 15;
+// Хеш случайной строки, созданный с параметрами PASSWORD_DEFAULT в PHP 8.3.
+const LOGIN_DUMMY_HASH = '$2y$10$pU6jfpxR5D6UpqUrPuowiuDY5f6iyyXvurTWLnlXc8OVyL.1a1W2a';
 
 function isLoginLocked(string $email, string $ip): bool
 {
@@ -22,14 +24,15 @@ function isLoginLocked(string $email, string $ip): bool
 Возвращает пользователя при верной паре email/пароль, иначе false.
 Неудача записывается в login_attempts, успех очищает счётчик.
 */
-function attemptLogin(string $email, string $password, string $ip): array|false
+function attemptLogin(string $email, string $password, string $ip, string $role): array|false
 {
     $user = getUserByEmail($email);
 
     // Хеш проверяется и для несуществующего email — иначе по времени
     // ответа можно было бы понять, какие адреса есть в базе.
-    $hash    = $user !== false ? (string)$user['password_hash'] : password_hash('', PASSWORD_DEFAULT);
-    $isValid = password_verify($password, $hash) && $user !== false;
+    $matchesRole = $user !== false && $user['role'] === $role;
+    $hash = $matchesRole ? (string)$user['password_hash'] : LOGIN_DUMMY_HASH;
+    $isValid = password_verify($password, $hash) && $matchesRole;
 
     if (!$isValid) {
         deleteOldLoginAttempts(1);

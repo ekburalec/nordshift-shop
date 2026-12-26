@@ -227,5 +227,5 @@ CREATE TABLE users (
     role          TEXT    NOT NULL DEFAULT 'admin' CHECK (role IN ('admin', 'user')),
     created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
     updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
-);
+    , registration_consent_at TEXT, registration_consent_snapshot TEXT);
 

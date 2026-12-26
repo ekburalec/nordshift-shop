@@ -24,8 +24,17 @@
             </button>
         </form>
         <div class="store-header__actions">
-            <?php if (isAdmin()): ?><a class="btn btn--ghost" href="<?= HOST ?>admin/products">Админка</a><?php endif; ?>
-            <?php if (isLoggedIn()): ?><form method="post" action="<?= HOST ?>logout"><?= csrfField() ?><button class="btn btn--ghost" type="submit">Выйти</button></form><?php else: ?><a class="btn btn--ghost" href="<?= HOST ?>login">Войти</a><?php endif; ?>
+            <?php if (isAdmin()): ?>
+                <a class="btn btn--ghost" href="<?= HOST ?>admin/products">Админка</a>
+                <form method="post" action="<?= HOST ?>logout">
+                    <?= csrfField() ?>
+                    <button class="btn btn--ghost" type="submit">Выйти</button>
+                </form>
+            <?php elseif (isCustomer()): ?>
+                <a class="btn btn--ghost" href="<?= HOST ?>account">Кабинет</a>
+            <?php else: ?>
+                <a class="btn btn--ghost" href="<?= HOST ?>account/login">Войти</a>
+            <?php endif; ?>
             <a class="btn btn--ghost" href="<?= HOST ?>cart" data-cart-trigger>
                 <svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#cart"></use></svg>
                 <span class="visually-hidden">Корзина, товаров:</span> <span data-cart-count><?= (int)$cartCount ?></span>
@@ -67,13 +76,15 @@
 		<?php endif; ?>
 
 		<div class="site-header__actions">
-			<?php if (isLoggedIn()): ?>
+			<?php if (isAdmin()): ?>
 				<form class="inline-form" method="post" action="<?= HOST ?>logout">
 					<?= csrfField() ?>
 					<button class="btn btn--ghost btn--sm" type="submit">Выйти</button>
 				</form>
+			<?php elseif (isCustomer()): ?>
+				<a class="btn btn--ghost btn--sm" href="<?= HOST ?>account">Кабинет</a>
 			<?php else: ?>
-				<a class="btn btn--ghost btn--sm" href="<?= HOST ?>login">Войти</a>
+				<a class="btn btn--ghost btn--sm" href="<?= HOST ?>account/login">Войти</a>
 			<?php endif; ?>
 
 			<button class="theme-toggle" type="button" data-theme-toggle aria-label="Сменить тему">

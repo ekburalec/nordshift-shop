@@ -43,6 +43,22 @@ function currentUserId(): int
     return (int)($_SESSION['auth']['user_id'] ?? 0);
 }
 
+function isCustomer(): bool
+{
+    return isLoggedIn() && ($_SESSION['auth']['role'] ?? '') === 'user';
+}
+
+function requireCustomer(): void
+{
+    if (isCustomer()) {
+        return;
+    }
+    if (isLoggedIn()) {
+        abort404();
+    }
+    redirectTo('account/login');
+}
+
 function currentUserEmail(): string
 {
     return (string)($_SESSION['auth']['email'] ?? '');

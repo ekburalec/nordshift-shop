@@ -35,6 +35,23 @@ function updateUserPasswordHash(int $id, string $passwordHash): void
     ]);
 }
 
+function createCustomer(string $email, string $passwordHash, string $consentSnapshot): array|false
+{
+    $pdo = getDB();
+    $stmt = $pdo->prepare(
+        "INSERT INTO users (email, password_hash, role, registration_consent_at, registration_consent_snapshot)
+         VALUES (:email, :password_hash, 'user', datetime('now'), :consent_snapshot)
+         ON CONFLICT(email) DO NOTHING"
+    );
+    $stmt->execute([
+        ':email' => $email,
+        ':password_hash' => $passwordHash,
+        ':consent_snapshot' => $consentSnapshot,
+    ]);
+
+    return $stmt->rowCount() === 1 ? getUserById((int)$pdo->lastInsertId()) : false;
+}
+
 function updateUserEmail(int $id, string $email): void
 {
     $pdo  = getDB();

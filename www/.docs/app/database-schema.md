@@ -235,9 +235,15 @@ return function (PDO $pdo): void {
 | `id` | INTEGER PK | |
 | `email` | TEXT NOT NULL UNIQUE | В нижнем регистре |
 | `password_hash` | TEXT NOT NULL | `password_hash()`, `PASSWORD_DEFAULT` |
-| `role` | TEXT NOT NULL DEFAULT 'admin' | `admin` \| `user` |
+| `role` | TEXT NOT NULL DEFAULT 'admin' | `admin` — администратор, `user` — покупатель. При регистрации роль `user` указывается явно |
 | `created_at` | TEXT NOT NULL | |
 | `updated_at` | TEXT NOT NULL | |
+| `registration_consent_at` | TEXT NULL | Момент согласия на обработку данных при регистрации, UTC |
+| `registration_consent_snapshot` | TEXT NULL | JSON с псевдонимом, заголовком и текстом принятой редакции согласия |
+
+Миграция `2026_12_26_160348_add_customer_registration_consent.sql` добавляет два
+поля согласия. Обе колонки остаются `NULL` у ранее созданных записей. Новая
+регистрация записывает согласие вместе с аккаунтом одним запросом.
 
 ### `password_resets` — ссылки сброса пароля
 

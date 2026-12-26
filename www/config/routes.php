@@ -28,6 +28,7 @@ $routes = [
     'cart'            => ROOT . 'app/controllers/cart/index.php',
     'blog'            => ROOT . 'app/controllers/blog/index.php',
     'pages'           => ROOT . 'app/controllers/pages/index.php',
+    'account'         => ROOT . 'app/controllers/account/index.php',
 
     // Вход и восстановление доступа.
     'login'           => ROOT . 'app/controllers/auth/login.php',
