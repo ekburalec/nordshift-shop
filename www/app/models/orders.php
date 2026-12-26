@@ -1,0 +1,67 @@
+<?php
+
+function getOrderIdByCheckoutKey(string $checkoutKey): ?int
+{
+    $stmt = getDB()->prepare('SELECT id FROM orders WHERE checkout_key = :checkout_key');
+    $stmt->execute(['checkout_key' => $checkoutKey]);
+    $id = $stmt->fetchColumn();
+
+    return $id === false ? null : (int)$id;
+}
+
+function insertOrder(string $checkoutKey, array $customer, int $total): ?int
+{
+    $pdo = getDB();
+    $stmt = $pdo->prepare(
+        'INSERT INTO orders (
+            checkout_key, customer_name, customer_phone, customer_email, delivery_method, delivery_city,
+            delivery_address, payment_method, customer_comment, items_total
+        ) VALUES (
+            :checkout_key, :customer_name, :customer_phone, :customer_email, :delivery_method, :delivery_city,
+            :delivery_address, :payment_method, :customer_comment, :items_total
+        ) ON CONFLICT(checkout_key) DO NOTHING'
+    );
+    $stmt->execute([
+        'checkout_key' => $checkoutKey,
+        'customer_name' => $customer['customer_name'],
+        'customer_phone' => $customer['customer_phone'],
+        'customer_email' => $customer['customer_email'],
+        'delivery_method' => $customer['delivery_method'],
+        'delivery_city' => $customer['delivery_city'],
+        'delivery_address' => $customer['delivery_address'],
+        'payment_method' => $customer['payment_method'],
+        'customer_comment' => $customer['customer_comment'],
+        'items_total' => $total,
+    ]);
+
+    return $stmt->rowCount() === 1 ? (int)$pdo->lastInsertId() : null;
+}
+
+function insertOrderItems(int $orderId, array $items): void
+{
+    $stmt = getDB()->prepare(
+        'INSERT INTO order_items (order_id, product_id, variant_id, product_title, variant_label, unit_price, quantity, line_total)
+         VALUES (:order_id, :product_id, :variant_id, :product_title, :variant_label, :unit_price, :quantity, :line_total)'
+    );
+    foreach ($items as $item) {
+        $stmt->execute([
+            'order_id' => $orderId,
+            'product_id' => $item['product_id'],
+            'variant_id' => $item['variant_id'] ?: null,
+            'product_title' => $item['title'],
+            'variant_label' => $item['variant'],
+            'unit_price' => $item['price'],
+            'quantity' => $item['quantity'],
+            'line_total' => $item['subtotal'],
+        ]);
+    }
+}
+
+function insertInitialOrderStatus(int $orderId): void
+{
+    $stmt = getDB()->prepare(
+        'INSERT INTO order_status_history (order_id, new_status, created_at)
+         SELECT id, status, created_at FROM orders WHERE id = :order_id'
+    );
+    $stmt->execute(['order_id' => $orderId]);
+}
