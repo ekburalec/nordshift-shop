@@ -6,6 +6,9 @@
 // define('TEST_DRIVE_CITIES', []);
 // define('TEST_DRIVE_MANAGER_EMAIL', '');
 
+// Подписка на рассылку. Включить после согласования документов, SMTP и отправителя.
+// define('NEWSLETTER_ENABLED', true);
+
 /*
 Шаблон локальных настроек. Скопировать в config/local.php и заполнить:
 

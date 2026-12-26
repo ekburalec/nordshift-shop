@@ -39,6 +39,7 @@ import { initProductPurchase } from './modules/product-purchase.js';
 import { initCartDrawer } from './modules/cart-drawer.js';
 import { initCheckoutForm } from './modules/checkout-form.js';
 import { initTestDrive } from './modules/test-drive.js';
+import { initPrototypeNewsletter as initNewsletter } from './modules/prototype-newsletter.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initSortDropdown();
@@ -71,4 +72,5 @@ document.addEventListener('DOMContentLoaded', () => {
 	initCartDrawer();
 	initCheckoutForm();
 	initTestDrive();
+	initNewsletter();
 });

@@ -316,6 +316,30 @@ return function (PDO $pdo): void {
 
 ---
 
+### `newsletter_subscriptions` — подписки на рассылку
+
+| Колонка | Назначение |
+|---|---|
+| `id` | Идентификатор подписки |
+| `email` | Уникальный адрес в нижнем регистре |
+| `topic_mask` | Биты тем. 1 — техника, 2 — охота, 4 — рыбалка, 8 — туризм |
+| `personal_consent_version` | Версия согласия на обработку данных с учётом политики |
+| `mailing_consent_version` | Версия согласия на получение рассылки |
+| `consent_at` | Время принятия двух согласий в UTC |
+| `unsubscribe_token` | Уникальный токен для индивидуальной ссылки |
+| `unsubscribed_at` | Время отписки в UTC. `NULL` означает активную подписку |
+
+### `newsletter_deliveries` — принятые SMTP письма
+
+| Колонка | Назначение |
+|---|---|
+| `issue` | Идентификатор выпуска |
+| `subscription_id` | Подписка из `newsletter_subscriptions` |
+| `sent_at` | Время приёма письма SMTP в UTC |
+
+Составной ключ выпуска и подписки позволяет пропускать уже отправленные
+письма при повторном запуске выпуска.
+
 ## Связи
 
 ```
@@ -323,6 +347,7 @@ files  1 ── n posts             posts.cover_file_id → files.id      ON DEL
 users  1 ── n files             files.uploaded_by   → users.id      ON DELETE SET NULL
 users  1 ── n password_resets   password_resets.user_id → users.id  ON DELETE CASCADE
 orders 1 ── n order_items      order_items.order_id → orders.id    ON DELETE CASCADE
+newsletter_subscriptions 1 ── n newsletter_deliveries   newsletter_deliveries.subscription_id → newsletter_subscriptions.id ON DELETE CASCADE
 users  1 ── n orders           orders.customer_user_id → users.id ON DELETE SET NULL
 orders 1 ── n order_status_history order_status_history.order_id → orders.id ON DELETE CASCADE
 users  1 ── n order_status_history order_status_history.admin_user_id → users.id ON DELETE SET NULL

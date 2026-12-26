@@ -3,7 +3,10 @@ export function initPrototypeNewsletter() {
 	const form = document.querySelector('[data-newsletter]');
 	if (!form) return;
 	const all = form.querySelector('[data-newsletter-all]');
+	const allControl = form.querySelector('[data-newsletter-all-control]');
 	const topics = [...form.querySelectorAll('[data-newsletter-topic]')];
+	if (!all || !topics.length) return;
+	if (allControl) allControl.hidden = false;
 	const sync = () => {
 		const count = topics.filter(topic => topic.checked).length;
 		all.checked = count === topics.length;

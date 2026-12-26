@@ -124,6 +124,9 @@
     <?php if ($testDrive !== null): ?>
         <?php include ROOT . 'templates/components/home-test-drive.tpl'; ?>
     <?php endif; ?>
+    <?php if ($newsletter !== null): ?>
+        <?php include ROOT . 'templates/components/home-newsletter.tpl'; ?>
+    <?php endif; ?>
 </main>
 <?php include ROOT . 'templates/partials/footer.tpl'; ?>
 </body></html>
