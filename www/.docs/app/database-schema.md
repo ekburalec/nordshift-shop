@@ -135,13 +135,21 @@ return function (PDO $pdo): void {
 | Таблица | Поля и назначение |
 |---|---|
 | `orders` | `id` — основа номера заказа, `checkout_key` — уникальный ключ оформления, `status` — текущий статус, `customer_name`, `customer_phone`, `customer_email`, `delivery_method`, `delivery_city`, `delivery_address`, `payment_method`, `customer_comment`, `consent_at`, `items_total` — сумма товаров в целых рублях, `created_at`, `updated_at`. Способы получения: `pickup` с пустым адресом и `transport` с заполненным адресом. Способы оплаты: `invoice`, `on-receipt`. |
-| `order_items` | `id`, `order_id` (FK), `product_id`, `variant_id` (пустой для товара без варианта), снимки `product_title`, `variant_label`, `unit_price`, `quantity` и `line_total`. Идентификаторы товара и варианта сохраняются как часть снимка. |
+| `order_items` | `id`, `order_id` (FK), `product_id`, `variant_id` (пустой для товара без варианта), снимки `product_title`, `variant_label`, `unit_price`, `quantity` и `line_total`, состояние резерва `stock_reservation_state`. Идентификаторы товара и варианта сохраняются как часть снимка. |
 | `order_status_history` | `id`, `order_id` (FK), `previous_status`, `new_status`, `admin_user_id` (nullable FK), `admin_email` (снимок автора), `comment`, `created_at`. При создании заказа прежний статус и автор пустые. |
 
 Допустимые значения статуса: `new`, `processing`, `shipped`, `completed`,
 `cancelled`. Новый заказ, позиции и начальное событие записываются
 атомарно. Индексы: `idx_orders_status_id` для выборки по статусу,
 `idx_order_items_order` и `idx_order_status_history_order` для выборок по заказу.
+
+Миграция `2026_12_26_130000_add_order_item_stock_reservations.sql` добавляет
+`order_items.stock_reservation_state`. Допустимые значения: `NULL`, если
+резерв отсутствует, `active` для активного резерва, `released` после снятия
+и `consumed` после списания. Для существующих строк состояние остаётся
+`NULL`. Количество берётся из `order_items.quantity`. Частичный индекс
+`idx_order_items_active_reservations` ускоряет расчёт суммы активных резервов
+по паре `product_id`, `variant_id`.
 
 ### `posts` — референс-сущность
 

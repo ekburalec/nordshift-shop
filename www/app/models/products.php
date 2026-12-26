@@ -56,6 +56,39 @@ function getProductById(int $id): array|false
     return $stmt->fetch();
 }
 
+// Физический остаток и активные резервы читаются одним запросом.
+function getProductStockAvailability(int $productId, ?int $variantId = null): array|false
+{
+    $stmt = getDB()->prepare(
+        "WITH inventory AS (
+            SELECT stock FROM products WHERE id = :product_id AND :variant_id IS NULL
+            UNION ALL
+            SELECT stock FROM product_variants WHERE product_id = :product_id AND id = :variant_id
+        )
+        SELECT stock AS physical_stock, (
+            SELECT COALESCE(SUM(quantity), 0)
+            FROM order_items
+            WHERE product_id = :product_id AND variant_id IS :variant_id
+              AND stock_reservation_state = 'active'
+        ) AS reserved_stock
+        FROM inventory"
+    );
+    $stmt->bindValue(':product_id', $productId, PDO::PARAM_INT);
+    $stmt->bindValue(':variant_id', $variantId, $variantId === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
+    $stmt->execute();
+    $availability = $stmt->fetch();
+    if ($availability === false) {
+        return false;
+    }
+
+    $physicalStock = $availability['physical_stock'];
+    $availability['available_stock'] = $physicalStock === null
+        ? null
+        : max(0, $physicalStock - $availability['reserved_stock']);
+
+    return $availability;
+}
+
 function getProductBySlug(string $slug): array|false
 {
     $stmt = getDB()->prepare(

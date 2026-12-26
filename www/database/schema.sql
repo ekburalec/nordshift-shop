@@ -77,7 +77,12 @@ CREATE TABLE order_items (
     unit_price INTEGER NOT NULL CHECK (unit_price >= 0),
     quantity INTEGER NOT NULL CHECK (quantity > 0),
     line_total INTEGER NOT NULL CHECK (line_total = unit_price * quantity)
-);
+    , stock_reservation_state TEXT
+    CHECK (stock_reservation_state IN ('active', 'released', 'consumed')));
+
+CREATE INDEX idx_order_items_active_reservations
+    ON order_items(product_id, variant_id)
+    WHERE stock_reservation_state = 'active';
 
 CREATE INDEX idx_order_items_order ON order_items(order_id, id);
 
