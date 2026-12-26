@@ -13,9 +13,11 @@ foreach (['snowmobiles','helmets','suits','boots','spare_parts','accessories'] a
 foreach (snowmobileRailBrandSlugs() as $slug) {
     if (isset($brands[$slug])) $railBrands[$slug] = $slug === 'rm' ? 'RM' : $brands[$slug];
 }
+$riderReviews = require ROOT . 'config/rider-reviews.php';
 renderTemplate('pages/home.tpl', [
     'storefront' => true, 'categories' => $homeCategories, 'railBrands' => $railBrands,
     'catalogNavigation' => $catalogNavigation,
     'collections' => getSnowmobileCollections(),
+    'riderReviews' => $riderReviews,
     'categoryImages' => ['snowmobiles'=>'snowmobile.svg','helmets'=>'helmet.svg','suits'=>'suit.svg','boots'=>'boots.svg','spare_parts'=>'belt.svg','accessories'=>'box.svg'],
 ]);

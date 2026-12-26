@@ -44,7 +44,65 @@
         </div>
     </section>
     <section class="home-page__promotion"><div><h2 class="home-page__promotion-title">Подготовьте снегоход к сезону</h2><p class="home-page__promotion-description">Запчасти, расходники и аксессуары для обслуживания зимней техники.</p><a class="btn btn--primary" href="<?= HOST ?>catalog?category=spare_parts">Подобрать запчасти</a></div><img class="home-page__promotion-image" src="<?= asset('assets/img/belt.svg') ?>" alt="" width="128" height="96" loading="lazy"></section>
-    <section class="storefront-page__section home-page__benefits"><h2 class="storefront-page__section-title">Всё для зимнего маршрута</h2><dl><div><dt>Техника</dt><dd>Снегоходы для разных условий и задач.</dd></div><div><dt>Экипировка</dt><dd>Снаряжение для зимнего катания.</dd></div><div><dt>Запчасти</dt><dd>Комплектующие и расходные материалы.</dd></div></dl></section>
+    <section class="storefront-page__section home-page__benefits" id="benefits" aria-labelledby="benefits-title">
+        <h2 class="storefront-page__section-title" id="benefits-title">От выбора до выезда</h2>
+        <dl>
+            <div>
+                <dt>
+                    <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+                        <use href="<?= asset('assets/img/icons/sprite.svg') ?>#filter"></use>
+                    </svg>
+                    Подбор под задачу
+                </dt>
+                <dd>В каталоге есть отдельные фильтры для снегоходов, экипировки и запчастей.</dd>
+            </div>
+            <div>
+                <dt>
+                    <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+                        <use href="<?= asset('assets/img/icons/sprite.svg') ?>#truck"></use>
+                    </svg>
+                    Доставка в ваш регион
+                </dt>
+                <dd>Стоимость доставки транспортной компанией согласуем отдельно.</dd>
+            </div>
+            <div>
+                <dt>
+                    <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+                        <use href="<?= asset('assets/img/icons/sprite.svg') ?>#tool"></use>
+                    </svg>
+                    Совместимость деталей
+                </dt>
+                <dd>Если в карточке запчасти есть список совместимости, сверьте марку, модель и год выпуска техники.</dd>
+            </div>
+        </dl>
+    </section>
+    <?php if ($riderReviews !== []): ?>
+        <section class="storefront-page__section home-page__reviews" id="rider-reviews" aria-labelledby="rider-reviews-title">
+            <h2 class="storefront-page__section-title" id="rider-reviews-title">Отзывы райдеров</h2>
+            <ul class="home-page__review-list">
+                <?php foreach ($riderReviews as $review): ?>
+                    <li>
+                        <figure class="home-page__review">
+                            <?php if (!empty($review['image'])): ?>
+                                <img class="home-page__review-image" src="<?= e(asset($review['image'])) ?>"
+                                    alt="<?= e($review['imageAlt']) ?>" width="<?= (int) $review['imageWidth'] ?>"
+                                    height="<?= (int) $review['imageHeight'] ?>" loading="lazy">
+                            <?php endif; ?>
+                            <blockquote>
+                                <p><?= e($review['quote']) ?></p>
+                            </blockquote>
+                            <figcaption>
+                                <?php if (!empty($review['author'])): ?>
+                                    <strong><?= e($review['author']) ?></strong>
+                                <?php endif; ?>
+                                <span><?= e($review['product']) ?></span>
+                            </figcaption>
+                        </figure>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+    <?php endif; ?>
 </main>
 <?php include ROOT . 'templates/partials/footer.tpl'; ?>
 </body></html>
