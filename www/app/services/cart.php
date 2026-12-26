@@ -79,7 +79,8 @@ function getCartView(): array
             $photos[$productId] = getProductPhotoVariants($productId, 'card')[0]['image'] ?? null;
         }
         $items[] = array_replace($line, [
-            'title' => $offer['title'] ?? $line['title'], 'slug' => $offer['slug'] ?? null,
+            'title' => $offer['title'] ?? $line['title'], 'variant' => $offer['variant'] ?? $line['variant'],
+            'slug' => $offer['slug'] ?? null,
             'photo' => $photos[$productId] ?? null, 'price' => $price, 'subtotal' => $subtotal, 'error' => $error,
             'price_changed' => $price !== null && $price !== $line['price'],
             'can_increase' => $error === '' && $quantity < min($stock ?? CART_QUANTITY_LIMIT, CART_QUANTITY_LIMIT),

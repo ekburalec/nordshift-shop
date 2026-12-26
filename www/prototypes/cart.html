@@ -196,10 +196,16 @@
 								</legend>
 								<div class="cart-page__fields">
 									<div class="field">
-										<label class="field__label" for="customer-name">
-											Имя и фамилия
+									<label class="field__label" for="customer-first-name">
+										Имя
 										</label>
-										<input class="input" id="customer-name" name="customer-name" type="text" value="" autocomplete="name" minlength="2" required>
+									<input class="input" id="customer-first-name" name="customer-first-name" type="text" value="" autocomplete="given-name" maxlength="60" required>
+								</div>
+								<div class="field">
+									<label class="field__label" for="customer-last-name">
+										Фамилия
+									</label>
+									<input class="input" id="customer-last-name" name="customer-last-name" type="text" value="" autocomplete="family-name" maxlength="60" required>
 									</div>
 									<div class="field">
 										<label class="field__label" for="customer-phone">

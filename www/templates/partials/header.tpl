@@ -44,7 +44,7 @@
     </div>
     <div class="modal__body cart-drawer__body" data-cart-body aria-live="polite"></div>
     <div class="modal__footer cart-drawer__footer" data-cart-footer>
-        <a class="btn btn--primary" href="<?= HOST ?>cart">Перейти в корзину</a>
+        <a class="btn btn--link" href="<?= HOST ?>cart">Перейти в корзину</a>
     </div>
 </dialog>
 <?php endif; ?>

@@ -4,4 +4,15 @@
 	gap: var(--space-5);
 	max-width: 720px;
 	min-width: 0;
+
+	& > .btn--primary {
+		justify-self: start;
+		@media (max-width: 599px) {
+			justify-self: stretch;
+		}
+	}
+
+	& .btn--link {
+		justify-self: start;
+	}
 }

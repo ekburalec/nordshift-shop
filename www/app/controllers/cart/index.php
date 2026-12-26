@@ -16,5 +16,17 @@ if (!isset($segments[2])) {
         require ROOT . 'app/controllers/cart/update.php';
         return;
     }
+    if ($action === 'checkout' && isPost()) {
+        require ROOT . 'app/controllers/cart/checkout.php';
+        return;
+    }
+    if ($action === 'confirmation' && isGet()) {
+        require ROOT . 'app/controllers/cart/confirmation.php';
+        return;
+    }
+    if ($action === 'cancel' && isPost()) {
+        require ROOT . 'app/controllers/cart/cancel.php';
+        return;
+    }
 }
 abort404();

@@ -63,6 +63,20 @@ function updateOrderStatus(int $orderId, string $expectedStatus, string $newStat
     return $stmt->rowCount() === 1;
 }
 
+function insertGuestOrderCancellation(int $orderId, string $previousStatus): void
+{
+    $stmt = getDB()->prepare(
+        'INSERT INTO order_status_history (order_id, previous_status, new_status, comment)
+         VALUES (:order_id, :previous_status, :new_status, :comment)'
+    );
+    $stmt->execute([
+        'order_id' => $orderId,
+        'previous_status' => $previousStatus,
+        'new_status' => 'cancelled',
+        'comment' => 'Заказ отменён покупателем.',
+    ]);
+}
+
 function insertOrderStatusChange(int $orderId, string $previousStatus, string $newStatus, int $adminId, string $comment): void
 {
     $stmt = getDB()->prepare(

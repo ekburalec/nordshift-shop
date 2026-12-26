@@ -36,6 +36,7 @@ import { initProductCardGallery } from './modules/product-card-gallery.js';
 import { initProductGallery } from './modules/product-gallery.js';
 import { initProductPurchase } from './modules/product-purchase.js';
 import { initCartDrawer } from './modules/cart-drawer.js';
+import { initCheckoutForm } from './modules/checkout-form.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initSortDropdown();
@@ -65,4 +66,5 @@ document.addEventListener('DOMContentLoaded', () => {
 	initProductGallery();
 	initProductPurchase();
 	initCartDrawer();
+	initCheckoutForm();
 });

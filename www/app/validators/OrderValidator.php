@@ -1,5 +1,7 @@
 <?php
 
+const ORDER_NAME_PART_LIMIT = 60;
+
 function validateOrderStatusInput(mixed $expectedStatus, mixed $newStatus, mixed $comment): ?string
 {
     if (!is_string($expectedStatus) || trim($expectedStatus) === ''
@@ -18,6 +20,23 @@ function validateOrderStatusInput(mixed $expectedStatus, mixed $newStatus, mixed
     return null;
 }
 
+function checkoutOrderInput(array $post): array
+{
+    $input = ['consent' => ($post['consent'] ?? null) === '1'];
+    foreach ([
+        'customer_first_name' => ORDER_NAME_PART_LIMIT, 'customer_last_name' => ORDER_NAME_PART_LIMIT,
+        'customer_phone' => 24, 'customer_email' => 254,
+        'delivery_method' => 9, 'delivery_city' => 120, 'delivery_address' => 300,
+        'payment_method' => 10, 'customer_comment' => 1000,
+    ] as $field => $limit) {
+        $value = $post[$field] ?? '';
+        $input[$field] = is_string($value) && mb_check_encoding($value, 'UTF-8')
+            ? mb_substr(trim($value), 0, $limit + 1)
+            : '';
+    }
+    return $input;
+}
+
 function validateOrderData(array $input): array
 {
     $errors = [];
@@ -26,7 +45,13 @@ function validateOrderData(array $input): array
     $email = $input['customer_email'] ?? '';
     $delivery = $input['delivery_method'] ?? '';
 
-    if (mb_strlen($name) < 2 || mb_strlen($name) > 120) {
+    if (isset($input['customer_first_name'], $input['customer_last_name'])) {
+        foreach (['customer_first_name' => 'имя', 'customer_last_name' => 'фамилию'] as $field => $label) {
+            if ($input[$field] === '' || mb_strlen($input[$field]) > ORDER_NAME_PART_LIMIT) {
+                $errors[$field] = 'Введите ' . $label . ', до ' . ORDER_NAME_PART_LIMIT . ' символов.';
+            }
+        }
+    } elseif (mb_strlen($name) < 2 || mb_strlen($name) > 120) {
         $errors['customer_name'] = 'Введите имя от 2 до 120 символов.';
     }
 

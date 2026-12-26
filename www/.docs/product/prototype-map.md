@@ -112,8 +112,10 @@
 
 - `.cart-page__layout`, `.cart-page__item`, `.cart-page__feedback` — строки с товарами, количество, удаление и возврат.
 - `.cart-page__summary`, `.cart-summary`, `.cart-page__total` — суммы.
-- `.cart-page__checkout`, `.checkout-form`, `.cart-page__fields`, `.cart-page__address` — контакты, получение, адрес, оплата и согласие.
+- `.cart-page__checkout`, `.checkout-form`, `.cart-page__fields`, `.cart-page__address` — контакты с отдельными полями имени и фамилии, получение, адрес, оплата и согласие.
 - `.cart-page__empty`, `.cart-page__success` — пустая корзина и результат оформления.
+  В рабочем подтверждении этот блок включает состав заказа, контакты,
+  оплату, получение, итог и отмену через `<details>` с POST-формой.
 
 **Переходы:**
 

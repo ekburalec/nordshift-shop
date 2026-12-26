@@ -145,8 +145,13 @@
 }
 
 .cart-page__summary dd {
+	flex: none;
 	text-align: right;
 	font-variant-numeric: tabular-nums;
+}
+
+.cart-page__summary dt {
+	overflow-wrap: anywhere;
 }
 
 .cart-page__total {
@@ -162,6 +167,14 @@
 	gap: var(--space-5);
 }
 
+.cart-page__confirmation-layout {
+	width: 100%;
+}
+
+.cart-page__cancel form {
+	margin-top: var(--space-3);
+}
+
 .cart-page__feedback {
 	margin-top: var(--space-4);
 	color: var(--color-text-muted);
@@ -170,6 +183,10 @@
 .cart-page__checkout {
 	display: grid;
 	gap: var(--space-5);
+
+	& > .btn--link {
+		justify-self: start;
+	}
 }
 
 .cart-page__checkout fieldset {
