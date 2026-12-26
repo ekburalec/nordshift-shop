@@ -23,8 +23,13 @@ require_once ROOT . 'app/models/files.php';
 Возвращает ID записи в files или 0, если GD не смог прочитать или записать
 картинку (битый файл, нехватка памяти, нет прав на папку). Подробности — в логе.
 */
-function storeUploadedImage(array $uploadedFile, string $presetName, int $uploadedBy): int
-{
+function storeUploadedImage(
+    array $uploadedFile,
+    string $presetName,
+    int $uploadedBy,
+    ?PDO $pdo = null,
+    string $filesRoot = ROOT
+): int {
     $preset   = IMAGE_PRESETS[$presetName];
     $tmpPath  = (string)$uploadedFile['tmp_name'];
     $mimeType = (string)(new finfo(FILEINFO_MIME_TYPE))->file($tmpPath);
@@ -38,7 +43,7 @@ function storeUploadedImage(array $uploadedFile, string $presetName, int $upload
 
     $relativeDir = IMAGE_UPLOAD_DIR . $preset['module'] . '/' . date('Y') . '/' . date('m') . '/';
 
-    if (!is_dir(ROOT . $relativeDir) && !mkdir(ROOT . $relativeDir, 0755, true)) {
+    if (!is_dir($filesRoot . $relativeDir) && !mkdir($filesRoot . $relativeDir, 0755, true)) {
         app_write_error_log('Image', 'Не удалось создать папку ' . $relativeDir, __FILE__, __LINE__);
         return 0;
     }
@@ -55,14 +60,14 @@ function storeUploadedImage(array $uploadedFile, string $presetName, int $upload
             $relativePath = $relativeDir . $baseName . '-' . $variantName . '@' . $density . 'x.webp';
             $resized      = cropImageToCover($source, $size['width'] * $density, $size['height'] * $density);
 
-            if (!saveImageFile($resized, ROOT . $relativePath, $preset)) {
+            if (!saveImageFile($resized, $filesRoot . $relativePath, $preset)) {
                 app_write_error_log('Image', 'Не удалось сохранить ' . $relativePath, __FILE__, __LINE__);
-                removeImageFiles($savedPaths);
+                removeImageFiles($savedPaths, $filesRoot);
                 return 0;
             }
 
             $savedPaths[] = $relativePath;
-            $storedBytes += (int)filesize(ROOT . $relativePath);
+            $storedBytes += (int)filesize($filesRoot . $relativePath);
             $variants[$variantName]['files'][(string)$density] = $relativePath;
         }
     }
@@ -76,9 +81,9 @@ function storeUploadedImage(array $uploadedFile, string $presetName, int $upload
             'stored_bytes'  => $storedBytes,
             'variants'      => json_encode($variants, JSON_UNESCAPED_SLASHES),
             'uploaded_by'   => $uploadedBy > 0 ? $uploadedBy : null,
-        ]);
+        ], $pdo);
     } catch (Throwable $exception) {
-        removeImageFiles($savedPaths);
+        removeImageFiles($savedPaths, $filesRoot);
         throw $exception;
     }
 }
@@ -249,7 +254,7 @@ function saveImageFile(GdImage $image, string $path, array $preset): bool
 Удаляет файлы только внутри папки загрузок — путь из БД не должен
 уметь выйти за её пределы.
 */
-function removeImageFiles(array $relativePaths): void
+function removeImageFiles(array $relativePaths, string $filesRoot = ROOT): void
 {
     foreach ($relativePaths as $relativePath) {
         $relativePath = (string)$relativePath;
@@ -258,8 +263,8 @@ function removeImageFiles(array $relativePaths): void
             continue;
         }
 
-        if (is_file(ROOT . $relativePath)) {
-            unlink(ROOT . $relativePath);
+        if (is_file($filesRoot . $relativePath)) {
+            unlink($filesRoot . $relativePath);
         }
     }
 }

@@ -10,9 +10,9 @@
 сканирует и удаляет сервис app/services/images.php.
 */
 
-function createFileRecord(array $data): int
+function createFileRecord(array $data, ?PDO $pdo = null): int
 {
-    $pdo  = getDB();
+    $pdo ??= getDB();
     $stmt = $pdo->prepare(
         'INSERT INTO files (module, preset, original_name, mime_type, stored_bytes,
                             variants, uploaded_by, created_at)
