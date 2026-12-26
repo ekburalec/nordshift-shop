@@ -61,17 +61,26 @@
 	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 	align-items: center;
 	gap: var(--space-6);
-	padding: var(--space-6) var(--space-8);
 	background: var(--color-background-muted);
 	color: var(--color-text-primary);
 	border-radius: var(--radius-xl);
+	overflow: hidden;
 	@media (max-width: 767px) {
 		margin-inline: var(--space-4);
-		padding: var(--space-5);
 	}
 	@media (max-width: 599px) {
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space-5);
+		gap: 0;
+	}
+}
+
+.home-page__promotion-content {
+	padding: var(--space-6) 0 var(--space-6) var(--space-8);
+	@media (max-width: 767px) {
+		padding: var(--space-5) 0 var(--space-5) var(--space-5);
+	}
+	@media (max-width: 599px) {
+		padding-inline-end: var(--space-5);
 	}
 }
 
@@ -93,11 +102,11 @@
 }
 
 .home-page__promotion-image {
+	align-self: stretch;
 	width: 100%;
 	height: auto;
 	aspect-ratio: 2 / 1;
 	object-fit: cover;
-	border-radius: var(--radius-image);
 }
 
 .home-page__benefits dl {

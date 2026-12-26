@@ -50,7 +50,7 @@
         </div>
     </section>
     <section class="home-page__promotion" aria-labelledby="promotion-title">
-        <div>
+        <div class="home-page__promotion-content">
             <h2 class="home-page__promotion-title" id="promotion-title">Подготовьте снегоход к сезону</h2>
             <p class="home-page__promotion-description">Запчасти, расходники и аксессуары для обслуживания зимней техники.</p>
             <a class="btn btn--primary" href="<?= HOST ?>catalog?category=spare_parts">Подобрать запчасти</a>
