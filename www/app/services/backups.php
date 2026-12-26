@@ -693,7 +693,7 @@ function migrateRestoredDatabase(string $path): void
 
     foreach (collectMigrationFiles() as $file) {
         if (!isset($applied[basename($file)])) {
-            applyMigration($pdo, $file, hash_file('sha256', $file));
+            applyMigration($pdo, $file, hash_file('sha256', $file), dirname($path) . '/');
         }
     }
 

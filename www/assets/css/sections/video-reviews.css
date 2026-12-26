@@ -1,6 +1,15 @@
 .video-reviews { position: relative; }
 .video-reviews__heading {
 	margin-bottom: var(--space-6);
+
+	&:has(+ .video-reviews__intro) {
+		margin-bottom: var(--space-2);
+	}
+}
+.video-reviews__intro {
+	margin: 0 auto var(--space-5);
+	color: var(--color-text-muted);
+	text-align: center;
 }
 .video-reviews__carousel { position: relative; }
 .video-reviews__track {
@@ -11,6 +20,7 @@
 	overflow-x: auto;
 	scrollbar-width: none;
 	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--space-1);
 	list-style: none;
 	padding: var(--space-1);
 	margin: 0;
@@ -46,4 +56,16 @@
 .video-reviews__previous .icon { transform: rotate(90deg); }
 .video-reviews__next .icon, .video-reviews__watch .icon { transform: rotate(-90deg); }
 .video-reviews__status { font-size: var(--text-sm); color: var(--color-text-muted); }
+.video-reviews__dialog-title { overflow-wrap: anywhere; min-width: 0; }
+.video-reviews__preview-note { margin-top: var(--space-3); color: var(--color-text-muted); }
+.video-reviews__player {
+	margin-bottom: var(--space-4);
+
+	& > iframe {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border: 0;
+	}
+}
 

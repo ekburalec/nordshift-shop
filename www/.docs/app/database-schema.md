@@ -92,8 +92,10 @@ return function (PDO $pdo): void {
 (сверка по `slug`), а при посторонних записях в таблице пропускает эту
 сущность целиком и не пишет по ней ничего.
 
-Обложек в сиде нет намеренно: картинка потянула бы бинарники в репозиторий,
-строки в `files` и ссылки в `FILE_REFERENCES`.
+Обложки записей блога и страниц не входят в демосид. Для существующего
+каталога миграция `2026_12_26_230000_add_catalog_product_covers.php` берёт
+24 исходника из `database/seeds/product-covers/`, создаёт версии
+в штатном хранилище и записывает связи в `product_images` для товаров без фото.
 
 Новая демо-сущность — новый файл в `database/seeds/` и строка в массиве
 `$entities` в `bin/seed.php`.
@@ -162,6 +164,18 @@ return function (PDO $pdo): void {
 `ON DELETE SET NULL`. Для существующих и гостевых заказов поле пустое.
 Частичный индекс `idx_orders_customer_user_id_id` обслуживает выборку
 истории покупателя по убыванию номера заказа.
+
+### `test_drive_requests` — заявки на тест-драйв
+
+| Поля | Назначение |
+|---|---|
+| `id`, `submission_key` | Номер заявки и уникальный ключ отправки формы. |
+| `model`, `desired_date`, `city` | Выбранные модель, желаемая дата в формате `YYYY-MM-DD` и город. |
+| `customer_name`, `phone` | Имя и телефон клиента. |
+| `consent_version`, `created_at` | Отпечаток опубликованных документов и время принятия согласия и заявки (UTC). |
+| `notification_status` | `pending` до попытки отправки, `sent` после приёма письма SMTP-сервером, `failed` при сбое, `disabled` при отключённом SMTP. |
+
+Модель и город хранятся как значения на момент заявки и сохраняются при изменении списков на главной.
 
 ### `posts` — референс-сущность
 
@@ -302,6 +316,30 @@ return function (PDO $pdo): void {
 
 ---
 
+### `newsletter_subscriptions` — подписки на рассылку
+
+| Колонка | Назначение |
+|---|---|
+| `id` | Идентификатор подписки |
+| `email` | Уникальный адрес в нижнем регистре |
+| `topic_mask` | Биты тем. 1 — техника, 2 — охота, 4 — рыбалка, 8 — туризм |
+| `personal_consent_version` | Версия согласия на обработку данных с учётом политики |
+| `mailing_consent_version` | Версия согласия на получение рассылки |
+| `consent_at` | Время принятия двух согласий в UTC |
+| `unsubscribe_token` | Уникальный токен для индивидуальной ссылки |
+| `unsubscribed_at` | Время отписки в UTC. `NULL` означает активную подписку |
+
+### `newsletter_deliveries` — принятые SMTP письма
+
+| Колонка | Назначение |
+|---|---|
+| `issue` | Идентификатор выпуска |
+| `subscription_id` | Подписка из `newsletter_subscriptions` |
+| `sent_at` | Время приёма письма SMTP в UTC |
+
+Составной ключ выпуска и подписки позволяет пропускать уже отправленные
+письма при повторном запуске выпуска.
+
 ## Связи
 
 ```
@@ -309,6 +347,7 @@ files  1 ── n posts             posts.cover_file_id → files.id      ON DEL
 users  1 ── n files             files.uploaded_by   → users.id      ON DELETE SET NULL
 users  1 ── n password_resets   password_resets.user_id → users.id  ON DELETE CASCADE
 orders 1 ── n order_items      order_items.order_id → orders.id    ON DELETE CASCADE
+newsletter_subscriptions 1 ── n newsletter_deliveries   newsletter_deliveries.subscription_id → newsletter_subscriptions.id ON DELETE CASCADE
 users  1 ── n orders           orders.customer_user_id → users.id ON DELETE SET NULL
 orders 1 ── n order_status_history order_status_history.order_id → orders.id ON DELETE CASCADE
 users  1 ── n order_status_history order_status_history.admin_user_id → users.id ON DELETE SET NULL

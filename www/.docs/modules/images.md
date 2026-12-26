@@ -118,13 +118,18 @@ isImageUploadEmpty(array $uploadedFile): bool
 validateImageUpload(array $uploadedFile, string $presetName): array   // ['file' => 'сообщение'] | []
 
 // Сервис
-storeUploadedImage(array $uploadedFile, string $presetName, int $uploadedBy): int  // ID в files, 0 — сбой GD/диска
+storeUploadedImage(array $uploadedFile, string $presetName, int $uploadedBy, ?PDO $pdo = null, string $filesRoot = ROOT): int
 deleteStoredImage(int $fileId): void                                      // файлы с диска + строка в files
 getImageVariant(?string $variantsJson, string $variantName): ?array       // ['src','srcset','width','height'] | null
 ```
 
 Функции для файлового менеджера (версии на диске, скан `uploads/`,
 сверка с `files`) — в том же сервисе, описаны в `.docs/modules/file-manager.md`.
+
+Сервис возвращает ID в `files` или 0 при сбое GD либо диска.
+Миграция обложек каталога передаёт своё подключение к SQLite и корень
+хранилища файлов. При восстановлении старой резервной копии версии
+создаются в распакованной копии до её переноса на сайт.
 
 Порядок в контроллере:
 

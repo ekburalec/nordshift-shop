@@ -3,6 +3,7 @@
 require_once ROOT . 'app/helpers/catalog-filters.php';
 require_once ROOT . 'app/helpers/part-compatibility.php';
 require_once ROOT . 'app/helpers/catalog-search.php';
+require_once ROOT . 'app/helpers/video-url.php';
 
 function productSpecificationFields(): array
 {
@@ -64,10 +65,7 @@ function validateProductData(array $data, array $categories, array $brands): arr
         $errors['description'] = 'Описание должно быть до 20 000 символов.';
     }
     $videoUrl = $data['video_url'] ?? '';
-    if ($videoUrl !== '' && (strlen($videoUrl) > 2048
-        || !filter_var($videoUrl, FILTER_VALIDATE_URL)
-        || strtolower((string)parse_url($videoUrl, PHP_URL_SCHEME)) !== 'https'
-        || parse_url($videoUrl, PHP_URL_USER) !== null)) {
+    if ($videoUrl !== '' && !isValidVideoUrl($videoUrl)) {
         $errors['video_url'] = 'Укажите полную HTTPS-ссылку на видео без логина и пароля, до 2048 символов.';
     }
     $options = productSpecificationOptions()[$category['root_slug'] ?? ''] ?? [];

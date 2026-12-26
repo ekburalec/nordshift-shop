@@ -8,7 +8,8 @@
 ## Как устроено
 
 Единая точка отправки — `sendMail($to, $subject, $body)` в `app/services/mail.php`.
-Её используют сброс пароля и подтверждение нового заказа.
+Её используют сброс пароля, подтверждение нового заказа, уведомления о
+заявках на тест-драйв и отправка выпусков рассылки.
 
 Настройки приходят от `mailSettings()` (`app/services/mail-settings.php`).
 Источник у них один — таблица `settings`, раздел админки **/admin/smtp**.
@@ -38,6 +39,7 @@ sendMail()
 |---|---|
 | `app/services/mail.php` | `sendMail()` — лог + выбор транспорта; `sendTestMail()` — проверка из админки |
 | `app/services/order-notifications.php` | `sendOrderConfirmation()` — текстовое подтверждение по сохранённому заказу и позициям |
+| `bin/send-newsletter.php` | Выпуск по теме через `sendMail()`, с индивидуальной ссылкой отписки и учётом ранее принятых SMTP писем |
 | `app/services/mail-settings.php` | `mailSettings()` — действующие настройки; сохранение и сброс |
 | `app/services/smtp-transport.php` | `getSmtpConfigError()`, `sendMailViaSmtp()` — PHPMailer |
 | `app/models/settings.php` | Таблица `settings` — чтение и запись пачкой |

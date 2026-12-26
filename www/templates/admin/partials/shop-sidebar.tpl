@@ -4,7 +4,7 @@ $adminSection = explode('/', trim((string)parse_url($_SERVER['REQUEST_URI'] ?? '
 <header class="admin-shell__sidebar dark-mode">
     <a class="admin-shell__logo" href="<?= HOST ?>admin/products">NORDSHIFT<span>Управление магазином</span></a>
     <nav aria-label="Разделы управления">
-        <?php foreach (['products'=>['Товары','grid'], 'categories'=>['Категории','list'], 'brands'=>['Бренды','box'], 'orders'=>['Заказы','box']] as $section => [$label,$icon]): ?>
+        <?php foreach (['products'=>['Товары','grid'], 'categories'=>['Категории','list'], 'brands'=>['Бренды','box'], 'orders'=>['Заказы','box'], 'test-drive'=>['Тест-драйв','list']] as $section => [$label,$icon]): ?>
             <a href="<?= HOST ?>admin/<?= e($section) ?>"<?= $adminSection === $section ? ' aria-current="page"' : '' ?>><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#<?= e($icon) ?>"></use></svg><?= e($label) ?></a>
         <?php endforeach; ?>
         <a href="<?= HOST ?>"><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#external"></use></svg>Витрина магазина</a>

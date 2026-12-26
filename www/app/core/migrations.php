@@ -49,7 +49,7 @@ function collectMigrationFiles(): array
     return $files;
 }
 
-function applyMigration(PDO $pdo, string $path, string $checksum): void
+function applyMigration(PDO $pdo, string $path, string $checksum, string $filesRoot = ROOT): void
 {
     $filename      = basename($path);
     $useTransaction = migrationUsesTransaction($path);
@@ -59,7 +59,7 @@ function applyMigration(PDO $pdo, string $path, string $checksum): void
     }
 
     try {
-        executeMigrationFile($pdo, $path);
+        executeMigrationFile($pdo, $path, $filesRoot);
         recordMigration($pdo, $filename, $checksum);
 
         if ($useTransaction) {
@@ -74,7 +74,7 @@ function applyMigration(PDO $pdo, string $path, string $checksum): void
     }
 }
 
-function executeMigrationFile(PDO $pdo, string $path): void
+function executeMigrationFile(PDO $pdo, string $path, string $filesRoot): void
 {
     if (str_ends_with($path, '.php')) {
         $migration = require $path;
@@ -83,7 +83,7 @@ function executeMigrationFile(PDO $pdo, string $path): void
             throw new RuntimeException('файл .php должен возвращать функцию: return function (PDO $pdo): void {…};');
         }
 
-        $migration($pdo);
+        $migration($pdo, $filesRoot);
 
         return;
     }

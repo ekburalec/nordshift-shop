@@ -5,6 +5,10 @@
 .test-drive__title {
 	margin-bottom: var(--space-6);
 }
+.test-drive__form {
+	display: grid;
+	gap: var(--space-6);
+}
 .test-drive__progress {
 	display: grid;
 	grid-template-columns: repeat(2,minmax(0,1fr));
@@ -33,7 +37,6 @@
 	display: grid;
 	gap: var(--space-5);
 }
-.test-drive__count { color: var(--color-text-muted); font-size: var(--text-sm); }
 .test-drive__heading {
 	font-family: var(--font-accent);
 	font-style: italic;
@@ -51,5 +54,6 @@
 }
 .test-drive__actions { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
 .test-drive__note { display: grid; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--text-sm); }
-.test-drive__feedback { margin-top: var(--space-4); }
+.test-drive__feedback { margin-block: var(--space-4); }
+.test-drive__errors { padding-inline-start: var(--space-5); }
 .test-drive__restart { margin-top: var(--space-4); }
