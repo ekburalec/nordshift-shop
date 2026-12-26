@@ -203,7 +203,7 @@ CREATE TABLE products (
     status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published')),
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-    , collections TEXT NOT NULL DEFAULT '[]', stock INTEGER CHECK (stock >= 0), size_chart TEXT NOT NULL DEFAULT '');
+    , collections TEXT NOT NULL DEFAULT '[]', stock INTEGER CHECK (stock >= 0), size_chart TEXT NOT NULL DEFAULT '', video_url TEXT NOT NULL DEFAULT '');
 
 CREATE INDEX idx_products_brand ON products(brand_id);
 

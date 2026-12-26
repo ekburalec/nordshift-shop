@@ -22,4 +22,9 @@ if (($segments[3] ?? '') === 'edit' && !isset($segments[4])) {
     require ROOT . 'app/controllers/admin/products/' . (isPost() ? 'update.php' : 'edit.php');
     return;
 }
+if (($segments[3] ?? '') === 'delete' && !isset($segments[4]) && isPost()) {
+    $productId = requireNumericId($action);
+    require ROOT . 'app/controllers/admin/products/delete.php';
+    return;
+}
 abort404();

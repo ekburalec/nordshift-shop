@@ -63,6 +63,13 @@ function validateProductData(array $data, array $categories, array $brands): arr
     if (mb_strlen($data['description']) > 20000) {
         $errors['description'] = 'Описание должно быть до 20 000 символов.';
     }
+    $videoUrl = $data['video_url'] ?? '';
+    if ($videoUrl !== '' && (strlen($videoUrl) > 2048
+        || !filter_var($videoUrl, FILTER_VALIDATE_URL)
+        || strtolower((string)parse_url($videoUrl, PHP_URL_SCHEME)) !== 'https'
+        || parse_url($videoUrl, PHP_URL_USER) !== null)) {
+        $errors['video_url'] = 'Укажите полную HTTPS-ссылку на видео без логина и пароля, до 2048 символов.';
+    }
     $options = productSpecificationOptions()[$category['root_slug'] ?? ''] ?? [];
     foreach ($data['specifications'] as $field => $value) {
         if (!is_string($value) || (isset($options[$field]) && !in_array($value, $options[$field], true))) {

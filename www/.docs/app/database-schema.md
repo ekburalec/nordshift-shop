@@ -118,6 +118,9 @@ return function (PDO $pdo): void {
 
 Индексы: `idx_products_category`, `idx_products_brand`, `idx_products_status`, `idx_product_images_product`, `idx_product_images_file`.
 
+`products.video_url` хранит необязательную HTTPS-ссылку на видеообзор
+товара. Для существующих товаров и при очистке поля значение пустое.
+
 В `products.specifications` у запчастей поле «Совместимая техника» хранит
 необязательный текст со строками `Марка | Модель | Год`. Параметры мембраны
 экипировки хранятся как текстовые представления неотрицательных целых чисел.

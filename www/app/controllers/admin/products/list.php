@@ -10,5 +10,6 @@ unset($product);
 renderTemplate('admin/pages/products/list.tpl', [
     'products' => $products,
     'success' => getFlash('success'),
+    'error' => getFlash('error'),
     'savedProductId' => (int)getFlash('saved_product'),
 ]);
