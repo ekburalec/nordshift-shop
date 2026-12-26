@@ -1,5 +1,11 @@
 <?php
 
+// Тест-драйв. Названия для списков, адрес менеджера и документы согласуются до запуска.
+// define('TEST_DRIVE_ENABLED', true);
+// define('TEST_DRIVE_MODELS', []);
+// define('TEST_DRIVE_CITIES', []);
+// define('TEST_DRIVE_MANAGER_EMAIL', '');
+
 /*
 Шаблон локальных настроек. Скопировать в config/local.php и заполнить:
 

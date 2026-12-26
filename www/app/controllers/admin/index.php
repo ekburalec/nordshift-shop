@@ -41,6 +41,11 @@ if ($adminSection === 'orders') {
     return;
 }
 
+if ($adminSection === 'test-drive' && !isset($segments[2])) {
+    require ROOT . 'app/controllers/admin/test-drive.php';
+    return;
+}
+
 if (in_array($adminSection, ['categories', 'brands'], true)) {
     require ROOT . 'app/controllers/admin/' . $adminSection . '/index.php';
     return;

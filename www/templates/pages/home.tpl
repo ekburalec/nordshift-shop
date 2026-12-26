@@ -106,6 +106,9 @@
     <?php if ($videoReviews !== []): ?>
         <?php include ROOT . 'templates/components/home-video-reviews.tpl'; ?>
     <?php endif; ?>
+    <?php if ($testDrive !== null): ?>
+        <?php include ROOT . 'templates/components/home-test-drive.tpl'; ?>
+    <?php endif; ?>
 </main>
 <?php include ROOT . 'templates/partials/footer.tpl'; ?>
 </body></html>

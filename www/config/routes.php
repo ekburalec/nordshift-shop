@@ -23,6 +23,7 @@ $routeKey = $module;
 
 $routes = [
     '/'               => ROOT . 'app/controllers/home.php',
+    'test-drive'      => ROOT . 'app/controllers/test-drive.php',
     'catalog'         => ROOT . 'app/controllers/catalog/index.php',
     'product'         => ROOT . 'app/controllers/product/index.php',
     'cart'            => ROOT . 'app/controllers/cart/index.php',

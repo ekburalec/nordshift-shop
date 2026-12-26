@@ -3,6 +3,7 @@ require_once ROOT . 'app/models/categories.php';
 require_once ROOT . 'app/models/brands.php';
 require_once ROOT . 'app/helpers/catalog-collections.php';
 require_once ROOT . 'app/services/home-video-reviews.php';
+require_once ROOT . 'app/services/test-drive.php';
 $brands = array_column(getBrands(), 'title', 'slug');
 $railBrands = [];
 $catalogNavigation = getCategoryTree();
@@ -17,6 +18,9 @@ foreach (snowmobileRailBrandSlugs() as $slug) {
 $riderReviews = require ROOT . 'config/rider-reviews.php';
 $videoSelection = require ROOT . 'config/video-reviews.php';
 $videoReviews = prepareHomeVideoReviews($videoSelection);
+$testDrive = testDriveSettings();
+$testDriveForm = $_SESSION['test_drive_form'] ?? [];
+unset($_SESSION['test_drive_form']);
 renderTemplate('pages/home.tpl', [
     'storefront' => true, 'categories' => $homeCategories, 'railBrands' => $railBrands,
     'catalogNavigation' => $catalogNavigation,
@@ -24,5 +28,10 @@ renderTemplate('pages/home.tpl', [
     'riderReviews' => $riderReviews,
     'videoReviews' => $videoReviews,
     'hasPublishedVideoReviews' => array_filter(array_column($videoReviews, 'url')) !== [],
+    'testDrive' => $testDrive,
+    'testDriveInput' => $testDriveForm['input'] ?? [],
+    'testDriveErrors' => $testDriveForm['errors'] ?? [],
+    'testDriveKey' => $testDrive === null ? '' : ($testDriveForm['key'] ?? bin2hex(random_bytes(32))),
+    'testDriveSuccess' => getFlash('test_drive_success'),
     'categoryImages' => ['snowmobiles'=>'snowmobile.svg','helmets'=>'helmet.svg','suits'=>'suit.svg','boots'=>'boots.svg','spare_parts'=>'belt.svg','accessories'=>'box.svg'],
 ]);
