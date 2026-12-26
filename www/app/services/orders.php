@@ -2,6 +2,7 @@
 
 require_once ROOT . 'app/models/orders.php';
 require_once ROOT . 'app/models/products.php';
+require_once ROOT . 'app/services/order-notifications.php';
 require_once ROOT . 'app/validators/OrderValidator.php';
 
 function checkoutConsentPage(): ?array
@@ -44,6 +45,7 @@ function submitGuestOrder(string $key, array $input): array
         return ['form' => 'Форма устарела. Проверьте корзину и подтвердите заказ ещё раз.', 'consent' => 'Подтвердите согласие ещё раз.'];
     }
 
+    $createdOrder = false;
     $pdo = getDB();
     // Получаем право записи до чтения остатков. Следующее оформление увидит уже записанный резерв.
     $pdo->exec('BEGIN IMMEDIATE');
@@ -74,6 +76,7 @@ function submitGuestOrder(string $key, array $input): array
                 return $errors;
             }
             $orderId = saveOrder($key, $input, $cart);
+            $createdOrder = true;
         }
         $pdo->exec('COMMIT');
     } catch (Throwable $error) {
@@ -84,6 +87,11 @@ function submitGuestOrder(string $key, array $input): array
     $_SESSION['checkout_orders'][$key] = $orderId;
     $_SESSION['checkout_confirmation'] = $orderId;
     unset($_SESSION['cart'], $_SESSION['checkout_form'], $_SESSION['checkout_retry']);
+
+    if ($createdOrder) {
+        sendOrderConfirmation($orderId);
+    }
+
     return [];
 }
 
@@ -160,14 +168,16 @@ function persistOrderStatusChange(int $orderId, string $expectedStatus, string $
             insertOrderStatusChange($orderId, $expectedStatus, $newStatus, $adminId, $comment);
         }
         $pdo->commit();
-
-        return true;
     } catch (Throwable $error) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
         throw $error;
     }
+
+    sendOrderStatusNotification($orderId, $newStatus);
+
+    return true;
 }
 
 function returnCancelledOrderStock(int $orderId, int $adminId): ?string
