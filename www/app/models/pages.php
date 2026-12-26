@@ -93,6 +93,12 @@ function createPage(array $data): int
     return (int)$pdo->lastInsertId();
 }
 
+function getPublishedNonemptyPage(string $slug): ?array
+{
+    $page = getPageBySlug($slug);
+    return $page && $page['status'] === 'published' && trim($page['content']) !== '' ? $page : null;
+}
+
 function updatePage(int $id, array $data): void
 {
     $pdo  = getDB();

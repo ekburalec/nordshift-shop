@@ -73,6 +73,7 @@
 
 .storefront-page__heading p {
 	color: var(--color-text-muted);
+	overflow-wrap: anywhere;
 }
 
 .storefront-page__favorites {

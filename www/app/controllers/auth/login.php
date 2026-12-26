@@ -10,7 +10,7 @@ require ROOT . 'app/services/login.php';
 require ROOT . 'app/validators/AuthValidator.php';
 
 if (isLoggedIn()) {
-    redirectTo('admin');
+    redirectTo(isAdmin() ? 'admin' : 'account');
 }
 
 $errors = [];
@@ -33,7 +33,7 @@ if (isPost()) {
     }
 
     if (empty($errors)) {
-        $user = attemptLogin($input['email'], $password, $clientIp);
+        $user = attemptLogin($input['email'], $password, $clientIp, 'admin');
 
         if ($user !== false) {
             loginUser($user);

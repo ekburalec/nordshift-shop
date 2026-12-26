@@ -33,10 +33,14 @@ function checkoutFormKey(array $cart, array $consentPage): string
     return $_SESSION['checkout_form']['key'];
 }
 
-function submitGuestOrder(string $key, array $input): array
+function submitOrder(string $key, array $input, ?int $customerUserId): array
 {
     if (isset($_SESSION['checkout_orders'][$key])) {
-        $_SESSION['checkout_confirmation'] = $_SESSION['checkout_orders'][$key];
+        $orderId = $_SESSION['checkout_orders'][$key];
+        if (!getSessionCheckoutOrder($orderId)) {
+            return ['form' => 'Откройте корзину и оформите заказ заново.'];
+        }
+        $_SESSION['checkout_confirmation'] = $orderId;
         return [];
     }
 
@@ -75,7 +79,7 @@ function submitGuestOrder(string $key, array $input): array
                 $pdo->exec('ROLLBACK');
                 return $errors;
             }
-            $orderId = saveOrder($key, $input, $cart);
+            $orderId = saveOrder($key, $input, $cart, $customerUserId);
             $createdOrder = true;
         }
         $pdo->exec('COMMIT');
@@ -105,9 +109,19 @@ function allowedOrderStatusTransitions(string $status, string $deliveryMethod): 
     };
 }
 
-function getGuestCheckoutOrder(int $orderId): array|false
+function getSessionCheckoutOrder(int $orderId): array|false
 {
-    return in_array($orderId, $_SESSION['checkout_orders'] ?? [], true) ? getOrderById($orderId) : false;
+    if (!in_array($orderId, $_SESSION['checkout_orders'] ?? [], true)) {
+        return false;
+    }
+
+    $order = getOrderById($orderId);
+    if ($order && $order['customer_user_id'] !== null
+        && (!isCustomer() || currentUserId() !== (int)$order['customer_user_id'])) {
+        return false;
+    }
+
+    return $order;
 }
 
 function canGuestCancelOrder(string $status): bool
@@ -225,7 +239,7 @@ function adjustOrderStock(array $items, bool $returning): void
 Принимает актуальный снимок из getCartView().
 Вызывающий код проверяет остатки и сохраняет заказ в одной транзакции записи.
 */
-function saveOrder(string $checkoutKey, array $customer, array $cart): int
+function saveOrder(string $checkoutKey, array $customer, array $cart, ?int $customerUserId): int
 {
     if ($checkoutKey === '' || validateOrderData($customer) !== [] || $cart['items'] === [] || $cart['has_unavailable']) {
         throw new InvalidArgumentException('Данные заказа или состав корзины некорректны.');
@@ -240,7 +254,7 @@ function saveOrder(string $checkoutKey, array $customer, array $cart): int
         $customer['delivery_address'] = '';
     }
 
-    $orderId = insertOrder($checkoutKey, $customer, $cart['total']);
+    $orderId = insertOrder($checkoutKey, $customer, $cart['total'], $customerUserId);
     if ($orderId === null) {
         throw new RuntimeException('Заказ с этим ключом уже существует.');
     }

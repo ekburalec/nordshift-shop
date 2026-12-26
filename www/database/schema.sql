@@ -114,12 +114,15 @@ CREATE TABLE orders (
     consent_at TEXT NOT NULL DEFAULT (datetime('now')),
     items_total INTEGER NOT NULL CHECK (items_total >= 0),
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
-    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')), customer_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
     CHECK (
     (delivery_method = 'pickup' AND delivery_city = '' AND delivery_address = '')
     OR (delivery_method = 'transport' AND delivery_city <> '' AND delivery_address <> '')
 )
 );
+
+CREATE INDEX idx_orders_customer_user_id_id ON orders(customer_user_id, id DESC)
+    WHERE customer_user_id IS NOT NULL;
 
 CREATE INDEX idx_orders_status_id ON orders(status, id DESC);
 
@@ -227,5 +230,5 @@ CREATE TABLE users (
     role          TEXT    NOT NULL DEFAULT 'admin' CHECK (role IN ('admin', 'user')),
     created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
     updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
-);
+    , registration_consent_at TEXT, registration_consent_snapshot TEXT);
 

@@ -28,7 +28,7 @@ function requestPasswordReset(string $email): void
 {
     $user = getUserByEmail($email);
 
-    if ($user === false) {
+    if ($user === false || $user['role'] !== 'admin') {
         return;
     }
 
@@ -67,9 +67,14 @@ function completePasswordReset(array $passwordReset, string $newPassword): array
 {
     $userId = (int)$passwordReset['user_id'];
 
+    $user = getUserById($userId);
+    if ($user === false || $user['role'] !== 'admin') {
+        return false;
+    }
+
     changeUserPassword($userId, $newPassword);
 
-    return getUserById($userId);
+    return $user;
 }
 
 function hashPasswordResetToken(string $token): string
