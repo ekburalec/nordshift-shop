@@ -6,7 +6,7 @@ require_once ROOT . 'app/helpers/order-display.php';
 
 header('Cache-Control: private, no-store');
 $orderId = $_SESSION['checkout_confirmation'] ?? null;
-$order = $orderId === null ? false : getGuestCheckoutOrder($orderId);
+$order = $orderId === null ? false : getSessionCheckoutOrder($orderId);
 requireFound($order);
 
 renderTemplate('pages/cart-confirmation.tpl', [

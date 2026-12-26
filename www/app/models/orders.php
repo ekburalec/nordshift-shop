@@ -17,13 +17,47 @@ function getOrders(?string $number, string $status): array
 function getOrderById(int $orderId): array|false
 {
     $stmt = getDB()->prepare(
-        'SELECT id, status, customer_name, customer_phone, customer_email, delivery_method,
+        'SELECT id, status, customer_user_id, customer_name, customer_phone, customer_email, delivery_method,
                 delivery_city, delivery_address, payment_method, customer_comment, items_total, created_at
          FROM orders WHERE id = :order_id'
     );
     $stmt->execute(['order_id' => $orderId]);
 
     return $stmt->fetch();
+}
+
+function getCustomerOrders(int $customerUserId): array
+{
+    $stmt = getDB()->prepare(
+        'SELECT orders.id, orders.created_at, orders.status, orders.items_total,
+                order_items.product_title, order_items.variant_label, order_items.quantity
+         FROM orders
+         LEFT JOIN order_items ON order_items.order_id = orders.id
+         WHERE orders.customer_user_id = :customer_user_id
+         ORDER BY orders.id DESC, order_items.id'
+    );
+    $stmt->execute(['customer_user_id' => $customerUserId]);
+
+    $orders = [];
+    while ($row = $stmt->fetch()) {
+        $id = (int)$row['id'];
+        $orders[$id] ??= [
+            'id' => $id,
+            'created_at' => $row['created_at'],
+            'status' => $row['status'],
+            'items_total' => $row['items_total'],
+            'items' => [],
+        ];
+        if ($row['product_title'] !== null) {
+            $orders[$id]['items'][] = [
+                'product_title' => $row['product_title'],
+                'variant_label' => $row['variant_label'],
+                'quantity' => $row['quantity'],
+            ];
+        }
+    }
+
+    return array_values($orders);
 }
 
 function getOrderItems(int $orderId): array
@@ -126,16 +160,16 @@ function getOrderIdByCheckoutKey(string $checkoutKey): ?int
     return $id === false ? null : (int)$id;
 }
 
-function insertOrder(string $checkoutKey, array $customer, int $total): ?int
+function insertOrder(string $checkoutKey, array $customer, int $total, ?int $customerUserId): ?int
 {
     $pdo = getDB();
     $stmt = $pdo->prepare(
         'INSERT INTO orders (
             checkout_key, customer_name, customer_phone, customer_email, delivery_method, delivery_city,
-            delivery_address, payment_method, customer_comment, items_total
+            delivery_address, payment_method, customer_comment, items_total, customer_user_id
         ) VALUES (
             :checkout_key, :customer_name, :customer_phone, :customer_email, :delivery_method, :delivery_city,
-            :delivery_address, :payment_method, :customer_comment, :items_total
+            :delivery_address, :payment_method, :customer_comment, :items_total, :customer_user_id
         ) ON CONFLICT(checkout_key) DO NOTHING'
     );
     $stmt->execute([
@@ -149,6 +183,7 @@ function insertOrder(string $checkoutKey, array $customer, int $total): ?int
         'payment_method' => $customer['payment_method'],
         'customer_comment' => $customer['customer_comment'],
         'items_total' => $total,
+        'customer_user_id' => $customerUserId,
     ]);
 
     return $stmt->rowCount() === 1 ? (int)$pdo->lastInsertId() : null;

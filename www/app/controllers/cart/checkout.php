@@ -14,8 +14,9 @@ if (!is_string($key) || !preg_match('/\A[0-9a-f]{64}\z/', $key)) {
 
 $comment = is_string($_POST['customer_comment'] ?? null) ? postText('customer_comment') : '';
 $input = checkoutOrderInput(['customer_comment' => $comment] + $_POST);
+$customerUserId = isCustomer() ? currentUserId() : null;
 try {
-    $errors = submitGuestOrder($key, $input);
+    $errors = submitOrder($key, $input, $customerUserId);
 } catch (Throwable $error) {
     app_write_error_log('Checkout', 'Не удалось сохранить заказ.', $error->getFile(), $error->getLine());
     $errors = ['form' => 'Не удалось оформить заказ. Корзина сохранена, попробуйте ещё раз.'];

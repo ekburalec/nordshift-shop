@@ -134,7 +134,7 @@ return function (PDO $pdo): void {
 
 | Таблица | Поля и назначение |
 |---|---|
-| `orders` | `id` — основа номера заказа, `checkout_key` — уникальный ключ оформления, `status` — текущий статус, `customer_name`, `customer_phone`, `customer_email`, `delivery_method`, `delivery_city`, `delivery_address`, `payment_method`, `customer_comment`, `consent_at`, `items_total` — сумма товаров в целых рублях, `created_at`, `updated_at`. Способы получения: `pickup` с пустым адресом и `transport` с заполненным адресом. Способы оплаты: `invoice`, `on-receipt`. |
+| `orders` | `id` — основа номера заказа, `checkout_key` — уникальный ключ оформления, `status` — текущий статус, `customer_user_id` — необязательная ссылка на покупателя, `customer_name`, `customer_phone`, `customer_email`, `delivery_method`, `delivery_city`, `delivery_address`, `payment_method`, `customer_comment`, `consent_at`, `items_total` — сумма товаров в целых рублях, `created_at`, `updated_at`. Способы получения: `pickup` с пустым адресом и `transport` с заполненным адресом. Способы оплаты: `invoice`, `on-receipt`. |
 | `order_items` | `id`, `order_id` (FK), `product_id`, `variant_id` (пустой для товара без варианта), снимки `product_title`, `variant_label`, `unit_price`, `quantity` и `line_total`, состояние резерва `stock_reservation_state`. Идентификаторы товара и варианта сохраняются как часть снимка. |
 | `order_status_history` | `id`, `order_id` (FK), `previous_status`, `new_status`, `admin_user_id` (nullable FK), `admin_email` (снимок автора), `comment`, `created_at`. При создании заказа прежний статус и автор пустые. |
 
@@ -153,6 +153,12 @@ return function (PDO $pdo): void {
 `NULL`. Количество берётся из `order_items.quantity`. Частичный индекс
 `idx_order_items_active_reservations` ускоряет расчёт суммы активных резервов
 по паре `product_id`, `variant_id`.
+
+Миграция `2026_12_26_170000_add_order_customer_user_id.sql` добавляет
+`orders.customer_user_id` со ссылкой на `users.id` и правилом
+`ON DELETE SET NULL`. Для существующих и гостевых заказов поле пустое.
+Частичный индекс `idx_orders_customer_user_id_id` обслуживает выборку
+истории покупателя по убыванию номера заказа.
 
 ### `posts` — референс-сущность
 
@@ -300,6 +306,7 @@ files  1 ── n posts             posts.cover_file_id → files.id      ON DEL
 users  1 ── n files             files.uploaded_by   → users.id      ON DELETE SET NULL
 users  1 ── n password_resets   password_resets.user_id → users.id  ON DELETE CASCADE
 orders 1 ── n order_items      order_items.order_id → orders.id    ON DELETE CASCADE
+users  1 ── n orders           orders.customer_user_id → users.id ON DELETE SET NULL
 orders 1 ── n order_status_history order_status_history.order_id → orders.id ON DELETE CASCADE
 users  1 ── n order_status_history order_status_history.admin_user_id → users.id ON DELETE SET NULL
 ```

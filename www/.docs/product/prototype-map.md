@@ -301,7 +301,9 @@
 
 В Phase 8 для `/account/login` и `/account/register` используется компонент
 [`auth-form`](../../prototypes/ui/general.html#auth-forms), для `/account` —
-внутренняя раскладка витрины. Отдельной страницы-прототипа кабинета нет.
+внутренняя раскладка витрины. Сводки заказов построены на
+[`order-card`](../../prototypes/ui/app-components.html#order-card).
+Отдельной страницы-прототипа кабинета нет.
 
 ## Переиспользуемые компоненты
 

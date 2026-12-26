@@ -8,7 +8,7 @@ if (!verifyCsrfToken($_POST['_csrf'] ?? null)) {
 }
 
 $orderId = requireNumericId($_POST['order_id'] ?? null);
-$order = getGuestCheckoutOrder($orderId);
+$order = getSessionCheckoutOrder($orderId);
 requireFound($order);
 
 try {
