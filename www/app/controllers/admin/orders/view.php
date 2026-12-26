@@ -14,6 +14,7 @@ renderTemplate('admin/pages/orders/view.tpl', [
     'paymentLabels' => orderPaymentLabels(),
     'isTransport' => $order['delivery_method'] === 'transport',
     'statusTransitions' => allowedOrderStatusTransitions($order['status'], $order['delivery_method']),
+    'canReturnStock' => $order['status'] === 'cancelled' && getOrderStockItems($orderId, 'consumed') !== [],
     'statusSuccess' => getFlash('order_status_success_' . $orderId),
     'statusError' => getFlash('order_status_error_' . $orderId),
 ]);

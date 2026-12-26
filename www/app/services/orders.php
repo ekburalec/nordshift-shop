@@ -1,6 +1,7 @@
 <?php
 
 require_once ROOT . 'app/models/orders.php';
+require_once ROOT . 'app/models/products.php';
 require_once ROOT . 'app/validators/OrderValidator.php';
 
 function checkoutConsentPage(): ?array
@@ -145,6 +146,14 @@ function persistOrderStatusChange(int $orderId, string $expectedStatus, string $
             return false;
         }
 
+        if ($newStatus === 'cancelled' && $expectedStatus !== 'shipped') {
+            updateOrderStockState($orderId, 'active', 'released');
+        } elseif ($newStatus === 'shipped' || ($newStatus === 'completed' && $expectedStatus === 'processing')) {
+            $items = getOrderStockItems($orderId, 'active');
+            adjustOrderStock($items, returning: false);
+            updateOrderStockState($orderId, 'active', 'consumed');
+        }
+
         if ($adminId === null) {
             insertGuestOrderCancellation($orderId, $expectedStatus);
         } else {
@@ -158,6 +167,47 @@ function persistOrderStatusChange(int $orderId, string $expectedStatus, string $
             $pdo->rollBack();
         }
         throw $error;
+    }
+}
+
+function returnCancelledOrderStock(int $orderId, int $adminId): ?string
+{
+    $pdo = getDB();
+    $pdo->beginTransaction();
+    try {
+        // Сначала получаем право записи и проверяем статус, затем читаем списанные позиции.
+        if (!updateOrderStatus($orderId, 'cancelled', 'cancelled')) {
+            $pdo->rollBack();
+            return 'Возврат в остаток доступен только для отменённого заказа.';
+        }
+
+        $items = getOrderStockItems($orderId, 'consumed');
+        if ($items === []) {
+            $pdo->rollBack();
+            return 'В этом заказе нет товаров, ожидающих возврата в остаток.';
+        }
+
+        adjustOrderStock($items, returning: true);
+        updateOrderStockState($orderId, 'consumed', 'released');
+        insertOrderStatusChange($orderId, 'cancelled', 'cancelled', $adminId, 'Товары возвращены в остаток.');
+        $pdo->commit();
+
+        return null;
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $error;
+    }
+}
+
+function adjustOrderStock(array $items, bool $returning): void
+{
+    foreach ($items as $item) {
+        $quantity = $returning ? $item['quantity'] : -$item['quantity'];
+        if (!adjustProductStock($item['product_id'], $item['variant_id'], $quantity)) {
+            throw new DomainException('Проверьте наличие товара, варианта и физический остаток в каталоге.');
+        }
     }
 }
 

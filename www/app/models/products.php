@@ -101,6 +101,28 @@ function getProductBySlug(string $slug): array|false
     return $stmt->fetch();
 }
 
+function adjustProductStock(int $productId, ?int $variantId, int $quantity): bool
+{
+    $pdo = getDB();
+    if ($variantId === null) {
+        $stmt = $pdo->prepare(
+            'UPDATE products SET stock = stock + :quantity
+             WHERE id = :product_id AND stock IS NOT NULL AND stock + :quantity >= 0'
+        );
+    } else {
+        $stmt = $pdo->prepare(
+            'UPDATE product_variants SET stock = stock + :quantity
+             WHERE id = :variant_id AND product_id = :product_id AND stock + :quantity >= 0'
+        );
+        $stmt->bindValue(':variant_id', $variantId, PDO::PARAM_INT);
+    }
+    $stmt->bindValue(':product_id', $productId, PDO::PARAM_INT);
+    $stmt->bindValue(':quantity', $quantity, PDO::PARAM_INT);
+    $stmt->execute();
+
+    return $stmt->rowCount() === 1;
+}
+
 function createProduct(array $data): int
 {
     $pdo = getDB();

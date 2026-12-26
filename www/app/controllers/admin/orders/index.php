@@ -27,4 +27,9 @@ if (isPost() && ($segments[3] ?? '') === 'status' && !isset($segments[4])) {
     return;
 }
 
+if (isPost() && ($segments[3] ?? '') === 'return-stock' && !isset($segments[4])) {
+    require ROOT . 'app/controllers/admin/orders/return-stock.php';
+    return;
+}
+
 abort404();

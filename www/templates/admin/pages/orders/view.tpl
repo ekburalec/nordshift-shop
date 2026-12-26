@@ -96,16 +96,20 @@
                                     <?php foreach ($history as $event): ?>
                                         <li>
                                             <strong class="order-timeline__event-title">
-                                                <?php if ($event['previous_status'] !== null): ?>
-                                                    <?= e($statusLabels[$event['previous_status']]) ?> →
+                                                <?php if ($event['previous_status'] === $event['new_status']): ?>
+                                                    <?= e($event['comment']) ?>
+                                                <?php else: ?>
+                                                    <?php if ($event['previous_status'] !== null): ?>
+                                                        <?= e($statusLabels[$event['previous_status']]) ?> →
+                                                    <?php endif; ?>
+                                                    <?= e($statusLabels[$event['new_status']]) ?>
                                                 <?php endif; ?>
-                                                <?= e($statusLabels[$event['new_status']]) ?>
                                             </strong>
                                             <p class="order-timeline__event-date"><?= e(formatOrderDate($event['created_at'])) ?></p>
                                             <?php if ($event['admin_email'] !== ''): ?>
                                                 <p><?= e($event['admin_email']) ?></p>
                                             <?php endif; ?>
-                                            <?php if ($event['comment'] !== ''): ?>
+                                            <?php if ($event['comment'] !== '' && $event['previous_status'] !== $event['new_status']): ?>
                                                 <p class="order-timeline__event-description"><?= e($event['comment']) ?></p>
                                             <?php endif; ?>
                                         </li>
@@ -142,6 +146,12 @@
                                     <textarea class="input" id="status-comment" name="comment" rows="3" maxlength="300"></textarea>
                                 </div>
                                 <button class="btn btn--primary" type="submit">Сохранить статус</button>
+                            </form>
+                        <?php elseif ($canReturnStock): ?>
+                            <form class="admin-order-panel" method="post" action="<?= HOST ?>admin/orders/<?= (int)$order['id'] ?>/return-stock">
+                                <?= csrfField() ?>
+                                <p id="order-return-note">Подтвердите возврат после того, как товары снова поступят на склад.</p>
+                                <button class="btn btn--primary" type="submit" aria-describedby="order-return-note">Вернуть товары в остаток</button>
                             </form>
                         <?php endif; ?>
                     </aside>

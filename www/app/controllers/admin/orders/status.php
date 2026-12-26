@@ -17,6 +17,8 @@ $error = validateOrderStatusInput($expectedStatus, $newStatus, $comment);
 if ($error === null) {
     try {
         $error = changeOrderStatus($order, trim($expectedStatus), trim($newStatus), currentUserId(), $comment);
+    } catch (DomainException $exception) {
+        $error = 'Не удалось списать товар. ' . $exception->getMessage();
     } catch (Throwable $exception) {
         app_write_error_log('Orders', $exception->getMessage(), __FILE__, __LINE__);
         $error = 'Не удалось сохранить статус. Повторите попытку.';

@@ -146,7 +146,10 @@ return function (PDO $pdo): void {
 Миграция `2026_12_26_130000_add_order_item_stock_reservations.sql` добавляет
 `order_items.stock_reservation_state`. Допустимые значения: `NULL`, если
 резерв отсутствует, `active` для активного резерва, `released` после снятия
-и `consumed` после списания. Для существующих строк состояние остаётся
+резерва или подтверждённого возврата и `consumed` после списания.
+Подтверждение возврата записывается в `order_status_history` с прежним
+и новым статусами `cancelled` и комментарием о возврате. Для существующих
+строк состояние остаётся
 `NULL`. Количество берётся из `order_items.quantity`. Частичный индекс
 `idx_order_items_active_reservations` ускоряет расчёт суммы активных резервов
 по паре `product_id`, `variant_id`.

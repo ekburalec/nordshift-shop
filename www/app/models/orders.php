@@ -48,6 +48,26 @@ function getOrderStatusHistory(int $orderId): array
     return $stmt->fetchAll();
 }
 
+function getOrderStockItems(int $orderId, string $state): array
+{
+    $stmt = getDB()->prepare(
+        'SELECT product_id, variant_id, quantity FROM order_items
+         WHERE order_id = :order_id AND stock_reservation_state = :state ORDER BY id'
+    );
+    $stmt->execute(['order_id' => $orderId, 'state' => $state]);
+
+    return $stmt->fetchAll();
+}
+
+function updateOrderStockState(int $orderId, string $fromState, string $toState): void
+{
+    $stmt = getDB()->prepare(
+        'UPDATE order_items SET stock_reservation_state = :to_state
+         WHERE order_id = :order_id AND stock_reservation_state = :from_state'
+    );
+    $stmt->execute(['order_id' => $orderId, 'from_state' => $fromState, 'to_state' => $toState]);
+}
+
 function updateOrderStatus(int $orderId, string $expectedStatus, string $newStatus): bool
 {
     $stmt = getDB()->prepare(
