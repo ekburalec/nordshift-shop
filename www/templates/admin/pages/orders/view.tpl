@@ -118,20 +118,32 @@
                         <h2>Обработка заказа</h2>
                         <p class="order-page__number">№ <?= (int)$order['id'] ?></p>
                         <p><?= e($statusLabels[$order['status']]) ?></p>
-                        <form class="admin-order-panel">
-                            <div class="field">
-                                <label class="field__label" for="order-status">Новый статус</label>
-                                <select class="input" id="order-status" disabled>
-                                    <option><?= e($statusLabels[$order['status']]) ?></option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label class="field__label" for="status-comment">Комментарий к изменению</label>
-                                <textarea class="input" id="status-comment" rows="3" disabled></textarea>
-                            </div>
-                            <button class="btn btn--primary" type="button" disabled>Сохранить статус</button>
-                        </form>
-                        <p class="field__hint">Изменение статуса пока недоступно.</p>
+                        <?php if ($statusError !== null): ?>
+                            <p class="alert alert--error" role="alert"><?= e($statusError) ?></p>
+                        <?php endif; ?>
+                        <?php if ($statusSuccess !== null): ?>
+                            <p class="alert alert--success" role="status"><?= e($statusSuccess) ?></p>
+                        <?php endif; ?>
+                        <?php if ($statusTransitions !== []): ?>
+                            <form class="admin-order-panel" method="post" action="<?= HOST ?>admin/orders/<?= (int)$order['id'] ?>/status">
+                                <?= csrfField() ?>
+                                <input type="hidden" name="expected_status" value="<?= e($order['status']) ?>">
+                                <div class="field">
+                                    <label class="field__label" for="order-status">Новый статус</label>
+                                    <select class="input" id="order-status" name="status" required>
+                                        <option value="">Выберите статус</option>
+                                        <?php foreach ($statusTransitions as $status): ?>
+                                            <option value="<?= e($status) ?>"><?= e($statusLabels[$status]) ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label class="field__label" for="status-comment">Внутренний комментарий (необязательно)</label>
+                                    <textarea class="input" id="status-comment" name="comment" rows="3" maxlength="300"></textarea>
+                                </div>
+                                <button class="btn btn--primary" type="submit">Сохранить статус</button>
+                            </form>
+                        <?php endif; ?>
                     </aside>
                 </div>
             </main>

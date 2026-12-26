@@ -6,12 +6,8 @@ header('Cache-Control: private, no-store');
 require_once ROOT . 'app/models/orders.php';
 require_once ROOT . 'app/helpers/order-display.php';
 
-if (!isGet() || isset($segments[3])) {
-    abort404();
-}
-
 $number = $segments[2] ?? '';
-if ($number === '') {
+if (isGet() && $number === '') {
     require ROOT . 'app/controllers/admin/orders/list.php';
     return;
 }
@@ -21,4 +17,14 @@ if ((string)$orderId !== $number) {
     abort404();
 }
 
-require ROOT . 'app/controllers/admin/orders/view.php';
+if (isGet() && !isset($segments[3])) {
+    require ROOT . 'app/controllers/admin/orders/view.php';
+    return;
+}
+
+if (isPost() && ($segments[3] ?? '') === 'status' && !isset($segments[4])) {
+    require ROOT . 'app/controllers/admin/orders/status.php';
+    return;
+}
+
+abort404();

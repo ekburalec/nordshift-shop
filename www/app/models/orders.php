@@ -48,6 +48,41 @@ function getOrderStatusHistory(int $orderId): array
     return $stmt->fetchAll();
 }
 
+function updateOrderStatus(int $orderId, string $expectedStatus, string $newStatus): bool
+{
+    $stmt = getDB()->prepare(
+        "UPDATE orders SET status = :new_status, updated_at = datetime('now')
+         WHERE id = :order_id AND status = :expected_status"
+    );
+    $stmt->execute([
+        'order_id' => $orderId,
+        'expected_status' => $expectedStatus,
+        'new_status' => $newStatus,
+    ]);
+
+    return $stmt->rowCount() === 1;
+}
+
+function insertOrderStatusChange(int $orderId, string $previousStatus, string $newStatus, int $adminId, string $comment): void
+{
+    $stmt = getDB()->prepare(
+        "INSERT INTO order_status_history (order_id, previous_status, new_status, admin_user_id, admin_email, comment)
+         SELECT :order_id, :previous_status, :new_status, id, email, :comment
+         FROM users WHERE id = :admin_id AND role = 'admin'"
+    );
+    $stmt->execute([
+        'order_id' => $orderId,
+        'previous_status' => $previousStatus,
+        'new_status' => $newStatus,
+        'admin_id' => $adminId,
+        'comment' => $comment,
+    ]);
+
+    if ($stmt->rowCount() !== 1) {
+        throw new RuntimeException('Не найден администратор для записи в историю заказа.');
+    }
+}
+
 function getOrderIdByCheckoutKey(string $checkoutKey): ?int
 {
     $stmt = getDB()->prepare('SELECT id FROM orders WHERE checkout_key = :checkout_key');

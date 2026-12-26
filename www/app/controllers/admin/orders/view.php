@@ -3,6 +3,8 @@
 $order = getOrderById($orderId);
 requireFound($order);
 
+require_once ROOT . 'app/services/orders.php';
+
 renderTemplate('admin/pages/orders/view.tpl', [
     'pageTitle' => 'Заказ № ' . $orderId . ' — ' . APP_NAME,
     'order' => $order,
@@ -11,4 +13,7 @@ renderTemplate('admin/pages/orders/view.tpl', [
     'statusLabels' => orderStatusLabels(),
     'paymentLabels' => orderPaymentLabels(),
     'isTransport' => $order['delivery_method'] === 'transport',
+    'statusTransitions' => allowedOrderStatusTransitions($order['status'], $order['delivery_method']),
+    'statusSuccess' => getFlash('order_status_success_' . $orderId),
+    'statusError' => getFlash('order_status_error_' . $orderId),
 ]);

@@ -13,6 +13,39 @@ function allowedOrderStatusTransitions(string $status, string $deliveryMethod): 
     };
 }
 
+function changeOrderStatus(array $order, string $expectedStatus, string $newStatus, int $adminId, string $comment): ?string
+{
+    $conflict = 'Статус уже изменился. Проверьте текущий статус заказа.';
+    if ($order['status'] !== $expectedStatus) {
+        return $conflict;
+    }
+
+    if (!in_array($newStatus, allowedOrderStatusTransitions($expectedStatus, $order['delivery_method']), true)) {
+        return 'Этот переход недоступен для текущего статуса и способа получения.';
+    }
+
+    $orderId = (int)$order['id'];
+    $pdo = getDB();
+    $pdo->beginTransaction();
+    try {
+        // Первой операцией в транзакции сверяем статус и записываем новый.
+        if (!updateOrderStatus($orderId, $expectedStatus, $newStatus)) {
+            $pdo->rollBack();
+            return $conflict;
+        }
+
+        insertOrderStatusChange($orderId, $expectedStatus, $newStatus, $adminId, $comment);
+        $pdo->commit();
+
+        return null;
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $error;
+    }
+}
+
 /*
 Принимает актуальный снимок корзины из getCartView(). Сессией и проверкой
 того, какую версию видел покупатель, управляет вызывающий код.

@@ -1,5 +1,23 @@
 <?php
 
+function validateOrderStatusInput(mixed $expectedStatus, mixed $newStatus, mixed $comment): ?string
+{
+    if (!is_string($expectedStatus) || trim($expectedStatus) === ''
+        || !is_string($newStatus) || trim($newStatus) === '') {
+        return 'Выберите новый статус заказа.';
+    }
+
+    if (!is_string($comment) || !mb_check_encoding($comment, 'UTF-8')) {
+        return 'Введите текст комментария.';
+    }
+
+    if (mb_strlen($comment) > 300) {
+        return 'Комментарий должен быть не длиннее 300 символов.';
+    }
+
+    return null;
+}
+
 function validateOrderData(array $input): array
 {
     $errors = [];
