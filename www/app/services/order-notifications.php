@@ -42,3 +42,26 @@ function sendOrderConfirmation(int $orderId): void
         );
     }
 }
+
+function sendOrderStatusNotification(int $orderId, string $newStatus): void
+{
+    try {
+        $order = getOrderById($orderId);
+        if ($order === false) {
+            throw new RuntimeException('Заказ не найден.');
+        }
+
+        $statusLabel = orderStatusLabels()[$newStatus];
+        $subject = APP_NAME . ': изменился статус заказа №' . $orderId;
+        $body = 'Новый статус заказа №' . $orderId . ': ' . $statusLabel . '.';
+
+        sendMail($order['customer_email'], $subject, $body);
+    } catch (Throwable $error) {
+        app_write_error_log(
+            'Mail',
+            'Не удалось отправить уведомление о статусе заказа №' . $orderId . ': ' . $error->getMessage(),
+            $error->getFile(),
+            $error->getLine()
+        );
+    }
+}

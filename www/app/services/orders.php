@@ -168,14 +168,16 @@ function persistOrderStatusChange(int $orderId, string $expectedStatus, string $
             insertOrderStatusChange($orderId, $expectedStatus, $newStatus, $adminId, $comment);
         }
         $pdo->commit();
-
-        return true;
     } catch (Throwable $error) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
         throw $error;
     }
+
+    sendOrderStatusNotification($orderId, $newStatus);
+
+    return true;
 }
 
 function returnCancelledOrderStock(int $orderId, int $adminId): ?string
