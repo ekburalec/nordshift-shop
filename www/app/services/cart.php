@@ -1,6 +1,7 @@
 <?php
 
 require_once ROOT . 'app/models/cart_offers.php';
+require_once ROOT . 'app/models/products.php';
 require_once ROOT . 'app/helpers/product-purchase.php';
 require_once ROOT . 'app/services/product-images.php';
 
@@ -53,7 +54,7 @@ function changeCart(int $productId, int $variantId, string $operation): ?string
     return null;
 }
 
-function getCartView(): array
+function getCartView(bool $forCheckout = false): array
 {
     $items = [];
     $total = 0;
@@ -63,11 +64,15 @@ function getCartView(): array
         $productId = $line['product_id'];
         $offer = currentCartOffer($productId, $line['variant_id']);
         $stock = $offer['stock'] ?? null;
+        if ($forCheckout && $offer !== null) {
+            $availability = getProductStockAvailability($productId, $line['variant_id'] ?: null);
+            $stock = $availability === false ? 0 : $availability['available_stock'];
+        }
         $quantity = $line['quantity'];
         $price = $offer['price'] ?? null;
         $error = match (true) {
             $offer === null => 'Товар или выбранный вариант больше недоступен.',
-            $stock === 0 => 'Товар закончился.',
+            $stock === 0 => $forCheckout ? 'Доступно 0 шт.' : 'Товар закончился.',
             $stock !== null && $quantity > $stock => 'Доступно ' . $stock . ' шт. Уменьшите количество.',
             $price !== null && $price > intdiv(PHP_INT_MAX - $total, $quantity) => 'Уменьшите количество для расчёта суммы.',
             default => '',
@@ -82,6 +87,7 @@ function getCartView(): array
             'title' => $offer['title'] ?? $line['title'], 'variant' => $offer['variant'] ?? $line['variant'],
             'slug' => $offer['slug'] ?? null,
             'photo' => $photos[$productId] ?? null, 'price' => $price, 'subtotal' => $subtotal, 'error' => $error,
+            'stock' => $stock,
             'price_changed' => $price !== null && $price !== $line['price'],
             'can_increase' => $error === '' && $quantity < min($stock ?? CART_QUANTITY_LIMIT, CART_QUANTITY_LIMIT),
         ]);

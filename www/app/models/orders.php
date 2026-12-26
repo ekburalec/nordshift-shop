@@ -137,8 +137,10 @@ function insertOrder(string $checkoutKey, array $customer, int $total): ?int
 function insertOrderItems(int $orderId, array $items): void
 {
     $stmt = getDB()->prepare(
-        'INSERT INTO order_items (order_id, product_id, variant_id, product_title, variant_label, unit_price, quantity, line_total)
-         VALUES (:order_id, :product_id, :variant_id, :product_title, :variant_label, :unit_price, :quantity, :line_total)'
+        'INSERT INTO order_items (order_id, product_id, variant_id, product_title, variant_label, unit_price, quantity,
+                                  line_total, stock_reservation_state)
+         VALUES (:order_id, :product_id, :variant_id, :product_title, :variant_label, :unit_price, :quantity,
+                 :line_total, :stock_reservation_state)'
     );
     foreach ($items as $item) {
         $stmt->execute([
@@ -150,6 +152,7 @@ function insertOrderItems(int $orderId, array $items): void
             'unit_price' => $item['price'],
             'quantity' => $item['quantity'],
             'line_total' => $item['subtotal'],
+            'stock_reservation_state' => $item['stock'] === null ? null : 'active',
         ]);
     }
 }

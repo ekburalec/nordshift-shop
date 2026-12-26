@@ -44,12 +44,13 @@ function submitGuestOrder(string $key, array $input): array
     }
 
     $pdo = getDB();
-    $pdo->beginTransaction();
+    // Получаем право записи до чтения остатков. Следующее оформление увидит уже записанный резерв.
+    $pdo->exec('BEGIN IMMEDIATE');
     try {
         // Читаем каталог и условия согласия в той же транзакции, что создаёт заказ.
         $orderId = getOrderIdByCheckoutKey($key);
         if ($orderId === null) {
-            $cart = getCartView();
+            $cart = getCartView(forCheckout: true);
             $consentPage = checkoutConsentPage();
             $errors = validateOrderData($input);
             if ($cart['items'] === [] || $cart['has_unavailable']) {
@@ -68,16 +69,14 @@ function submitGuestOrder(string $key, array $input): array
             }
 
             if ($errors !== []) {
-                $pdo->rollBack();
+                $pdo->exec('ROLLBACK');
                 return $errors;
             }
             $orderId = saveOrder($key, $input, $cart);
         }
-        $pdo->commit();
+        $pdo->exec('COMMIT');
     } catch (Throwable $error) {
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
-        }
+        $pdo->exec('ROLLBACK');
         throw $error;
     }
 
@@ -163,8 +162,8 @@ function persistOrderStatusChange(int $orderId, string $expectedStatus, string $
 }
 
 /*
-Принимает актуальный снимок корзины из getCartView(). Сессией и проверкой
-того, какую версию видел покупатель, управляет вызывающий код.
+Принимает актуальный снимок из getCartView(forCheckout: true).
+Вызывающий код проверяет остатки и сохраняет заказ в одной транзакции записи.
 */
 function saveOrder(string $checkoutKey, array $customer, array $cart): int
 {
@@ -181,31 +180,12 @@ function saveOrder(string $checkoutKey, array $customer, array $cart): int
         $customer['delivery_address'] = '';
     }
 
-    $pdo = getDB();
-    $ownsTransaction = !$pdo->inTransaction();
-    if ($ownsTransaction) {
-        $pdo->beginTransaction();
+    $orderId = insertOrder($checkoutKey, $customer, $cart['total']);
+    if ($orderId === null) {
+        throw new RuntimeException('Заказ с этим ключом уже существует.');
     }
-    try {
-        $orderId = insertOrder($checkoutKey, $customer, $cart['total']);
-        if ($orderId !== null) {
-            insertOrderItems($orderId, $cart['items']);
-            insertInitialOrderStatus($orderId);
-        } else {
-            $orderId = getOrderIdByCheckoutKey($checkoutKey);
-            if ($orderId === null) {
-                throw new RuntimeException('Не удалось найти заказ по ключу оформления.');
-            }
-        }
-        if ($ownsTransaction) {
-            $pdo->commit();
-        }
+    insertOrderItems($orderId, $cart['items']);
+    insertInitialOrderStatus($orderId);
 
-        return $orderId;
-    } catch (Throwable $error) {
-        if ($ownsTransaction && $pdo->inTransaction()) {
-            $pdo->rollBack();
-        }
-        throw $error;
-    }
+    return $orderId;
 }

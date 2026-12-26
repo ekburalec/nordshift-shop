@@ -4,8 +4,8 @@ require_once ROOT . 'app/models/categories.php';
 require_once ROOT . 'app/services/orders.php';
 
 header('Cache-Control: private, no-store');
-$cart = getCartView();
 $checkout = ($_GET['checkout'] ?? null) === '1';
+$cart = getCartView(forCheckout: $checkout);
 $checkoutKey = null;
 $consentPage = $cart['items'] !== [] && !$cart['has_unavailable'] ? checkoutConsentPage() : null;
 $retry = [];
