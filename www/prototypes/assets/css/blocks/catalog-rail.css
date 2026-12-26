@@ -4,7 +4,7 @@
 	--catalog-rail-category-hover-bg: #000;
 	--catalog-rail-category-hover-text: #fff;
 	--catalog-rail-track: #e0e3e6;
-	--catalog-rail-thumb: #98c93c;
+	--catalog-rail-thumb: var(--color-accent);
 }
 
 .dark-mode {

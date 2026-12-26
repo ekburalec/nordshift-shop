@@ -40,10 +40,25 @@
         </nav>
         <div class="home-page__categories">
             <h2 class="storefront-page__section-title home-page__categories-title">Категории товаров</h2>
-            <?php foreach ($categories as $category): ?><a class="category-tile" href="<?= HOST ?>catalog?category=<?= e($category['slug']) ?>"><img src="<?= asset('assets/img/' . $categoryImages[$category['slug']]) ?>" alt="" width="160" height="120" loading="lazy"><span><?= e($category['title']) ?></span></a><?php endforeach; ?>
+            <?php foreach ($categories as $category): ?>
+                <a class="category-tile" href="<?= HOST ?>catalog?category=<?= e($category['slug']) ?>">
+                    <img src="<?= e(asset('assets/img/' . $categoryImages[$category['slug']])) ?>"
+                        alt="" width="480" height="360" loading="lazy" decoding="async">
+                    <span><?= e($category['title']) ?></span>
+                </a>
+            <?php endforeach; ?>
         </div>
     </section>
-    <section class="home-page__promotion"><div><h2 class="home-page__promotion-title">Подготовьте снегоход к сезону</h2><p class="home-page__promotion-description">Запчасти, расходники и аксессуары для обслуживания зимней техники.</p><a class="btn btn--primary" href="<?= HOST ?>catalog?category=spare_parts">Подобрать запчасти</a></div><img class="home-page__promotion-image" src="<?= asset('assets/img/belt.svg') ?>" alt="" width="128" height="96" loading="lazy"></section>
+    <section class="home-page__promotion" aria-labelledby="promotion-title">
+        <div>
+            <h2 class="home-page__promotion-title" id="promotion-title">Подготовьте снегоход к сезону</h2>
+            <p class="home-page__promotion-description">Запчасти, расходники и аксессуары для обслуживания зимней техники.</p>
+            <a class="btn btn--primary" href="<?= HOST ?>catalog?category=spare_parts">Подобрать запчасти</a>
+        </div>
+        <img class="home-page__promotion-image" src="<?= e(asset('assets/img/season-maintenance.webp')) ?>"
+            alt="Механик осматривает привод снегохода в мастерской" width="1200" height="800"
+            loading="lazy" decoding="async">
+    </section>
     <section class="storefront-page__section home-page__benefits" id="benefits" aria-labelledby="benefits-title">
         <h2 class="storefront-page__section-title" id="benefits-title">От выбора до выезда</h2>
         <dl>

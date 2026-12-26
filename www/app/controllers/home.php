@@ -33,5 +33,12 @@ renderTemplate('pages/home.tpl', [
     'testDriveErrors' => $testDriveForm['errors'] ?? [],
     'testDriveKey' => $testDrive === null ? '' : ($testDriveForm['key'] ?? bin2hex(random_bytes(32))),
     'testDriveSuccess' => getFlash('test_drive_success'),
-    'categoryImages' => ['snowmobiles'=>'snowmobile.svg','helmets'=>'helmet.svg','suits'=>'suit.svg','boots'=>'boots.svg','spare_parts'=>'belt.svg','accessories'=>'box.svg'],
+    'categoryImages' => [
+        'snowmobiles' => 'catalog/snowmobile.webp',
+        'helmets' => 'catalog/helmet.webp',
+        'suits' => 'catalog/suit.webp',
+        'boots' => 'catalog/boots.webp',
+        'spare_parts' => 'catalog/belt.webp',
+        'accessories' => 'catalog/cargo-case.webp',
+    ],
 ]);
