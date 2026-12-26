@@ -6,6 +6,7 @@
 
     /admin                    → blog/list.php
     /admin/blog/...           → blog/index.php
+    /admin/orders/...         → orders/index.php
     /admin/pages/...          → pages/index.php
     /admin/files/...          → files/index.php
     /admin/backups/...        → backups/index.php
@@ -32,6 +33,11 @@ if ($adminSection === 'blog') {
 
 if ($adminSection === 'products') {
     require ROOT . 'app/controllers/admin/products/index.php';
+    return;
+}
+
+if ($adminSection === 'orders') {
+    require ROOT . 'app/controllers/admin/orders/index.php';
     return;
 }
 

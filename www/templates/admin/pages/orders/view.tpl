@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <?php include ROOT . 'templates/admin/partials/head.tpl'; ?>
+</head>
+<body>
+    <a class="skip-link" href="#main">К содержимому</a>
+    <div class="admin-shell">
+        <?php include ROOT . 'templates/admin/partials/shop-sidebar.tpl'; ?>
+        <div class="admin-shell__workspace">
+            <main id="main" class="admin-shell__main">
+                <div class="admin-shell__heading">
+                    <div>
+                        <p class="admin-shell__breadcrumb">Магазин / Заказы</p>
+                        <h1>Заказ № <?= (int)$order['id'] ?></h1>
+                    </div>
+                </div>
+                <a class="btn btn--link" href="<?= HOST ?>admin/orders">К списку заказов</a>
+                <div class="order-page">
+                    <div>
+                        <section class="order-page__section">
+                            <h2>Состав заказа</h2>
+                            <div class="table-scroll" tabindex="0" role="region" aria-label="Состав заказа">
+                                <table class="table">
+                                    <caption>Заказ № <?= (int)$order['id'] ?></caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Товар</th>
+                                            <th scope="col">Цена за единицу</th>
+                                            <th scope="col">Количество</th>
+                                            <th scope="col">Сумма</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php foreach ($items as $item): ?>
+                                            <tr>
+                                                <td><?= e($item['product_title']) ?><?= $item['variant_label'] !== '' ? e(' · ' . $item['variant_label']) : '' ?></td>
+                                                <td><?= e(formatPrice((int)$item['unit_price'])) ?></td>
+                                                <td><?= (int)$item['quantity'] ?></td>
+                                                <td><?= e(formatPrice((int)$item['line_total'])) ?></td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <dl class="order-page__facts">
+                                <div>
+                                    <dt>Товары</dt>
+                                    <dd><?= e(formatPrice((int)$order['items_total'])) ?></dd>
+                                </div>
+                                <?php if ($isTransport): ?>
+                                    <div>
+                                        <dt>Стоимость доставки</dt>
+                                        <dd>По согласованию</dd>
+                                    </div>
+                                <?php endif; ?>
+                            </dl>
+                        </section>
+                        <section class="order-page__section">
+                            <h2>Покупатель и получение</h2>
+                            <dl class="order-page__facts">
+                                <div>
+                                    <dt>Покупатель</dt>
+                                    <dd><?= e($order['customer_name']) ?></dd>
+                                </div>
+                                <div>
+                                    <dt>Контакты</dt>
+                                    <dd><?= e($order['customer_phone']) ?><br><?= e($order['customer_email']) ?></dd>
+                                </div>
+                                <div>
+                                    <dt>Получение</dt>
+                                    <dd><?= $isTransport ? e('Транспортная компания · ' . $order['delivery_city']) : 'Самовывоз' ?></dd>
+                                </div>
+                                <?php if ($isTransport): ?>
+                                    <div>
+                                        <dt>Адрес</dt>
+                                        <dd><?= e($order['delivery_address']) ?></dd>
+                                    </div>
+                                <?php endif; ?>
+                                <div>
+                                    <dt>Оплата</dt>
+                                    <dd><?= e($paymentLabels[$order['payment_method']]) ?></dd>
+                                </div>
+                                <?php if ($order['customer_comment'] !== ''): ?>
+                                    <div>
+                                        <dt>Комментарий покупателя</dt>
+                                        <dd><?= e($order['customer_comment']) ?></dd>
+                                    </div>
+                                <?php endif; ?>
+                            </dl>
+                        </section>
+                        <section class="order-page__section">
+                            <h2>История статусов</h2>
+                            <div class="order-timeline">
+                                <ol class="order-timeline__list order-page__timeline">
+                                    <?php foreach ($history as $event): ?>
+                                        <li>
+                                            <strong class="order-timeline__event-title">
+                                                <?php if ($event['previous_status'] !== null): ?>
+                                                    <?= e($statusLabels[$event['previous_status']]) ?> →
+                                                <?php endif; ?>
+                                                <?= e($statusLabels[$event['new_status']]) ?>
+                                            </strong>
+                                            <p class="order-timeline__event-date"><?= e(formatOrderDate($event['created_at'])) ?></p>
+                                            <?php if ($event['admin_email'] !== ''): ?>
+                                                <p><?= e($event['admin_email']) ?></p>
+                                            <?php endif; ?>
+                                            <?php if ($event['comment'] !== ''): ?>
+                                                <p class="order-timeline__event-description"><?= e($event['comment']) ?></p>
+                                            <?php endif; ?>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ol>
+                            </div>
+                        </section>
+                    </div>
+                    <aside class="order-page__status">
+                        <h2>Обработка заказа</h2>
+                        <p class="order-page__number">№ <?= (int)$order['id'] ?></p>
+                        <p><?= e($statusLabels[$order['status']]) ?></p>
+                        <form class="admin-order-panel">
+                            <div class="field">
+                                <label class="field__label" for="order-status">Новый статус</label>
+                                <select class="input" id="order-status" disabled>
+                                    <option><?= e($statusLabels[$order['status']]) ?></option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="status-comment">Комментарий к изменению</label>
+                                <textarea class="input" id="status-comment" rows="3" disabled></textarea>
+                            </div>
+                            <button class="btn btn--primary" type="button" disabled>Сохранить статус</button>
+                        </form>
+                        <p class="field__hint">Изменение статуса пока недоступно.</p>
+                    </aside>
+                </div>
+            </main>
+            <?php include ROOT . 'templates/admin/partials/shop-footer.tpl'; ?>
+        </div>
+    </div>
+</body>
+</html>

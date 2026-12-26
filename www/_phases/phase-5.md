@@ -1,6 +1,6 @@
 # Phase 5 — Оформление и обработка заказов
 
-Статус — в работе. Задача 1 «Данные заказов» реализована и проверена на отдельной SQLite-базе.
+Статус — в работе. Задачи 1 «Данные заказов» и 2 «Просмотр заказов в админке» реализованы и проверены на отдельной SQLite-базе. Для задачи 2 проверены доступ, список и карточка в Playwright, включая поиск и фильтрацию без JavaScript, ширину 320 px и обе темы.
 
 ## Цель
 
@@ -71,7 +71,7 @@
 Новые и затрагиваемые файлы по задачам:
 
 - [x] Данные — миграция `database/migrations/2026_12_26_120000_create_orders.sql`, `app/models/orders.php`, `app/services/orders.php`, `app/validators/OrderValidator.php`, `.docs/app/database-schema.md`, `database/schema.sql`.
-- [ ] Просмотр — `app/controllers/admin/index.php`, `app/controllers/admin/orders/index.php`, `list.php`, `view.php`, `templates/admin/pages/orders/list.tpl`, `view.tpl`, `templates/admin/partials/shop-sidebar.tpl`, `assets/css/main.css`.
+- [x] Просмотр — `app/controllers/admin/index.php`, `app/controllers/admin/orders/index.php`, `list.php`, `view.php`, `app/models/orders.php`, `app/helpers/order-display.php`, `templates/admin/pages/orders/list.tpl`, `view.tpl`, `templates/admin/partials/shop-sidebar.tpl`, `assets/css/main.css`, `assets/css/sections/order-page.css`.
 - [ ] Обработка — `app/controllers/admin/orders/status.php`, диспетчер и шаблон карточки заказа, модель, сервис и валидатор заказов из первой задачи.
 - [ ] Оформление — `app/controllers/cart/index.php`, `view.php`, `checkout.php`, `confirmation.php`, `app/services/cart.php`, модель, сервис и валидатор заказов, `templates/pages/cart.tpl`, `templates/components/checkout-form.tpl`, `templates/pages/cart-confirmation.tpl`, `templates/components/cart-drawer-content.tpl`, `templates/partials/header.tpl`. Для переключения полей адреса — `assets/js/modules/checkout-form.js` и `assets/js/main.js`.
 - [ ] Документация — `.docs/product/logic/orders.md`, `.docs/product/logic/cart.md`, `CLAUDE.md`, `.docs/product/features.md`. При изменении CSS актуализировать `.docs/design/system/design-system.md`.
@@ -94,7 +94,7 @@
 - [ ] Гость оформляет из боковой и полной корзины заказ с двумя вариантами одного товара, получает номер и видит пустую корзину. Повтор отправки и обновление подтверждения не создают второй заказ.
 - [ ] Проверены самовывоз и транспортная компания, оба способа оплаты, ошибки контактов и адреса, отсутствие согласия. После ошибки форма показывает введённые данные. Стоимость доставки по согласованию отображается отдельно.
 - [ ] Изменившиеся цена или состав требуют повторного подтверждения. Недоступный вариант, недостаточный остаток и пустая корзина блокируют оформление. При сбое записи целиком откатывается заказ и сохраняется корзина.
-- [ ] Администратор находит заказ по номеру и статусу, видит обе позиции, контакты, выбранные способы получения и оплаты. Изменение цены товара в каталоге не меняет цену в заказе.
+- [x] Администратор находит заказ по номеру и статусу, видит обе позиции, контакты, выбранные способы получения и оплаты. Изменение цены товара в каталоге не меняет цену в заказе.
 - [ ] Администратор переводит заказ из «Новый» в «В обработке», сохраняет комментарий и выполняет допустимые переходы до завершения. История и итоговый статус видны после перезагрузки. Проверены отмена, отказ для недопустимого перехода и сохранение из устаревшей формы.
 - [ ] Гость не получает доступ к списку, карточке или смене статуса. Другая гостевая сессия не видит подтверждение. POST без CSRF-токена отклоняется.
 - [ ] Сквозной сценарий пройден в Playwright на отдельной SQLite-базе, включая оформление без JavaScript, ширину 320 px и десктоп в обеих темах. Поведение и разметка сверены с прототипами.

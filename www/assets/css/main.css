@@ -122,6 +122,7 @@
 @import "./sections/home-page.css";
 @import "./sections/catalog-page.css";
 @import "./sections/product-page.css";
+@import "./sections/order-page.css";
 
 /* utils */
 @import "./utils/meta.css";

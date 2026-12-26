@@ -41,6 +41,8 @@
 
 .order-page__facts dd {
 	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+	white-space: pre-line;
 }
 
 .order-page__status {
@@ -71,4 +73,5 @@
 	display: grid;
 	gap: var(--space-4);
 	padding-left: var(--space-6);
+	overflow-wrap: anywhere;
 }

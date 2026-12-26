@@ -1,5 +1,53 @@
 <?php
 
+function getOrders(?string $number, string $status): array
+{
+    $stmt = getDB()->prepare(
+        'SELECT id, created_at, customer_name, payment_method, status, items_total
+         FROM orders
+         WHERE (:number IS NULL OR id = :number)
+           AND (:status = \'\' OR status = :status)
+         ORDER BY id DESC'
+    );
+    $stmt->execute(['number' => $number, 'status' => $status]);
+
+    return $stmt->fetchAll();
+}
+
+function getOrderById(int $orderId): array|false
+{
+    $stmt = getDB()->prepare(
+        'SELECT id, status, customer_name, customer_phone, customer_email, delivery_method,
+                delivery_city, delivery_address, payment_method, customer_comment, items_total, created_at
+         FROM orders WHERE id = :order_id'
+    );
+    $stmt->execute(['order_id' => $orderId]);
+
+    return $stmt->fetch();
+}
+
+function getOrderItems(int $orderId): array
+{
+    $stmt = getDB()->prepare(
+        'SELECT product_title, variant_label, unit_price, quantity, line_total
+         FROM order_items WHERE order_id = :order_id ORDER BY id'
+    );
+    $stmt->execute(['order_id' => $orderId]);
+
+    return $stmt->fetchAll();
+}
+
+function getOrderStatusHistory(int $orderId): array
+{
+    $stmt = getDB()->prepare(
+        'SELECT previous_status, new_status, admin_email, comment, created_at
+         FROM order_status_history WHERE order_id = :order_id ORDER BY id'
+    );
+    $stmt->execute(['order_id' => $orderId]);
+
+    return $stmt->fetchAll();
+}
+
 function getOrderIdByCheckoutKey(string $checkoutKey): ?int
 {
     $stmt = getDB()->prepare('SELECT id FROM orders WHERE checkout_key = :checkout_key');
