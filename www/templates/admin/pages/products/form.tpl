@@ -46,7 +46,7 @@ $action = HOST . 'admin/products/' . ($product ? (int)$product['id'] . '/edit' :
                 <div class="field"><label class="field__label" for="description">Описание</label><textarea class="input" id="description" name="description" rows="5" maxlength="20000"><?= e($input['description']) ?></textarea></div>
             </fieldset>
             <?php include ROOT . 'templates/admin/components/product-variants.tpl'; ?>
-            <fieldset><legend>Фотографии товара</legend>
+            <fieldset><legend>Изображения и видео</legend>
                 <?php foreach ($photos as $photo): ?>
                     <div class="image-field__current">
                         <?php $image = $photo['image']; $imageAlt = 'Фото товара'; $imageClass = 'admin-editor__preview'; $imageSizes = '240px'; include ROOT . 'templates/components/responsive-image.tpl'; ?>
@@ -54,6 +54,14 @@ $action = HOST . 'admin/products/' . ($product ? (int)$product['id'] . '/edit' :
                     </div>
                 <?php endforeach; ?>
                 <div class="field"><label class="field__label" for="photos">Добавить фотографии</label><input class="input" type="file" id="photos" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple data-product-photos><p class="field__hint">JPG, PNG, WebP от 400×300 px. До <?= e(formatFileSize(IMAGE_MAX_UPLOAD_BYTES)) ?> на файл. Первая фотография используется как обложка.</p><div data-product-preview></div></div>
+                <div class="field">
+                    <label class="field__label" for="video_url">Ссылка на видео</label>
+                    <input class="input" id="video_url" name="video_url" type="url" maxlength="2048"
+                           value="<?= e($input['video_url']) ?>"<?= isset($errors['video_url']) ? ' aria-invalid="true" aria-describedby="video-url-error"' : '' ?>>
+                    <?php if (isset($errors['video_url'])): ?>
+                        <p class="field__error" id="video-url-error" role="alert"><?= e($errors['video_url']) ?></p>
+                    <?php endif; ?>
+                </div>
             </fieldset>
             <fieldset><legend>Характеристики</legend>
                 <p class="field__hint" data-product-fields-hint <?= $activeSection !== '' ? 'hidden' : '' ?>>Выберите категорию, чтобы заполнить характеристики.</p>

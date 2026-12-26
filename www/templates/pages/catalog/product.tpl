@@ -10,7 +10,7 @@ $pageDescription = truncateText($product['description'], 160);
 <main id="main" class="storefront-page storefront-page--inner">
     <nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки"><a href="<?= HOST ?>">Главная</a><span aria-hidden="true">/</span><a href="<?= HOST ?>catalog">Каталог</a><span aria-hidden="true">/</span><?php foreach ($categoryPath as $node): ?><a href="<?= HOST ?>catalog?category=<?= e($node['slug']) ?>"><?= e($node['title']) ?></a><span aria-hidden="true">/</span><?php endforeach; ?><span aria-current="page"><?= e($product['title']) ?></span></nav>
     <div class="product-page">
-        <section class="product-gallery" aria-label="Фотографии товара" data-product-gallery>
+        <section class="product-gallery" aria-label="Фото и видео товара" data-product-gallery>
             <?php if ($photos !== []): ?>
                 <button class="product-page__zoom" type="button" data-modal="gallery-dialog" aria-label="Увеличить изображение товара">
                     <?php $image = $photos[0]['image']; $imageAlt = $product['title']; $imageClass = 'product-gallery__image'; $imageSizes = '(min-width: 900px) 55vw, 100vw'; $imagePriority = true; include ROOT . 'templates/components/responsive-image.tpl'; ?>
@@ -21,6 +21,13 @@ $pageDescription = truncateText($product['description'], 160);
                     </button>
                 <?php endforeach; ?></div><?php endif; ?>
             <?php else: ?><div class="media-placeholder product-gallery__empty"><span>Фото пока нет</span></div><?php endif; ?>
+            <?php if ($product['video_url'] !== ''): ?>
+                <div>
+                    <a class="btn btn--secondary" href="<?= e($product['video_url']) ?>" target="_blank" rel="noopener noreferrer">
+                        Видеообзор <span class="visually-hidden">(откроется в новой вкладке)</span>
+                    </a>
+                </div>
+            <?php endif; ?>
         </section>
         <section class="product-page__purchase product-purchase-panel" aria-label="Информация о товаре">
             <?php if ($brandCatalogUrl !== null): ?>

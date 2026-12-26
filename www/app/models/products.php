@@ -136,10 +136,12 @@ function createProduct(array $data): int
 {
     $pdo = getDB();
     $stmt = $pdo->prepare(
-        'INSERT INTO products (category_id, brand_id, title, slug, price, description, specifications, status, collections, stock, size_chart)
-         VALUES (:category_id, :brand_id, :title, :slug, :price, :description, :specifications, :status, :collections, :stock, :size_chart)'
+        'INSERT INTO products (category_id, brand_id, title, slug, price, description, specifications, status, collections,
+                               stock, size_chart, video_url)
+         VALUES (:category_id, :brand_id, :title, :slug, :price, :description, :specifications, :status, :collections,
+                 :stock, :size_chart, :video_url)'
     );
-    $stmt->execute($data + ['collections' => '[]', 'stock' => null, 'size_chart' => '']);
+    $stmt->execute($data + ['collections' => '[]', 'stock' => null, 'size_chart' => '', 'video_url' => '']);
     return (int)$pdo->lastInsertId();
 }
 
@@ -149,7 +151,26 @@ function updateProduct(int $id, array $data): void
         'UPDATE products SET category_id = :category_id, brand_id = :brand_id, title = :title,
          slug = :slug, price = :price, description = :description, specifications = :specifications,
          status = :status, collections = COALESCE(:collections, collections), stock = :stock,
-         size_chart = :size_chart, updated_at = datetime(\'now\') WHERE id = :id'
+         size_chart = :size_chart, video_url = COALESCE(:video_url, video_url),
+         updated_at = datetime(\'now\') WHERE id = :id'
     );
-    $stmt->execute($data + ['id' => $id, 'collections' => null, 'stock' => null, 'size_chart' => '']);
+    $stmt->execute($data + ['id' => $id, 'collections' => null, 'stock' => null, 'size_chart' => '', 'video_url' => null]);
+    if ($stmt->rowCount() === 0) {
+        throw new DomainException('Товар уже удалён.');
+    }
+}
+
+function deleteProduct(int $id): bool
+{
+    $stmt = getDB()->prepare(
+        "DELETE FROM products WHERE id = :id AND NOT EXISTS (
+             SELECT 1 FROM order_items AS item JOIN orders AS shop_order ON shop_order.id = item.order_id
+             WHERE item.product_id = products.id
+               AND (item.stock_reservation_state = 'active'
+                    OR (item.stock_reservation_state = 'consumed' AND shop_order.status <> 'completed'))
+         )"
+    );
+    $stmt->execute(['id' => $id]);
+
+    return $stmt->rowCount() === 1;
 }

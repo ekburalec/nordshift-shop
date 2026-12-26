@@ -8,7 +8,7 @@ require_once ROOT . 'app/helpers/product-purchase.php';
 function productFormInput(): array
 {
     $input = [];
-    foreach (['title', 'slug', 'price', 'stock', 'status', 'description'] as $key) {
+    foreach (['title', 'slug', 'price', 'stock', 'status', 'description', 'video_url'] as $key) {
         $value = $_POST[$key] ?? '';
         $input[$key] = is_string($value) ? trim($value) : '';
     }
@@ -84,7 +84,7 @@ function renderProductForm(?array $product): void
     $input = $product === null ? [
         'title' => '', 'slug' => '', 'price' => '', 'description' => '', 'status' => 'draft',
         'category_id' => 0, 'brand_id' => 0, 'specifications' => [], 'collections' => [],
-        'variants' => [], 'stock' => '', 'size_chart' => '',
+        'variants' => [], 'stock' => '', 'size_chart' => '', 'video_url' => '',
     ] : $product;
     if ($product !== null) {
         $input['specifications'] = json_decode($product['specifications'], true) ?: [];

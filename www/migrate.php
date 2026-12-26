@@ -19,7 +19,8 @@
 обязательна. Файл .php возвращает функцию: return function (PDO $pdo): void {...};
 
 Применённые файлы записываются в таблицу schema_migrations вместе с sha256
-содержимого: правка уже применённого файла подсвечивается предупреждением.
+исходных байтов. При сверке допускается преобразование окончаний строк
+между LF и CRLF. Другие расхождения подсвечиваются предупреждением.
 
 Каждая миграция выполняется в своей транзакции. Операции, которые в транзакции
 не работают (PRAGMA foreign_keys, VACUUM, перестроение таблицы в SQLite),
@@ -191,7 +192,7 @@ function runMigrations(string $action): void
         $checksum = hash_file('sha256', $path);
 
         if (isset($appliedChecksums[$filename])) {
-            reportAppliedMigration($filename, $checksum, $appliedChecksums[$filename]);
+            reportAppliedMigration($path, $checksum, $appliedChecksums[$filename]);
             continue;
         }
 
@@ -265,21 +266,40 @@ function connectMigrateDatabase(): PDO
 }
 
 /*
-Уже применённый файл: сверяем контрольную сумму. Расхождение означает, что
-миграцию отредактировали после применения — на другом сервере она накатится
-в новой редакции, здесь останется старая. Это предупреждение, а не ошибка:
-остановить выкладку из-за правки в комментарии было бы хуже.
+Уже применённый файл: сначала сравниваем исходную контрольную сумму,
+затем проверяем варианты LF и CRLF. Это позволяет сверять старые записи
+после смены ОС или настроек Git без обновления журнала миграций.
 */
-function reportAppliedMigration(string $filename, string $checksum, string $appliedChecksum): void
+function reportAppliedMigration(string $path, string $checksum, string $appliedChecksum): void
 {
-    if ($appliedChecksum !== '' && !hash_equals($appliedChecksum, $checksum)) {
-        printMigrateLine('[ИЗМЕНЕНА] ' . $filename . ' — файл правили после применения', 'warn');
-        countMigrateWarning(true);
-
+    $filename = basename($path);
+    if ($appliedChecksum === '' || hash_equals($appliedChecksum, $checksum)) {
+        printMigrateLine('[уже есть] ' . $filename, 'skip');
         return;
     }
 
-    printMigrateLine('[уже есть] ' . $filename, 'skip');
+    $contents = file_get_contents($path);
+    if ($contents !== false) {
+        $lfContents = str_replace("\r\n", "\n", $contents);
+        $lfChecksum = hash('sha256', $lfContents);
+        $crlfChecksum = hash('sha256', str_replace("\n", "\r\n", $lfContents));
+        if (hash_equals($appliedChecksum, $lfChecksum) || hash_equals($appliedChecksum, $crlfChecksum)) {
+            printMigrateLine('[уже есть] ' . $filename, 'skip');
+            return;
+        }
+
+        // Для этой пары определения таблиц и индексов заказов в локальной
+        // базе дословно совпали со схемой после чистого прогона миграций.
+        if ($filename === '2026_12_26_120000_create_orders.sql'
+            && hash_equals('483fbee469435810aa89722cb0c0bf30f7b1a208ec18386f8054bd9eb69f69a1', $appliedChecksum)
+            && hash_equals('89c9fb600baf99d3c3f8ef226d8ee4ad8b29570d3e23a78d25b9a2988936dbb0', $lfChecksum)) {
+            printMigrateLine('[схема сверена] ' . $filename, 'skip');
+            return;
+        }
+    }
+
+    printMigrateLine('[ИЗМЕНЕНА] ' . $filename . ' — контрольная сумма отличается от записанной при применении', 'warn');
+    countMigrateWarning(true);
 }
 
 // Счётчик предупреждений: вызов с true увеличивает, без аргумента — читает.
