@@ -4,6 +4,7 @@ require_once ROOT . 'app/helpers/catalog-collections.php';
 require_once ROOT . 'app/validators/ProductVariantValidator.php';
 require_once ROOT . 'app/models/product_variants.php';
 require_once ROOT . 'app/helpers/product-purchase.php';
+require_once ROOT . 'app/validators/UsedSnowmobileReportValidator.php';
 
 function productFormInput(): array
 {
@@ -39,6 +40,15 @@ function productFormInput(): array
             $input['specifications'][$field] = is_string($value) ? trim($value) : null;
         }
     }
+    $input['used_report'] = null;
+    $input['remove_defect_photos'] = [];
+    if (isUsedSnowmobile($category['slug'] ?? '', $input['specifications'])
+        && ($_POST['used_report_present'] ?? null) === '1') {
+        $input['used_report'] = usedSnowmobileReportInput();
+        $removed = is_array($_POST['remove_defect_photos'] ?? null) ? $_POST['remove_defect_photos'] : [];
+        $input['remove_defect_photos'] = array_values(array_filter($removed,
+            static fn($id): bool => is_string($id) && ctype_digit($id)));
+    }
     return $input;
 }
 
@@ -72,6 +82,9 @@ function productDataForSave(array $input, int $excludeId = 0): array
 function productFormErrors(array $input, int $id = 0): array
 {
     $errors = validateProductData($input, getCategoryTree(), getBrands()) + validateProductPurchaseData($input);
+    if ($input['used_report'] !== null) {
+        $errors += validateUsedSnowmobileReport($input['used_report']);
+    }
     if ($input['slug'] !== '' && ($existing = getProductBySlug($input['slug'])) && (int)$existing['id'] !== $id) {
         $errors['slug'] = 'Этот адрес уже используется.';
     }
@@ -102,8 +115,9 @@ function renderProductForm(?array $product): void
     $input = $feedback['input'] ?? $input;
     $categories = getCategoryTree();
     $activeCategory = array_column($categories, null, 'id')[$input['category_id']] ?? null;
+    $activeSection = $activeCategory['root_slug'] ?? '';
     renderTemplate('admin/pages/products/form.tpl', [
-        'product' => $product, 'input' => $input, 'activeSection' => $activeCategory['root_slug'] ?? '',
+        'product' => $product, 'input' => $input, 'activeSection' => $activeSection,
         'inventory' => $inventory, 'variantInventory' => $variantInventory,
         'errors' => $feedback['errors'] ?? [], 'categories' => $categories, 'brands' => getBrands(),
         'specificationFields' => productSpecificationFields(),
@@ -111,6 +125,9 @@ function renderProductForm(?array $product): void
         'numericEquipmentFields' => equipmentNumericSpecifications(),
         'collections' => getManualSnowmobileCollections(),
         'photos' => $product ? getProductPhotoVariants((int)$product['id'], 'card') : [],
+        'showUsedReport' => isUsedSnowmobile($activeSection, $input['specifications']),
+        'usedReport' => $input['used_report'] ?? ($product ? getUsedSnowmobileReport((int)$product['id']) : []),
+        'defectPhotos' => $product ? getDefectPhotoVariants((int)$product['id'], 'card') : [],
     ]);
 }
 

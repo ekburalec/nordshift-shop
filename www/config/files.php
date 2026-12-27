@@ -42,4 +42,12 @@ define('FILE_REFERENCES', [
         'edit' => 'admin/products/{id}/edit',
         'edit_id' => 'product_id',
     ],
+    [
+        'table' => 'used_snowmobile_defect_images',
+        'column' => 'file_id',
+        'label' => 'Фотография дефекта снегохода',
+        'title' => 'product_id',
+        'edit' => 'admin/products/{id}/edit',
+        'edit_id' => 'product_id',
+    ],
 ]);

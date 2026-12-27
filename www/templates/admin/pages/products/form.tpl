@@ -92,7 +92,7 @@ $action = HOST . 'admin/products/' . ($product ? (int)$product['id'] . '/edit' :
                                     <textarea class="input" id="<?= e($fieldId) ?>" name="<?= e($name) ?>" rows="4" maxlength="<?= PART_COMPATIBILITY_MAX_LENGTH ?>" aria-describedby="<?= e($fieldId) ?>-hint<?= $fieldError ? ' ' . e($fieldId) . '-error' : '' ?>"<?= $fieldError ? ' aria-invalid="true"' : '' ?> <?= $active ? '' : 'disabled' ?>><?= e($value) ?></textarea>
                                     <p class="field__hint" id="<?= e($fieldId) ?>-hint">По одной записи на строку в формате «Марка | Модель | Год». Например, Polaris | 650 Switchback | 2024.</p>
                                 <?php elseif ($options !== null): ?>
-                                    <select class="input" id="<?= e($fieldId) ?>" name="<?= e($name) ?>" <?= $field === 'Классификация' ? 'data-product-classification' : '' ?> <?= $active ? '' : 'disabled' ?>>
+                                    <select class="input" id="<?= e($fieldId) ?>" name="<?= e($name) ?>" <?= $field === 'Классификация' ? 'data-product-classification' : '' ?> <?= $field === 'Состояние' && $slug === 'snowmobiles' ? 'data-snowmobile-condition' : '' ?> <?= $active ? '' : 'disabled' ?>>
                                         <option value="">Не указано</option>
                                         <?php if ($value !== '' && !in_array($value, $options, true)): ?>
                                             <option value="<?= e($value) ?>" selected><?= e($value) ?> (уточните)</option>
@@ -114,6 +114,7 @@ $action = HOST . 'admin/products/' . ($product ? (int)$product['id'] . '/edit' :
                     </div>
                 <?php endforeach; ?>
             </fieldset>
+            <?php include ROOT . 'templates/admin/components/used-snowmobile-report.tpl'; ?>
             <fieldset data-product-fields="snowmobiles" <?= $activeSection === 'snowmobiles' ? '' : 'hidden' ?>>
                 <legend>Подборки каталога</legend>
                 <p class="field__hint">Отметьте, подходит ли товар для охоты или рыбалки. Подборки по характеристикам, например «Двухместные», формируются автоматически.</p>

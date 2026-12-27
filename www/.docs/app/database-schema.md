@@ -133,6 +133,15 @@ return function (PDO $pdo): void {
 `Размер | Мерки`). Старые товары получают прежнюю цену, пустую таблицу
 размеров и неучитываемый остаток. Корзина хранится в PHP-сессии.
 
+### `used_snowmobile_reports`, `used_snowmobile_defect_images` — отчёт о снегоходе с пробегом
+
+Таблицы добавлены миграцией `2026_12_27_200000_create_used_snowmobile_reports.sql`.
+
+| Таблица | Поля и назначение |
+|---|---|
+| `used_snowmobile_reports` | `product_id` — первичный ключ и ссылка на `products.id` с каскадным удалением. `condition_description`, `defects_status`, `defects`, `documents`, `inspection_status`, `inspection_date` (ГГГГ-ММ-ДД), `inspection_results` (JSON-объект результатов по четырём узлам) и `inspection_notes`. Пустые значения означают отсутствие внесённых сведений. |
+| `used_snowmobile_defect_images` | `id`, `product_id` — ссылка на отчёт с каскадным удалением, `file_id` — индексированная ссылка на `files.id` с `ON DELETE SET NULL`. Пара отчёт/файл уникальна. |
+
 ### `product_reviews` — отзывы о товарах
 
 Одна запись на пару `product_id` и `customer_id`. При удалении товара

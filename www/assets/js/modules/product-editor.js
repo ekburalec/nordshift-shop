@@ -6,6 +6,14 @@ export function initProductEditor() {
     const groups = form.querySelectorAll('[data-product-fields]');
     const hint = form.querySelector('[data-product-fields-hint]');
     const classification = form.querySelector('[data-product-classification]');
+    const condition = form.querySelector('[data-snowmobile-condition]');
+    const report = form.querySelector('[data-used-report]');
+    const updateReport = () => {
+        if (!report || !condition) return;
+        const active = category.selectedOptions[0]?.dataset.slug === 'snowmobiles' && condition.value === 'С пробегом';
+        report.hidden = !active;
+        report.disabled = !active;
+    };
     const update = (applyDefault = false) => {
         const option = category.selectedOptions[0];
         const slug = option?.dataset.slug;
@@ -19,8 +27,10 @@ export function initProductEditor() {
             group.hidden = !active;
             group.querySelectorAll('input, select, textarea').forEach(control => { control.disabled = !active; });
         });
+        updateReport();
     };
     category.addEventListener('change', () => update(true));
+    condition?.addEventListener('change', updateReport);
     update(!category.selectedOptions[0]?.defaultSelected);
 
     const photos = document.querySelector('[data-product-photos]');

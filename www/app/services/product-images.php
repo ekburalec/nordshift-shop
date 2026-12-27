@@ -2,6 +2,7 @@
 
 require_once ROOT . 'app/models/product_images.php';
 require_once ROOT . 'app/models/product_variants.php';
+require_once ROOT . 'app/models/used_snowmobile_reports.php';
 require_once ROOT . 'app/services/images.php';
 require_once ROOT . 'app/validators/ImageValidator.php';
 require_once ROOT . 'app/helpers/product-purchase.php';
@@ -25,33 +26,50 @@ function productImageUploads(array $files): array
     return $uploads;
 }
 
-function validateProductImages(array $uploads): array
+function validateProductImages(array $uploads, string $field = 'photos'): array
 {
     if (count($uploads) > 10) {
-        return ['photos' => 'Выберите до 10 фотографий за одну загрузку.'];
+        return [$field => 'Выберите до 10 фотографий за одну загрузку.'];
     }
     foreach ($uploads as $upload) {
         $errors = validateImageUpload($upload, 'product_photo');
         if ($errors !== []) {
-            return ['photos' => $errors['file']];
+            return [$field => $errors['file']];
         }
     }
     return [];
 }
 
-function saveProductWithImages(array $data, array $uploads, array $removed, int $productId = 0): int
+function productDefectUploads(?array $report): array
+{
+    return $report === null ? [] : productImageUploads($_FILES['defect_photos'] ?? []);
+}
+
+function validateDefectPhotoUploads(array $uploads, ?array $report): array
+{
+    if ($uploads !== [] && $report['defects_status'] !== 'found') {
+        return ['defect_photos' => 'Чтобы добавить фотографии дефектов, выберите «Обнаружены дефекты» и опишите их.'];
+    }
+    return validateProductImages($uploads, 'defect_photos');
+}
+
+function saveProductWithImages(array $data, array $uploads, array $removed, int $productId = 0, array $defectUploads = []): int
 {
     $variants = $data['variants'] ?? null;
-    unset($data['variants']);
-    $newFiles = [];
+    $report = $data['used_report'] ?? null;
+    $removedDefectPhotos = $data['remove_defect_photos'] ?? [];
+    unset($data['variants'], $data['used_report'], $data['remove_defect_photos']);
+    $newFiles = ['product' => [], 'defect' => []];
     $pdo = getDB();
     try {
-        foreach ($uploads as $upload) {
-            $fileId = storeUploadedImage($upload, 'product_photo', currentUserId());
-            if ($fileId === 0) {
-                throw new RuntimeException('Product image upload failed');
+        foreach (['product' => $uploads, 'defect' => $defectUploads] as $kind => $group) {
+            foreach ($group as $upload) {
+                $fileId = storeUploadedImage($upload, 'product_photo', currentUserId());
+                if ($fileId === 0) {
+                    throw new RuntimeException('Product image upload failed');
+                }
+                $newFiles[$kind][] = $fileId;
             }
-            $newFiles[] = $fileId;
         }
         $pdo->beginTransaction();
         if ($productId === 0) {
@@ -69,20 +87,44 @@ function saveProductWithImages(array $data, array $uploads, array $removed, int 
                 removeProductImage($productId, (int)$imageId);
             }
         }
-        foreach ($newFiles as $fileId) {
+        foreach ($newFiles['product'] as $fileId) {
             addProductImage($productId, $fileId);
+        }
+        if ($report !== null) {
+            saveUsedSnowmobileReport($productId, $report);
+            foreach ($removedDefectPhotos as $imageId) {
+                removeUsedSnowmobileDefectImage($productId, (int)$imageId);
+            }
+            if ($report['defects_status'] !== 'found' && getUsedSnowmobileDefectImages($productId) !== []) {
+                throw new DomainException('Уберите фотографии дефектов в редакторе или сохраните статус «Обнаружены дефекты».');
+            }
+            foreach ($newFiles['defect'] as $fileId) {
+                addUsedSnowmobileDefectImage($productId, $fileId);
+            }
         }
         $pdo->commit();
     } catch (Throwable $exception) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        foreach ($newFiles as $fileId) {
+        foreach (array_merge($newFiles['product'], $newFiles['defect']) as $fileId) {
             deleteStoredImage($fileId);
         }
         throw $exception;
     }
     return $productId;
+}
+
+function getDefectPhotoVariants(int $productId, string $variant): array
+{
+    $photos = [];
+    foreach (getUsedSnowmobileDefectImages($productId) as $row) {
+        $image = getImageVariant($row['variants'], $variant);
+        if ($image !== null) {
+            $photos[] = ['id' => (int)$row['id'], 'image' => $image];
+        }
+    }
+    return $photos;
 }
 
 function assertProductStockCoversReservations(int $productId, ?array $variants): void
