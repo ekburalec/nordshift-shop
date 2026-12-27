@@ -29,6 +29,15 @@ if (($addressRetry['user_id'] ?? null) !== $userId || $addressRetry['id'] !== ($
     $addressRetry = [];
 }
 
+$orders = getCustomerOrders($userId);
+foreach ($orders as &$order) {
+    $method = $order['delivery_method'] === 'transport' ? 'Транспортная компания' : 'Самовывоз';
+    $terms = orderDeliveryTermsLabel($order);
+    $order['delivery_label'] = $terms === null ? $method : $method . ' · ' . $terms;
+    $order['delivery_note'] = orderDeliveryPreorderNote($order);
+}
+unset($order);
+
 renderTemplate('pages/account/view.tpl', [
     'storefront' => true,
     'email' => $user['email'],
@@ -40,6 +49,6 @@ renderTemplate('pages/account/view.tpl', [
     'addressValue' => $addressRetry['address'] ?? $editingAddress['address'] ?? '',
     'addressError' => $addressRetry['error'] ?? null,
     'addressMessage' => getFlash('account_address_saved'),
-    'orders' => getCustomerOrders($userId),
+    'orders' => $orders,
     'statusLabels' => orderStatusLabels(),
 ]);

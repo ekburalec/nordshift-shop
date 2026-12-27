@@ -140,7 +140,11 @@ CREATE TABLE orders (
     consent_at TEXT NOT NULL DEFAULT (datetime('now')),
     items_total INTEGER NOT NULL CHECK (items_total >= 0),
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
-    updated_at TEXT NOT NULL DEFAULT (datetime('now')), customer_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')), customer_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, delivery_status TEXT
+    CHECK (delivery_status IN ('pickup', 'quoted', 'manual')), delivery_cost_kopecks INTEGER
+    CHECK (delivery_cost_kopecks >= 0), delivery_days_min INTEGER
+    CHECK (delivery_days_min >= 0), delivery_days_max INTEGER
+    CHECK (delivery_days_max >= delivery_days_min),
     CHECK (
     (delivery_method = 'pickup' AND delivery_city = '' AND delivery_address = '')
     OR (delivery_method = 'transport' AND delivery_city <> '' AND delivery_address <> '')

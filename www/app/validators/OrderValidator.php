@@ -26,7 +26,7 @@ function checkoutOrderInput(array $post): array
     foreach ([
         'customer_first_name' => ORDER_NAME_PART_LIMIT, 'customer_last_name' => ORDER_NAME_PART_LIMIT,
         'customer_phone' => 24, 'customer_email' => 254,
-        'delivery_method' => 9, 'delivery_city' => 120, 'delivery_address' => 300,
+        'delivery_method' => 9, 'delivery_city' => 120, 'delivery_address' => 300, 'delivery_quote' => 32,
         'payment_method' => 10, 'customer_comment' => 1000,
     ] as $field => $limit) {
         $value = $post[$field] ?? '';

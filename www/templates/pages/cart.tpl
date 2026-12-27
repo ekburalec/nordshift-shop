@@ -50,8 +50,7 @@
                         <?php endforeach; ?>
                         <div>
                             <dt>Доставка</dt>
-                            <dd data-summary-delivery aria-live="polite"><?= e(($checkoutInput['delivery_method'] ?? '') === 'transport'
-                                ? 'По согласованию' : formatPrice(0)) ?></dd>
+                            <dd data-summary-delivery aria-live="polite"><?= e($deliveryLabel) ?></dd>
                         </div>
                     <?php endif; ?>
                     <div class="cart-page__total">
@@ -62,7 +61,7 @@
                 <?php if ($checkoutKey !== null): ?>
                     <?php if ($cart['has_preorder']): ?>
                         <p class="field__hint">Заказ будет готов целиком после поступления позиций под предзаказ. Срок уточнит менеджер.</p>
-                        <p class="field__hint" data-delivery-preorder hidden>Срок перевозки отсчитывается после готовности всех позиций к отправке.</p>
+                        <p class="field__hint" data-delivery-preorder<?= $checkoutInput['delivery_method'] === 'transport' ? '' : ' hidden' ?>><?= e(ORDER_DELIVERY_PREORDER_NOTE) ?></p>
                     <?php endif; ?>
                 <?php endif; ?>
                 <?php if (!$checkout): ?>

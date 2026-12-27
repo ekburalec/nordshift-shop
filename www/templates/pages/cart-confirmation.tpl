@@ -58,10 +58,13 @@
                 <h2 id="order-summary-title">Итог заказа</h2>
                 <dl>
                     <div><dt>Итого за товары</dt><dd><?= e(formatPrice((int)$order['items_total'])) ?></dd></div>
-                    <?php if ($isTransport): ?>
-                        <div><dt>Доставка</dt><dd>По согласованию</dd></div>
+                    <?php if ($deliveryLabel !== null): ?>
+                        <div><dt>Доставка</dt><dd><?= e($deliveryLabel) ?></dd></div>
                     <?php endif; ?>
                 </dl>
+                <?php if ($deliveryNote !== null): ?>
+                    <p class="field__hint"><?= e($deliveryNote) ?></p>
+                <?php endif; ?>
                 <a class="btn btn--primary" href="<?= HOST ?>catalog">Вернуться в каталог</a>
                 <?php if ($canCancel): ?>
                     <details class="cart-page__cancel">

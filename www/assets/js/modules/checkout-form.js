@@ -4,6 +4,8 @@ export function initCheckoutForm() {
 
     let timer;
     let pending;
+    let renderedForm;
+    let renderedQuote;
 
     function refreshQuote(checkCart = false) {
         clearTimeout(timer);
@@ -24,9 +26,22 @@ export function initCheckoutForm() {
             field.required = needsAddress;
         });
 
-        const city = form.elements.delivery_city.value.trim();
-        const street = form.elements.delivery_address.value.trim();
-        const ready = needsAddress && city !== '' && street !== '';
+        const city = form.elements.delivery_city.value;
+        const street = form.elements.delivery_address.value;
+        const ready = needsAddress && city.trim() !== '' && street.trim() !== '';
+        const token = form.elements.delivery_quote;
+        const submitButton = form.querySelector('[type="submit"]');
+        if (form !== renderedForm) {
+            renderedForm = form;
+            renderedQuote = {
+                city: form.elements.delivery_city.defaultValue,
+                street: form.elements.delivery_address.defaultValue,
+                token: token.defaultValue,
+                label: label.textContent,
+            };
+        }
+        token.value = '';
+        submitButton.disabled = ready;
         label.textContent = ready ? 'Рассчитываем доставку…' : needsAddress ? 'Укажите адрес доставки' : '0 ₽';
         const request = new AbortController();
         pending = request;
@@ -47,9 +62,21 @@ export function initCheckoutForm() {
                 }
                 if (!response.ok) throw new Error('Не удалось получить расчёт');
                 const quote = await response.json();
-                if (!request.signal.aborted) label.textContent = quote.label;
+                if (!request.signal.aborted) {
+                    label.textContent = quote.label;
+                    token.value = quote.token ?? '';
+                }
             } catch {
-                if (!request.signal.aborted && ready) label.textContent = 'По согласованию';
+                if (!request.signal.aborted && ready) {
+                    if (renderedQuote.token && renderedQuote.city === city && renderedQuote.street === street) {
+                        label.textContent = renderedQuote.label;
+                        token.value = renderedQuote.token;
+                    } else {
+                        label.textContent = 'Не удалось рассчитать доставку. Подтвердите адрес.';
+                    }
+                }
+            } finally {
+                if (!request.signal.aborted) submitButton.disabled = false;
             }
         }, checkCart ? 0 : 400);
     }

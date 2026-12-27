@@ -44,6 +44,10 @@ $pageDescription = 'Личный кабинет покупателя NORDSHIFT.'
                     <?php endforeach; ?>
                 </ul>
                 <p class="order-card__total">Итого за товары — <strong><?= e(formatPrice((int)$order['items_total'])) ?></strong></p>
+                <p>Получение — <?= e($order['delivery_label']) ?></p>
+                <?php if ($order['delivery_note'] !== null): ?>
+                    <p class="field__hint"><?= e($order['delivery_note']) ?></p>
+                <?php endif; ?>
             </article>
         <?php endforeach; ?>
     </section>

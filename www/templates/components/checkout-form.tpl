@@ -6,12 +6,13 @@ $fieldErrorAttributes = static fn(string $field): string => isset($checkoutError
     <h2 id="checkout-title">Оформление заказа</h2>
     <a class="btn btn--link" href="<?= HOST ?>cart">Вернуться в корзину</a>
     <?php if ($checkoutErrors !== []): ?>
-        <p class="alert alert--error" role="alert"><?= e($checkoutErrors['form'] ?? 'Проверьте отмеченные поля.') ?></p>
+        <p class="alert alert--error" role="alert"><?= e($checkoutErrors['form'] ?? $checkoutErrors['delivery_quote'] ?? 'Проверьте отмеченные поля.') ?></p>
     <?php endif; ?>
     <form class="checkout-form" action="<?= HOST ?>cart/checkout" method="post" data-checkout-form
         data-delivery-quote-url="<?= HOST ?>cart/delivery-quote">
         <?= csrfField() ?>
         <input type="hidden" name="checkout_key" value="<?= e($checkoutKey) ?>">
+        <input type="hidden" name="delivery_quote" value="<?= e($deliveryQuoteToken) ?>">
         <fieldset>
             <legend>Получатель</legend>
             <div class="cart-page__fields">

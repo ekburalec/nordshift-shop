@@ -19,7 +19,9 @@ function getOrderById(int $orderId): array|false
 {
     $stmt = getDB()->prepare(
         'SELECT id, status, customer_user_id, customer_name, customer_phone, customer_email, delivery_method,
-                delivery_city, delivery_address, payment_method, customer_comment, items_total, created_at
+                delivery_city, delivery_address, delivery_status, delivery_cost_kopecks, delivery_days_min,
+                delivery_days_max, payment_method, customer_comment, items_total, created_at,
+                EXISTS (SELECT 1 FROM order_items WHERE order_id = orders.id AND is_preorder = 1) AS has_preorder
          FROM orders WHERE id = :order_id'
     );
     $stmt->execute(['order_id' => $orderId]);
@@ -30,7 +32,8 @@ function getOrderById(int $orderId): array|false
 function getCustomerOrders(int $customerUserId): array
 {
     $stmt = getDB()->prepare(
-        'SELECT orders.id, orders.created_at, orders.status, orders.items_total,
+        'SELECT orders.id, orders.created_at, orders.status, orders.items_total, orders.delivery_method,
+                orders.delivery_status, orders.delivery_cost_kopecks, orders.delivery_days_min, orders.delivery_days_max,
                 order_items.product_title, order_items.variant_label, order_items.quantity, order_items.is_preorder,
                 products.slug AS review_product_slug
          FROM orders
@@ -50,9 +53,16 @@ function getCustomerOrders(int $customerUserId): array
             'created_at' => $row['created_at'],
             'status' => $row['status'],
             'items_total' => $row['items_total'],
+            'delivery_method' => $row['delivery_method'],
+            'delivery_status' => $row['delivery_status'],
+            'delivery_cost_kopecks' => $row['delivery_cost_kopecks'],
+            'delivery_days_min' => $row['delivery_days_min'],
+            'delivery_days_max' => $row['delivery_days_max'],
+            'has_preorder' => false,
             'items' => [],
         ];
         if ($row['product_title'] !== null) {
+            $orders[$id]['has_preorder'] = $orders[$id]['has_preorder'] || $row['is_preorder'];
             $orders[$id]['items'][] = [
                 'product_title' => $row['product_title'],
                 'variant_label' => $row['variant_label'],
@@ -168,16 +178,18 @@ function getOrderIdByCheckoutKey(string $checkoutKey): ?int
     return $id === false ? null : (int)$id;
 }
 
-function insertOrder(string $checkoutKey, array $customer, int $total, ?int $customerUserId): ?int
+function insertOrder(string $checkoutKey, array $customer, int $total, array $delivery, ?int $customerUserId): ?int
 {
     $pdo = getDB();
     $stmt = $pdo->prepare(
         'INSERT INTO orders (
             checkout_key, customer_name, customer_phone, customer_email, delivery_method, delivery_city,
-            delivery_address, payment_method, customer_comment, items_total, customer_user_id
+            delivery_address, payment_method, customer_comment, items_total, customer_user_id,
+            delivery_status, delivery_cost_kopecks, delivery_days_min, delivery_days_max
         ) VALUES (
             :checkout_key, :customer_name, :customer_phone, :customer_email, :delivery_method, :delivery_city,
-            :delivery_address, :payment_method, :customer_comment, :items_total, :customer_user_id
+            :delivery_address, :payment_method, :customer_comment, :items_total, :customer_user_id,
+            :delivery_status, :delivery_cost_kopecks, :delivery_days_min, :delivery_days_max
         ) ON CONFLICT(checkout_key) DO NOTHING'
     );
     $stmt->execute([
@@ -188,6 +200,10 @@ function insertOrder(string $checkoutKey, array $customer, int $total, ?int $cus
         'delivery_method' => $customer['delivery_method'],
         'delivery_city' => $customer['delivery_city'],
         'delivery_address' => $customer['delivery_address'],
+        'delivery_status' => $delivery['status'],
+        'delivery_cost_kopecks' => $delivery['cost_kopecks'] ?? null,
+        'delivery_days_min' => $delivery['days_min'] ?? null,
+        'delivery_days_max' => $delivery['days_max'] ?? null,
         'payment_method' => $customer['payment_method'],
         'customer_comment' => $customer['customer_comment'],
         'items_total' => $total,
