@@ -3,13 +3,43 @@
 requireCustomer();
 
 require_once ROOT . 'app/models/orders.php';
+require_once ROOT . 'app/models/users.php';
+require_once ROOT . 'app/models/customer-addresses.php';
 require_once ROOT . 'app/helpers/order-display.php';
 
 header('Cache-Control: private, no-store');
 
+$userId = currentUserId();
+$user = getUserById($userId);
+requireFound($user);
+
+$editingAddress = null;
+if (isset($_GET['address'])) {
+    $editingAddress = getCustomerAddress($userId, requireNumericId($_GET['address']));
+    requireFound($editingAddress);
+}
+
+$profileRetry = $_SESSION['account_profile_retry'] ?? [];
+$addressRetry = $_SESSION['account_address_retry'] ?? [];
+unset($_SESSION['account_profile_retry'], $_SESSION['account_address_retry']);
+if (($profileRetry['user_id'] ?? null) !== $userId) {
+    $profileRetry = [];
+}
+if (($addressRetry['user_id'] ?? null) !== $userId || $addressRetry['id'] !== ($editingAddress['id'] ?? null)) {
+    $addressRetry = [];
+}
+
 renderTemplate('pages/account/view.tpl', [
     'storefront' => true,
-    'email' => currentUserEmail(),
-    'orders' => getCustomerOrders(currentUserId()),
+    'email' => $user['email'],
+    'profile' => $profileRetry['input'] ?? ['name' => $user['profile_name'], 'phone' => $user['profile_phone']],
+    'profileErrors' => $profileRetry['errors'] ?? [],
+    'profileMessage' => getFlash('account_profile_saved'),
+    'addresses' => getCustomerAddresses($userId),
+    'editingAddress' => $editingAddress,
+    'addressValue' => $addressRetry['address'] ?? $editingAddress['address'] ?? '',
+    'addressError' => $addressRetry['error'] ?? null,
+    'addressMessage' => getFlash('account_address_saved'),
+    'orders' => getCustomerOrders($userId),
     'statusLabels' => orderStatusLabels(),
 ]);

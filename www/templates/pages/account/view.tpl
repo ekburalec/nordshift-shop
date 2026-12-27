@@ -10,12 +10,13 @@ $pageDescription = 'Личный кабинет покупателя NORDSHIFT.'
 <main class="storefront-page storefront-page--inner" id="main">
     <div class="storefront-page__heading">
         <h1>Личный кабинет</h1>
-        <p>Email: <bdi><?= e($email) ?></bdi></p>
     </div>
     <form method="post" action="<?= HOST ?>account/logout">
         <?= csrfField() ?>
         <button class="btn btn--ghost" type="submit">Выйти</button>
     </form>
+    <?php include ROOT . 'templates/pages/account/profile.tpl'; ?>
+    <?php include ROOT . 'templates/pages/account/addresses.tpl'; ?>
     <section class="storefront-page__section" aria-labelledby="account-orders-title">
         <div class="storefront-page__heading">
             <h2 id="account-orders-title">История заказов</h2>

@@ -307,6 +307,9 @@
 внутренняя раскладка витрины. Сводки заказов построены на
 [`order-card`](../../prototypes/ui/app-components.html#order-card).
 Отдельной страницы-прототипа кабинета нет.
+В Phase 12 на `/account` добавлены формы профиля и адресной книги по вариантам
+`personal_details` и `address_book` компонента
+[`account-profile`](../../prototypes/ui/app-components.html#account-profile).
 
 ## Переиспользуемые компоненты
 
