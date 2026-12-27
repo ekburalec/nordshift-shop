@@ -120,7 +120,16 @@ $summarySpecs = array_intersect_key($specifications, array_flip([
 <?php if ($photos !== []): ?>
 <dialog class="modal modal--lg" id="gallery-dialog" data-dialog aria-labelledby="gallery-heading">
     <div class="modal__header"><h2 id="gallery-heading">Фото товара</h2><button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#close"></use></svg></button></div>
-    <div class="modal__body"><?php $image = $photos[0]['image']; $imageClass = 'product-page__enlarged'; $imageAlt = $product['title']; $imageSizes = '90vw'; $imagePriority = false; include ROOT . 'templates/components/responsive-image.tpl'; ?></div>
+    <div class="modal__body" data-gallery-enlarged>
+        <?php $image = $photos[0]['image']; $imageClass = 'product-page__enlarged'; $imageAlt = $product['title']; $imageSizes = '90vw'; $imagePriority = false; include ROOT . 'templates/components/responsive-image.tpl'; ?>
+    </div>
+    <?php if (count($photos) > 1): ?>
+        <div class="modal__footer product-gallery__controls" role="group" aria-label="Перелистывание фотографий">
+            <button class="btn btn--secondary" type="button" data-gallery-previous aria-label="Предыдущее фото">Назад</button>
+            <span role="status" data-gallery-position>1 из <?= count($photos) ?></span>
+            <button class="btn btn--secondary" type="button" data-gallery-next aria-label="Следующее фото">Вперёд</button>
+        </div>
+    <?php endif; ?>
 </dialog>
 <?php endif; ?>
 <?php include ROOT . 'templates/partials/footer.tpl'; ?>

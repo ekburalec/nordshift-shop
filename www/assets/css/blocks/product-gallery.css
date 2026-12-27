@@ -52,6 +52,11 @@
 	object-fit: contain;
 }
 
+.product-gallery__controls {
+	align-items: center;
+	justify-content: space-between;
+}
+
 .product-gallery__image-note {
 	position: absolute;
 	left: var(--space-3);
