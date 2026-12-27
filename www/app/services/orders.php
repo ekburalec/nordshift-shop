@@ -18,7 +18,7 @@ function checkoutSnapshot(array $cart, array $consentPage): array
     return [
         'items' => array_map(static fn(array $item): array => [
             $item['product_id'], $item['variant_id'], $item['quantity'], $item['price'],
-            $item['title'], $item['variant'],
+            $item['title'], $item['variant'], $item['is_preorder'],
         ], $cart['items']),
         'consent' => hash('sha256', serialize([$consentPage['id'], $consentPage['title'], $consentPage['content']])),
     ];
@@ -60,6 +60,9 @@ function submitOrder(string $key, array $input, ?int $customerUserId): array
             $cart = getCartView();
             $consentPage = checkoutConsentPage();
             $errors = validateOrderData($input);
+            if ($cart['has_preorder'] && $input['payment_method'] !== 'on-receipt') {
+                $errors['payment_method'] = 'Предзаказ оплачивается при получении.';
+            }
             if ($cart['items'] === [] || $cart['has_unavailable']) {
                 $errors['form'] = 'Проверьте корзину перед оформлением заказа.';
             } elseif ($consentPage === null) {
@@ -170,10 +173,20 @@ function persistOrderStatusChange(int $orderId, string $expectedStatus, string $
 
         if ($newStatus === 'cancelled' && $expectedStatus !== 'shipped') {
             updateOrderStockState($orderId, 'active', 'released');
+            updateOrderStockState($orderId, null, 'released');
         } elseif ($newStatus === 'shipped' || ($newStatus === 'completed' && $expectedStatus === 'processing')) {
             $items = getOrderStockItems($orderId, 'active');
             adjustOrderStock($items, returning: false);
             updateOrderStockState($orderId, 'active', 'consumed');
+            $preorders = getOrderStockItems($orderId, null);
+            foreach ($preorders as $item) {
+                $availability = getProductStockAvailability($item['product_id'], $item['variant_id']);
+                if (($availability['available_stock'] ?? 0) < $item['quantity']) {
+                    throw new DomainException('Дождитесь поступления свободного остатка для предзаказа.');
+                }
+            }
+            adjustOrderStock($preorders, returning: false);
+            updateOrderStockState($orderId, null, 'consumed');
         }
 
         if ($adminId === null) {

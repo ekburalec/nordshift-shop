@@ -2,6 +2,9 @@
 <?php if ($cart['items'] === []): ?>
     <div class="cart-page__empty"><p>Корзина пуста.</p><a class="btn btn--secondary" href="<?= HOST ?>catalog">Перейти в каталог</a></div>
 <?php endif; ?>
+<?php if ($cart['has_preorder']): ?>
+    <p class="field__hint">Заказ будет готов целиком после поступления позиций под предзаказ. Срок уточнит менеджер.</p>
+<?php endif; ?>
 <?php foreach ($cart['items'] as $item): ?>
     <article class="cart-page__item">
         <?php if ($item['photo'] !== null): ?>
@@ -15,7 +18,8 @@
             <h3><?php if ($item['slug'] !== null): ?><a href="<?= HOST ?>product/<?= e($item['slug']) ?>"><?= e($item['title']) ?></a><?php else: ?><?= e($item['title']) ?><?php endif; ?></h3>
             <?php if ($item['variant'] !== ''): ?><p><?= e($item['variant']) ?></p><?php endif; ?>
             <?php if ($item['price'] !== null): ?><p><?= e(formatPrice($item['price'])) ?> за шт.</p><?php endif; ?>
-            <?php if ($item['error'] === ''): ?><p><?= e(productStockLabel($item['stock'])) ?></p><?php endif; ?>
+            <?php if ($item['is_preorder']): ?><p>Предзаказ</p>
+            <?php elseif ($item['error'] === ''): ?><p><?= e(productStockLabel($item['stock'])) ?></p><?php endif; ?>
             <?php if ($item['price_changed']): ?><p class="cart-page__feedback">Цена изменилась.</p><?php endif; ?>
         </div>
         <div class="cart-page__item-actions">

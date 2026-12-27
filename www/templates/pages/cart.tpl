@@ -44,7 +44,7 @@
                     <?php if ($checkoutKey !== null): ?>
                         <?php foreach ($cart['items'] as $item): ?>
                             <div>
-                                <dt><?= e($item['title']) ?><?php if ($item['variant'] !== ''): ?>, <?= e($item['variant']) ?><?php endif; ?>, <?= (int)$item['quantity'] ?> шт.</dt>
+                                <dt><?= e($item['title']) ?><?php if ($item['variant'] !== ''): ?>, <?= e($item['variant']) ?><?php endif; ?>, <?= (int)$item['quantity'] ?> шт.<?= $item['is_preorder'] ? ' · Предзаказ' : '' ?></dt>
                                 <dd><?= e(formatPrice($item['subtotal'])) ?></dd>
                             </div>
                         <?php endforeach; ?>
@@ -56,6 +56,9 @@
                     </div>
                 </dl>
                 <?php if ($checkoutKey !== null): ?>
+                    <?php if ($cart['has_preorder']): ?>
+                        <p class="field__hint">Заказ будет готов целиком после поступления позиций под предзаказ. Срок уточнит менеджер.</p>
+                    <?php endif; ?>
                     <p class="field__hint">Стоимость и сроки доставки транспортной компанией согласуем отдельно.</p>
                 <?php endif; ?>
                 <?php if (!$checkout): ?>

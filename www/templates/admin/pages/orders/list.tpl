@@ -63,6 +63,7 @@
                                         <tr>
                                             <th scope="row">
                                                 <a href="<?= HOST ?>admin/orders/<?= (int)$order['id'] ?>">№ <?= (int)$order['id'] ?></a>
+                                                <?= $order['has_preorder'] ? ' · Предзаказ' : '' ?>
                                             </th>
                                             <td><?= e(formatOrderDate($order['created_at'])) ?></td>
                                             <td><?= e($order['customer_name']) ?></td>

@@ -41,6 +41,10 @@ $action = HOST . 'admin/products/' . ($product ? (int)$product['id'] . '/edit' :
                                 Пустое поле отключает количественный учёт.
                             <?php endif; ?>
                         </p>
+                        <label class="field__control">
+                            <input type="checkbox" name="preorder_enabled" value="1" <?= $input['preorder_enabled'] ? 'checked' : '' ?>>
+                            Разрешить предзаказ товара без вариантов
+                        </label>
                     </div>
                 </div>
                 <div class="field"><label class="field__label" for="description">Описание</label><textarea class="input" id="description" name="description" rows="5" maxlength="20000"><?= e($input['description']) ?></textarea></div>

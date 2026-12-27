@@ -34,7 +34,7 @@
                                     <tbody>
                                         <?php foreach ($items as $item): ?>
                                             <tr>
-                                                <td><?= e($item['product_title']) ?><?= $item['variant_label'] !== '' ? e(' · ' . $item['variant_label']) : '' ?></td>
+                                                <td><?= e($item['product_title']) ?><?= $item['variant_label'] !== '' ? e(' · ' . $item['variant_label']) : '' ?><?= $item['is_preorder'] ? ' · Предзаказ' : '' ?></td>
                                                 <td><?= e(formatPrice((int)$item['unit_price'])) ?></td>
                                                 <td><?= (int)$item['quantity'] ?></td>
                                                 <td><?= e(formatPrice((int)$item['line_total'])) ?></td>

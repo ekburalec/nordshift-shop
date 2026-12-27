@@ -26,7 +26,7 @@
                         <?php foreach ($items as $item): ?>
                             <div>
                                 <dt>
-                                    <strong><?= e($item['product_title']) ?></strong><br>
+                                    <strong><?= e($item['product_title']) ?></strong><?= $item['is_preorder'] ? ' · Предзаказ' : '' ?><br>
                                     <span class="field__hint">
                                         <?php if ($item['variant_label'] !== ''): ?><?= e($item['variant_label']) ?>, <?php endif; ?>
                                         <?= (int)$item['quantity'] ?> шт. по <?= e(formatPrice((int)$item['unit_price'])) ?>

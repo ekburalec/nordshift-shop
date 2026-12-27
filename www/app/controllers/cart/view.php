@@ -26,5 +26,8 @@ renderTemplate('pages/cart.tpl', [
     'checkoutKey' => $checkoutKey,
     'consentPage' => $consentPage,
     'checkoutErrors' => $retry['errors'] ?? [],
-    'checkoutInput' => $retry['input'] ?? ['delivery_method' => 'pickup', 'payment_method' => 'invoice'],
+    'checkoutInput' => $retry['input'] ?? [
+        'delivery_method' => 'pickup',
+        'payment_method' => $cart['has_preorder'] ? 'on-receipt' : 'invoice',
+    ],
 ]);

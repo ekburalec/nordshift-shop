@@ -67,7 +67,9 @@ $fieldErrorAttributes = static fn(string $field): string => isset($checkoutError
             <div class="field">
                 <label class="field__label" for="payment-method">Способ оплаты</label>
                 <select class="input" id="payment-method" name="payment_method"<?= $fieldErrorAttributes('payment_method') ?>>
-                    <option value="invoice" <?= ($checkoutInput['payment_method'] ?? '') === 'invoice' ? 'selected' : '' ?>>По счёту</option>
+                    <?php if (!$cart['has_preorder']): ?>
+                        <option value="invoice" <?= ($checkoutInput['payment_method'] ?? '') === 'invoice' ? 'selected' : '' ?>>По счёту</option>
+                    <?php endif; ?>
                     <option value="on-receipt" <?= ($checkoutInput['payment_method'] ?? '') === 'on-receipt' ? 'selected' : '' ?>>При получении</option>
                 </select>
                 <?php if (isset($checkoutErrors['payment_method'])): ?>

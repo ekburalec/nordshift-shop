@@ -19,6 +19,13 @@ if ($category === '' && is_string($legacyCollection) && $legacyCollection !== ''
 $categories = getCategoryTree();
 $catalogNavigation = $categories;
 $selectedCategory = array_column($categories, null, 'slug')[$category] ?? null;
+$categoriesById = array_column($categories, null, 'id');
+$categoryAncestors = [];
+for ($node = $categoriesById[$selectedCategory['parent_id'] ?? 0] ?? null;
+    $node;
+    $node = $categoriesById[$node['parent_id']] ?? null) {
+    array_unshift($categoryAncestors, $node);
+}
 $section = $selectedCategory['root_slug'] ?? '';
 $definitions = catalogFilterDefinitions($section);
 $selection = catalogFilterSelection($definitions, $_GET);
@@ -103,7 +110,7 @@ $additionalFilters = array_intersect_key($filterGroups, array_flip(['cooling', '
 $filterGroups = array_diff_key($filterGroups, $additionalFilters);
 renderTemplate('pages/catalog/list.tpl', compact(
     'category', 'products', 'title', 'brandTitle', 'collectionTitle',
-    'catalogNavigation', 'filterGroups', 'additionalFilters', 'filterLabels', 'selection', 'resetUrl',
+    'catalogNavigation', 'categoryAncestors', 'selectedCategory', 'filterGroups', 'additionalFilters', 'filterLabels', 'selection', 'resetUrl',
     'vehicleFilters', 'vehicleSelection', 'compatibleVehicles', 'searchQuery', 'searchContext',
     'sort', 'sortOptions', 'sortContext', 'sortQuery', 'resultCount', 'page', 'pageUrls'
 ) + ['storefront' => true]);

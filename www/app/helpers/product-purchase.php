@@ -12,8 +12,16 @@ function productVariantKey(array $variant): string
     return serialize([$variant['size'] ?? '', $variant['color'] ?? '', $variant['configuration'] ?? '']);
 }
 
-function productStockLabel(?int $stock): string
+function productCanPreorder(?int $availableStock, bool $enabled): bool
 {
+    return $availableStock === 0 && $enabled;
+}
+
+function productStockLabel(?int $stock, bool $preorder = false): string
+{
+    if ($preorder) {
+        return 'Под предзаказ';
+    }
     return match ($stock) {
         null => 'Наличие уточняется',
         0 => 'Нет в наличии',

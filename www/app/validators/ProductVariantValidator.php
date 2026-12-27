@@ -16,6 +16,7 @@ function productVariantInput(mixed $submitted): array
             $variant[$field] = is_string($value) ? trim($value) : '';
         }
         if (implode('', $variant) !== '') {
+            $variant['preorder_enabled'] = (int)(($row['preorder_enabled'] ?? null) === '1');
             $variants[] = $variant;
         }
     }
