@@ -7,12 +7,8 @@ require_once ROOT . 'app/helpers/video-url.php';
 
 function productSpecificationFields(): array
 {
-    $snowmobile = ['Модель', 'Классификация', 'Тип техники', 'Состояние', 'Год выпуска', 'Двигатель'];
-    foreach (snowmobileFilterFields() as $definition) {
-        $snowmobile[] = $definition[1] ?? $definition[0];
-    }
     return [
-        'snowmobiles' => array_values(array_unique([...$snowmobile, 'Длина техники'])),
+        'snowmobiles' => snowmobileSpecificationFields(),
         'equipment' => [
             'Тип', 'Материал', 'Размер', 'Цвет', 'Пол', 'Возрастная группа',
             'Температурный режим', 'Влагозащита мембраны, мм',

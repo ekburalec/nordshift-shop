@@ -78,6 +78,28 @@ function getPublishedProductsForFavorites(array $ids): array
     return $stmt->fetchAll();
 }
 
+function getPublishedSnowmobilesForComparison(array $ids): array
+{
+    $stmt = getDB()->prepare(
+        "WITH RECURSIVE snowmobile_categories(id) AS (
+            SELECT id FROM categories WHERE slug = 'snowmobiles' AND parent_id IS NULL
+            UNION ALL
+            SELECT categories.id FROM categories
+            JOIN snowmobile_categories ON categories.parent_id = snowmobile_categories.id
+         )
+         SELECT products.id, products.title, products.slug, products.price, products.specifications,
+                brands.title AS brand_title
+         FROM json_each(:ids) AS selected
+         JOIN products ON products.id = selected.value
+         JOIN snowmobile_categories ON snowmobile_categories.id = products.category_id
+         JOIN brands ON brands.id = products.brand_id
+         WHERE products.status = 'published'
+         ORDER BY selected.key"
+    );
+    $stmt->execute([':ids' => json_encode($ids, JSON_THROW_ON_ERROR)]);
+    return $stmt->fetchAll();
+}
+
 // Физический остаток и активные резервы читаются одним запросом.
 function getProductStockAvailability(int $productId, ?int $variantId = null): array|false
 {

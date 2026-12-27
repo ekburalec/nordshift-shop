@@ -30,7 +30,8 @@ $brandCatalogUrl = $product['brand_slug'] === UNSPECIFIED_BRAND_SLUG ? null : HO
     'brand' => $product['brand_slug'],
 ]);
 $sizeChart = ($categoryPath[0]['slug'] ?? '') === 'equipment' ? parseProductSizeChart($product['size_chart']) : [];
+$canCompare = ($categoryPath[0]['slug'] ?? '') === 'snowmobiles';
 renderTemplate('pages/catalog/product.tpl', compact(
     'product', 'photos', 'specifications', 'catalogNavigation', 'categoryPath', 'brandCatalogUrl', 'compatibleVehicles',
-    'variants', 'availableStock', 'startingPrice', 'sizeChart'
+    'variants', 'availableStock', 'startingPrice', 'sizeChart', 'canCompare'
 ) + ['storefront' => true]);

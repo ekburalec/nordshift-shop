@@ -6,9 +6,12 @@
 <?php include ROOT . 'templates/partials/header.tpl'; ?>
 <main class="storefront-page storefront-page--inner" id="main">
     <nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки">
-        <a href="<?= HOST ?>">Главная</a><span aria-hidden="true">/</span>
+        <a href="<?= HOST ?>">Главная</a>
+        <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
         <?php if ($checkout): ?>
-            <a href="<?= HOST ?>cart">Корзина</a><span aria-hidden="true">/</span><span aria-current="page">Оформление заказа</span>
+            <a href="<?= HOST ?>cart">Корзина</a>
+            <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
+            <span aria-current="page">Оформление заказа</span>
         <?php else: ?>
             <span aria-current="page">Корзина</span>
         <?php endif; ?>

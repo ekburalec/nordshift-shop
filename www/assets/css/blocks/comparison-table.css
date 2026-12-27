@@ -1,7 +1,36 @@
 .comparison-table {
 	display: grid;
-	grid-template-columns: minmax(0,1fr);
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--space-5);
+}
+
+.comparison-table__feedback {
+	max-width: 65ch;
+}
+
+.comparison-table__parameter-groups > .comparison-table__feedback:not(:empty) {
+	margin-bottom: var(--space-4);
+}
+
+.comparison-table__table {
+	min-width: 100%;
+	overflow-wrap: anywhere;
+
+	& th:first-child {
+		width: 10rem;
+		min-width: 10rem;
+	}
+}
+
+.comparison-table__product {
+	min-width: 10rem;
+
+	& a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--control-hit);
+		text-decoration: underline;
+	}
 }
 
 .comparison-table__prices {

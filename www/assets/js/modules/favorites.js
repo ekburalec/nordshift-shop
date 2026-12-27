@@ -2,7 +2,7 @@ import { notify } from './notify.js';
 
 const storageKey = 'nordshift-favorite-products';
 const limit = 100;
-const emptyMessage = 'Добавляйте товары в избранное на странице товара.';
+const emptyMessage = 'Добавляйте товары в избранное в каталоге или на странице товара.';
 
 function readFavorites() {
 	try {
@@ -32,14 +32,20 @@ export function initFavorites() {
 	const status = dialog.querySelector('[data-favorites-status]');
 	const rowTemplate = dialog.querySelector('[data-favorites-row]');
 	const closeButton = dialog.querySelector('[data-modal-close]');
+	const counters = document.querySelectorAll('[data-favorite-count]');
 	let pendingRequest;
 
-	function refreshButtons(ids) {
+	function refreshFavorites(ids) {
 		const selected = new Set(ids);
+		counters.forEach(counter => {
+			counter.textContent = String(selected.size);
+		});
 		document.querySelectorAll('[data-favorite]').forEach(button => {
 			const saved = selected.has(button.dataset.favorite);
 			button.setAttribute('aria-pressed', String(saved));
-			button.querySelector('[data-favorite-label]').textContent = saved ? 'В избранном' : 'В избранное';
+			button.title = saved ? 'Убрать из избранного' : 'В избранное';
+			const label = button.querySelector('[data-favorite-label]');
+			if (label) label.textContent = saved ? 'В избранном' : 'В избранное';
 		});
 	}
 
@@ -65,7 +71,7 @@ export function initFavorites() {
 			const availableIds = ids.filter(id => published.has(id));
 			const storedIds = readFavorites();
 			if (availableIds.length !== ids.length && storedIds.join(',') === ids.join(',')) {
-				if (writeFavorites(availableIds)) refreshButtons(availableIds);
+				if (writeFavorites(availableIds)) refreshFavorites(availableIds);
 			}
 
 			list.replaceChildren(...products.map(product => {
@@ -86,14 +92,19 @@ export function initFavorites() {
 		}
 	}
 
-	refreshButtons(readFavorites());
+	refreshFavorites(readFavorites());
 	dialog.addEventListener('toggle', () => {
 		if (dialog.open) loadFavorites();
 		else pendingRequest?.abort();
 	});
 	window.addEventListener('storage', event => {
 		if (event.key !== storageKey && event.key !== null) return;
-		refreshButtons(readFavorites());
+		refreshFavorites(readFavorites());
+		if (dialog.open) loadFavorites();
+	});
+	window.addEventListener('pageshow', event => {
+		if (!event.persisted) return;
+		refreshFavorites(readFavorites());
 		if (dialog.open) loadFavorites();
 	});
 
@@ -116,7 +127,7 @@ export function initFavorites() {
 			return;
 		}
 
-		refreshButtons(updated);
+		refreshFavorites(updated);
 		if (!removal) {
 			if (selected) notify('Товар убран из избранного.');
 			else dialog.showModal();

@@ -6,8 +6,11 @@
 <?php include ROOT . 'templates/partials/header.tpl'; ?>
 <main class="storefront-page storefront-page--inner" id="main">
     <nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки">
-        <a href="<?= HOST ?>">Главная</a><span aria-hidden="true">/</span>
-        <a href="<?= HOST ?>cart">Корзина</a><span aria-hidden="true">/</span><span aria-current="page">Заказ</span>
+        <a href="<?= HOST ?>">Главная</a>
+        <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
+        <a href="<?= HOST ?>cart">Корзина</a>
+        <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
+        <span aria-current="page">Заказ</span>
     </nav>
     <section class="cart-page__success" aria-labelledby="order-success-title">
         <h1 id="order-success-title">Заказ №&nbsp;<?= (int)$order['id'] ?></h1>

@@ -14,7 +14,17 @@ $summarySpecs = array_intersect_key($specifications, array_flip([
 <body>
 <?php include ROOT . 'templates/partials/header.tpl'; ?>
 <main id="main" class="storefront-page storefront-page--inner">
-    <nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки"><a href="<?= HOST ?>">Главная</a><span aria-hidden="true">/</span><a href="<?= HOST ?>catalog">Каталог</a><span aria-hidden="true">/</span><?php foreach ($categoryPath as $node): ?><a href="<?= HOST ?>catalog?category=<?= e($node['slug']) ?>"><?= e($node['title']) ?></a><span aria-hidden="true">/</span><?php endforeach; ?><span aria-current="page"><?= e($product['title']) ?></span></nav>
+    <nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки">
+        <a href="<?= HOST ?>">Главная</a>
+        <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
+        <a href="<?= HOST ?>catalog">Каталог</a>
+        <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
+        <?php foreach ($categoryPath as $node): ?>
+            <a href="<?= HOST ?>catalog?category=<?= e($node['slug']) ?>"><?= e($node['title']) ?></a>
+            <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
+        <?php endforeach; ?>
+        <span aria-current="page"><?= e($product['title']) ?></span>
+    </nav>
     <div class="product-page">
         <section class="product-gallery" aria-label="Фото и видео товара" data-product-gallery>
             <?php if ($photos !== []): ?>
@@ -58,6 +68,7 @@ $summarySpecs = array_intersect_key($specifications, array_flip([
                 </dl>
             <?php endif; ?>
             <?php include ROOT . 'templates/components/product-purchase.tpl'; ?>
+            <?php include ROOT . 'templates/components/product-comparison-link.tpl'; ?>
         </section>
     </div>
     <div class="product-page__details">

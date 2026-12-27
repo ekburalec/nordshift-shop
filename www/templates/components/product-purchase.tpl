@@ -25,12 +25,20 @@
     <div class="product-page__actions">
         <button class="btn btn--primary" type="submit" name="operation" value="add" data-purchase-submit
             <?= $variants === [] && $availableStock === 0 ? 'disabled' : '' ?>>В корзину</button>
-        <button class="btn btn--secondary product-page__favorite" type="button" data-favorite="<?= (int)$product['id'] ?>" aria-pressed="false">
-            <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
-                <use href="<?= asset('assets/img/icons/sprite.svg') ?>#heart"></use>
-            </svg>
-            <span data-favorite-label>В избранное</span>
-        </button>
+        <div class="product-page__secondary-actions">
+            <button class="btn btn--secondary btn--small product-page__favorite" type="button"
+                data-favorite="<?= (int)$product['id'] ?>" aria-pressed="false" aria-haspopup="dialog" title="В избранное">
+                <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+                    <use href="<?= asset('assets/img/icons/sprite.svg') ?>#heart"></use>
+                </svg>
+                <span data-favorite-label>В избранное</span>
+            </button>
+            <?php if ($canCompare): ?>
+                <?php $comparisonButtonClass = 'btn btn--secondary btn--small product-page__compare'; ?>
+                <?php $comparisonIconOnly = false; ?>
+                <?php include ROOT . 'templates/components/product-comparison-button.tpl'; ?>
+            <?php endif; ?>
+        </div>
         <?php if ($sizeChart): ?>
             <button class="btn btn--secondary" type="button" data-modal="size-chart-dialog">Таблица размеров</button>
         <?php endif; ?>

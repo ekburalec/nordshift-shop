@@ -30,6 +30,15 @@ function snowmobileFilterFields(): array
     ];
 }
 
+function snowmobileSpecificationFields(): array
+{
+    $fields = ['Модель', 'Классификация', 'Тип техники', 'Состояние', 'Год выпуска', 'Двигатель'];
+    foreach (snowmobileFilterFields() as $definition) {
+        $fields[] = $definition[1] ?? $definition[0];
+    }
+    return array_values(array_unique([...$fields, 'Длина техники']));
+}
+
 function catalogFilterDefinitions(string $section): array
 {
     $fields = ['price' => ['Цена, ₽', '', true], 'brand' => ['Бренд']];
