@@ -1,4 +1,4 @@
-.cart-drawer {
+:is(.cart-drawer, .favorites-drawer) {
 	position: fixed;
 	inset: 0 0 0 auto;
 	width: min(560px, 100%);
@@ -11,7 +11,7 @@
 	overflow: hidden;
 }
 
-.cart-drawer[open] {
+:is(.cart-drawer, .favorites-drawer)[open] {
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr) auto;
 	@media (prefers-reduced-motion: no-preference) {
@@ -24,11 +24,11 @@
 	to { transform: translateX(0); }
 }
 
-body:has(.cart-drawer[open], .city-picker[open]) {
+body:has(.cart-drawer[open], .favorites-drawer[open], .city-picker[open]) {
 	overflow: hidden;
 }
 
-.cart-drawer__body {
+.cart-drawer__body, .favorites-drawer__body {
 	min-width: 0;
 	overflow: auto;
 	overscroll-behavior: contain;
@@ -57,8 +57,8 @@ body:has(.cart-drawer[open], .city-picker[open]) {
 	}
 }
 
-.cart-drawer .modal__header,
-.cart-drawer .modal__body,
+:is(.cart-drawer, .favorites-drawer) .modal__header,
+:is(.cart-drawer, .favorites-drawer) .modal__body,
 .cart-drawer .modal__footer {
 	@media (max-width: 479px) {
 		padding-inline: var(--space-3);

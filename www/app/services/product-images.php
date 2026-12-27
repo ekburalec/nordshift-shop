@@ -121,7 +121,11 @@ function getProductPhotoVariants(int $productId, string $variant): array
     foreach (getProductImages($productId) as $row) {
         $image = getImageVariant($row['variants'], $variant);
         if ($image !== null) {
-            $photos[] = ['id' => (int)$row['id'], 'image' => $image];
+            $photos[] = [
+                'id' => (int)$row['id'],
+                'image' => $image,
+                'generated' => preg_match('/-generated-angle-[234]\.webp$/D', $row['original_name']) === 1,
+            ];
         }
     }
     return $photos;

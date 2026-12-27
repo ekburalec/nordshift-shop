@@ -22,6 +22,7 @@ export function initCatalogView() {
 				button.classList.toggle('catalog-toolbar__view-button--active', selected);
 			});
 			if (feedback) feedback.textContent = `Отображение товаров: ${labels[layout].toLowerCase()}`;
+			catalog.dispatchEvent(new Event('catalog:layout-change'));
 		};
 		buttons.forEach(button => {
 			button.disabled = false;

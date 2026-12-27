@@ -1,16 +1,22 @@
-<?php $cardStock = $product['variant_available_stock'] ?? $product['available_stock']; ?>
+<?php
+$cardStock = $product['variant_available_stock'] ?? $product['available_stock'];
+$cardPhotoLimit = 4;
+$cardPhotos = array_slice($product['photos'], 0, $cardPhotoLimit);
+$cardPhotoCount = count($cardPhotos);
+?>
 <article class="product-card product-card--default product-card--grid<?= $cardStock === 0 ? ' product-card--out-of-stock' : '' ?>" data-product-card>
     <div class="product-card__gallery">
         <a class="product-card__media" href="<?= HOST ?>product/<?= e($product['slug']) ?>" aria-label="<?= e($product['title']) ?>">
-            <?php if ($product['photos']): ?>
+            <?php if ($cardPhotos): ?>
                 <?php
-                $image = $product['photos'][0]['image'];
+                $image = $cardPhotos[0]['image'];
                 $imageClass = 'product-card__image';
                 $imageAlt = ($product['isIllustration'] ? 'Схематичное изображение: ' : '') . $product['title'];
                 $imageSizes = '(min-width: 900px) 240px, (min-width: 440px) 50vw, 100vw';
                 $imagePriority = false;
                 include ROOT . 'templates/components/responsive-image.tpl';
                 ?>
+                <span class="product-card__image-note" data-card-image-note<?= empty($cardPhotos[0]['generated']) ? ' hidden' : '' ?>>Сгенерированный ракурс</span>
             <?php else: ?>
                 <div class="media-placeholder" data-part="image">
                     <svg class="icon icon--lg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -22,17 +28,19 @@
                 </div>
             <?php endif; ?>
         </a>
-    <?php if (count($product['photos']) > 1): ?>
-        <div class="product-card__media-indicators product-card__media-indicators--interactive" role="group" aria-label="Изображения товара" data-part="media_indicators">
-            <?php foreach ($product['photos'] as $index => $photo): ?>
-                <button class="product-card__indicator product-card__indicator--interactive<?= $index === 0 ? ' product-card__indicator--active' : '' ?>" type="button" aria-label="Фото <?= $index + 1 ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" data-card-src="<?= e($photo['image']['src']) ?>" data-card-srcset="<?= e($photo['image']['srcset']) ?>"></button>
-            <?php endforeach; ?>
-        </div>
-    <?php else: ?>
-        <div class="product-card__media-indicators" data-part="media_indicators" aria-hidden="true">
-            <span class="product-card__indicator product-card__indicator--active"></span>
-        </div>
-    <?php endif; ?>
+        <?php if ($cardPhotoCount > 0): ?>
+            <div class="product-card__media-indicators" data-part="media_indicators"
+                 <?php if ($cardPhotoCount > 1): ?>role="group" aria-label="Изображения товара"<?php else: ?>aria-hidden="true"<?php endif; ?>>
+                <?php for ($index = 0; $index < $cardPhotoLimit; $index++): ?>
+                    <?php if ($cardPhotoCount > 1 && $index < $cardPhotoCount): ?>
+                        <?php $photo = $cardPhotos[$index]; ?>
+                        <button class="product-card__indicator product-card__indicator--interactive<?= $index === 0 ? ' product-card__indicator--active' : '' ?>" type="button" aria-label="<?= !empty($photo['generated']) ? 'Сгенерированный ракурс' : ($product['isIllustration'] ? 'Иллюстрация' : 'Фото') ?> <?= $index + 1 ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" data-card-src="<?= e($photo['image']['src']) ?>" data-card-srcset="<?= e($photo['image']['srcset']) ?>"<?= !empty($photo['generated']) ? ' data-card-generated' : '' ?>></button>
+                    <?php else: ?>
+                        <span class="product-card__indicator product-card__indicator--static<?= $index === 0 ? ' product-card__indicator--active' : '' ?>" aria-hidden="true"></span>
+                    <?php endif; ?>
+                <?php endfor; ?>
+            </div>
+        <?php endif; ?>
     </div>
     <div class="product-card__body">
         <h2 class="product-card__title" data-part="title">

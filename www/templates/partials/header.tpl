@@ -35,6 +35,11 @@
             <?php else: ?>
                 <a class="btn btn--ghost" href="<?= HOST ?>account/login">Войти</a>
             <?php endif; ?>
+            <button class="btn btn--ghost" type="button" data-modal="favorites-dialog" aria-label="Избранные товары" aria-haspopup="dialog">
+                <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+                    <use href="<?= asset('assets/img/icons/sprite.svg') ?>#heart"></use>
+                </svg>
+            </button>
             <a class="btn btn--ghost" href="<?= HOST ?>cart" data-cart-trigger>
                 <svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#cart"></use></svg>
                 <span class="visually-hidden">Корзина, товаров:</span> <span data-cart-count><?= (int)$cartCount ?></span>
@@ -43,6 +48,7 @@
         </div>
     </div>
 </header>
+<?php include ROOT . 'templates/components/favorites-dialog.tpl'; ?>
 <?php if (!isset($cart)): ?>
 <dialog class="modal cart-drawer" id="cart-drawer" data-cart-drawer data-cart-url="<?= HOST ?>cart/drawer" aria-labelledby="cart-drawer-title">
     <div class="modal__header">

@@ -3,7 +3,7 @@
 function getProductImages(int $productId): array
 {
     $stmt = getDB()->prepare(
-        'SELECT product_images.id, product_images.file_id, product_images.position, files.variants
+        'SELECT product_images.id, product_images.file_id, product_images.position, files.variants, files.original_name
          FROM product_images JOIN files ON files.id = product_images.file_id
          WHERE product_id = :id ORDER BY position, product_images.id'
     );

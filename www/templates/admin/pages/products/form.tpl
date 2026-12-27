@@ -53,7 +53,12 @@ $action = HOST . 'admin/products/' . ($product ? (int)$product['id'] . '/edit' :
                         <label class="image-field__remove"><input type="checkbox" name="remove_photos[]" value="<?= (int)$photo['id'] ?>" <?= in_array((string)$photo['id'], $input['remove_photos'] ?? [], true) ? 'checked' : '' ?>> Отвязать фото</label>
                     </div>
                 <?php endforeach; ?>
-                <div class="field"><label class="field__label" for="photos">Добавить фотографии</label><input class="input" type="file" id="photos" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple data-product-photos><p class="field__hint">JPG, PNG, WebP от 400×300 px. До <?= e(formatFileSize(IMAGE_MAX_UPLOAD_BYTES)) ?> на файл. Первая фотография используется как обложка.</p><div data-product-preview></div></div>
+                <div class="field">
+                    <label class="field__label" for="photos">Добавить фотографии</label>
+                    <input class="input" type="file" id="photos" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple data-product-photos aria-describedby="photos-hint">
+                    <p class="field__hint" id="photos-hint">JPG, PNG, WebP от 400×300 px. До <?= e(formatFileSize(IMAGE_MAX_UPLOAD_BYTES)) ?> на файл. Первая фотография станет обложкой. Плитка каталога показывает до четырёх первых фото.</p>
+                    <div data-product-preview></div>
+                </div>
                 <div class="field">
                     <label class="field__label" for="video_url">Ссылка на видео</label>
                     <input class="input" id="video_url" name="video_url" type="url" maxlength="2048"

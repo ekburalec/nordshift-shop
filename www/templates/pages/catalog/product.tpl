@@ -1,6 +1,12 @@
 <?php
 $pageTitle = $product['title'] . ' — NORDSHIFT';
 $pageDescription = truncateText($product['description'], 160);
+$summarySpecs = array_intersect_key($specifications, array_flip([
+    'Классификация',
+    'Тип двигателя',
+    'Объём двигателя (см³)',
+    'Мощность (л.с.)',
+]));
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -12,14 +18,24 @@ $pageDescription = truncateText($product['description'], 160);
     <div class="product-page">
         <section class="product-gallery" aria-label="Фото и видео товара" data-product-gallery>
             <?php if ($photos !== []): ?>
-                <button class="product-page__zoom" type="button" data-modal="gallery-dialog" aria-label="Увеличить изображение товара">
-                    <?php $image = $photos[0]['image']; $imageAlt = $product['title']; $imageClass = 'product-gallery__image'; $imageSizes = '(min-width: 900px) 55vw, 100vw'; $imagePriority = true; include ROOT . 'templates/components/responsive-image.tpl'; ?>
-                </button>
-                <?php if (count($photos) > 1): ?><div class="product-gallery__thumbnails"><?php foreach ($photos as $index => $photo): ?>
-                    <button class="product-gallery__thumbnail" type="button" data-gallery-source="<?= e($photo['image']['src']) ?>" data-gallery-srcset="<?= e($photo['image']['srcset']) ?>" aria-label="Фото <?= $index + 1 ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>">
-                        <?php $image = $photo['image']; $imageClass = 'product-gallery__thumbnail-image'; $imageAlt = ''; $imageSizes = '88px'; $imagePriority = false; include ROOT . 'templates/components/responsive-image.tpl'; ?>
+                <div class="product-gallery__photos<?= count($photos) > 1 ? ' product-gallery__photos--with-thumbnails' : '' ?>">
+                    <button class="product-page__zoom" type="button" data-modal="gallery-dialog" aria-label="Увеличить изображение товара">
+                        <?php $image = $photos[0]['image']; $imageAlt = $product['title']; $imageClass = 'product-gallery__image'; $imageSizes = '(min-width: 900px) 50vw, 100vw'; $imagePriority = true; include ROOT . 'templates/components/responsive-image.tpl'; ?>
+                        <span class="product-gallery__image-note" data-gallery-image-note<?= empty($photos[0]['generated']) ? ' hidden' : '' ?>>Сгенерированный ракурс</span>
+                        <span class="product-page__zoom-icon" aria-hidden="true">
+                            <svg class="icon" width="24" height="24" focusable="false"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#search"></use></svg>
+                        </span>
                     </button>
-                <?php endforeach; ?></div><?php endif; ?>
+                    <?php if (count($photos) > 1): ?>
+                        <div class="product-gallery__thumbnails" role="group" aria-label="Фотографии товара">
+                            <?php foreach ($photos as $index => $photo): ?>
+                                <button class="product-gallery__thumbnail" type="button" data-gallery-source="<?= e($photo['image']['src']) ?>" data-gallery-srcset="<?= e($photo['image']['srcset']) ?>" aria-label="<?= !empty($photo['generated']) ? 'Сгенерированный ракурс' : 'Фото' ?> <?= $index + 1 ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>"<?= !empty($photo['generated']) ? ' data-gallery-generated' : '' ?>>
+                                    <?php $image = $photo['image']; $imageClass = 'product-gallery__thumbnail-image'; $imageAlt = ''; $imageSizes = '64px'; $imagePriority = false; include ROOT . 'templates/components/responsive-image.tpl'; ?>
+                                </button>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
             <?php else: ?><div class="media-placeholder product-gallery__empty"><span>Фото пока нет</span></div><?php endif; ?>
             <?php if ($product['video_url'] !== ''): ?>
                 <div>
@@ -34,6 +50,13 @@ $pageDescription = truncateText($product['description'], 160);
                 <p class="product-purchase-panel__brand"><a href="<?= e($brandCatalogUrl) ?>"><?= e($product['brand_title']) ?></a></p>
             <?php endif; ?>
             <h1><?= e($product['title']) ?></h1>
+            <?php if ($summarySpecs !== []): ?>
+                <dl class="product-page__summary">
+                    <?php foreach ($summarySpecs as $label => $value): ?>
+                        <div><dt><?= e($label) ?></dt><dd><?= e((string)$value) ?></dd></div>
+                    <?php endforeach; ?>
+                </dl>
+            <?php endif; ?>
             <?php include ROOT . 'templates/components/product-purchase.tpl'; ?>
         </section>
     </div>

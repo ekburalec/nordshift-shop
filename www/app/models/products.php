@@ -65,6 +65,19 @@ function getProductById(int $id): array|false
     return $stmt->fetch();
 }
 
+function getPublishedProductsForFavorites(array $ids): array
+{
+    $stmt = getDB()->prepare(
+        "SELECT products.id, products.title, products.slug
+         FROM json_each(:ids) AS selected
+         JOIN products ON products.id = selected.value
+         WHERE products.status = 'published'
+         ORDER BY selected.key"
+    );
+    $stmt->execute([':ids' => json_encode($ids)]);
+    return $stmt->fetchAll();
+}
+
 // Физический остаток и активные резервы читаются одним запросом.
 function getProductStockAvailability(int $productId, ?int $variantId = null): array|false
 {
