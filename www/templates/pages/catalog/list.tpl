@@ -4,7 +4,11 @@
 <body>
 <?php include ROOT . 'templates/partials/header.tpl'; ?>
 <main id="main" class="storefront-page storefront-page--inner">
-    <nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки"><a href="<?= HOST ?>">Главная</a><span aria-hidden="true">/</span><span aria-current="page"><?= e($title) ?></span></nav>
+    <nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки">
+        <a href="<?= HOST ?>">Главная</a>
+        <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
+        <span aria-current="page"><?= e($title) ?></span>
+    </nav>
     <div class="storefront-page__heading"><h1>Каталог</h1><p>Техника, экипировка и детали для вашей зимы</p></div>
     <div class="catalog-page">
         <aside class="catalog-page__filters" aria-labelledby="catalog-filters-title">
@@ -97,7 +101,6 @@
                         <button class="catalog-toolbar__view-button<?= $layout === 'grid' ? ' catalog-toolbar__view-button--active' : '' ?>" type="button" data-catalog-layout="<?= e($layout) ?>" aria-label="<?= e($label) ?>" title="<?= e($label) ?>" aria-pressed="<?= $layout === 'grid' ? 'true' : 'false' ?>" aria-controls="catalog-results" disabled><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#<?= e($layout) ?>"></use></svg></button>
                     <?php endforeach; ?>
                 </div>
-                <?php include ROOT . 'templates/components/product-comparison-link.tpl'; ?>
             </div>
             <p class="visually-hidden" data-view-feedback role="status"></p>
             <div class="catalog-page__selection">

@@ -77,11 +77,18 @@ $cardPhotoCount = count($cardPhotos);
             <?php endif; ?>
         </div>
     </div>
-    <?php if ($product['root_slug'] === 'snowmobiles'): ?>
-        <div class="product-card__actions product-card__actions--comparison">
+    <div class="product-card__actions">
+        <button class="btn btn--ghost product-card__action product-card__favorite" type="button"
+            data-favorite="<?= (int)$product['id'] ?>" aria-pressed="false" aria-haspopup="dialog" title="В избранное">
+            <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+                <use href="<?= asset('assets/img/icons/sprite.svg') ?>#heart"></use>
+            </svg>
+            <span class="visually-hidden">В избранное: <?= e($product['title']) ?></span>
+        </button>
+        <?php if ($product['root_slug'] === 'snowmobiles'): ?>
             <?php $comparisonButtonClass = 'btn btn--ghost product-card__action product-card__compare'; ?>
             <?php $comparisonIconOnly = true; ?>
             <?php include ROOT . 'templates/components/product-comparison-button.tpl'; ?>
-        </div>
-    <?php endif; ?>
+        <?php endif; ?>
+    </div>
 </article>

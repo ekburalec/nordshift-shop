@@ -50,15 +50,35 @@
             <?php else: ?>
                 <a class="btn btn--ghost" href="<?= HOST ?>account/login">Войти</a>
             <?php endif; ?>
-            <button class="btn btn--ghost" type="button" data-modal="favorites-dialog" aria-label="Избранные товары" aria-haspopup="dialog">
-                <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
-                    <use href="<?= asset('assets/img/icons/sprite.svg') ?>#heart"></use>
-                </svg>
-            </button>
-            <a class="btn btn--ghost" href="<?= HOST ?>cart" data-cart-trigger>
-                <svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#cart"></use></svg>
-                <span class="visually-hidden">Корзина, товаров:</span> <span data-cart-count><?= (int)$cartCount ?></span>
-            </a>
+            <div class="store-header__shop-actions">
+                <button class="btn btn--ghost store-header__shop-action" type="button" data-modal="favorites-dialog" aria-haspopup="dialog">
+                    <span class="visually-hidden">Избранное, товаров:</span>
+                    <span class="store-header__shop-icon">
+                        <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+                            <use href="<?= asset('assets/img/icons/sprite.svg') ?>#heart"></use>
+                        </svg>
+                        <span class="store-header__count" data-favorite-count>0</span>
+                    </span>
+                </button>
+                <span class="btn store-header__shop-action" role="link" aria-disabled="true">
+                    <span class="visually-hidden">Сравнение, товаров:</span>
+                    <span class="store-header__shop-icon">
+                        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M5 20V10m7 10V4m7 16v-7"/>
+                        </svg>
+                        <span class="store-header__count" data-comparison-count>0</span>
+                    </span>
+                </span>
+                <a class="btn btn--ghost store-header__shop-action" href="<?= HOST ?>cart" data-cart-trigger>
+                    <span class="visually-hidden">Корзина, товаров:</span>
+                    <span class="store-header__shop-icon">
+                        <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
+                            <use href="<?= asset('assets/img/icons/sprite.svg') ?>#cart"></use>
+                        </svg>
+                        <span class="store-header__count" data-cart-count><?= (int)$cartCount ?></span>
+                    </span>
+                </a>
+            </div>
             <button type="button" class="btn btn--ghost" data-theme-toggle aria-label="Сменить тему"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#theme"></use></svg></button>
         </div>
     </div>

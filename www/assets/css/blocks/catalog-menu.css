@@ -13,19 +13,20 @@
 
 .catalog-menu--page {
 	position: relative;
+	display: block;
 	padding: 0;
 	background: transparent;
 	border: 0;
 	@media (max-width: 599px) {
-		order: 3;
-		flex-basis: 100%;
+		position: static;
 	}
 }
 
 .catalog-menu--page > summary {
 	list-style: none;
+
 	@media (max-width: 599px) {
-		justify-content: flex-start;
+		padding-inline: var(--space-3);
 	}
 }
 
