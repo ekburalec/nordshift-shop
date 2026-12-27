@@ -8,7 +8,7 @@ try {
     if (deleteProduct($productId)) {
         setFlash('success', 'Товар удалён.');
     } elseif (getProductById($productId)) {
-        setFlash('error', 'Товар связан с резервом или ещё нужен для возврата в остаток. Его можно снять с публикации.');
+        setFlash('error', 'Товар связан с резервом, действующим предзаказом или возвратом в остаток. Его можно снять с публикации.');
     } else {
         setFlash('error', 'Товар уже удалён.');
     }

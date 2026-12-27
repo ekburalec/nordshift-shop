@@ -7,7 +7,11 @@
     <nav class="storefront-page__breadcrumbs" aria-label="Хлебные крошки">
         <a href="<?= HOST ?>">Главная</a>
         <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
-        <span aria-current="page"><?= e($title) ?></span>
+        <?php foreach ($categoryAncestors as $ancestor): ?>
+            <a href="<?= HOST ?>catalog?category=<?= e($ancestor['slug']) ?>"><?= e($ancestor['title']) ?></a>
+            <?php include ROOT . 'templates/components/breadcrumb-arrow.tpl'; ?>
+        <?php endforeach; ?>
+        <span aria-current="page"><?= e($selectedCategory['title'] ?? $title) ?></span>
     </nav>
     <div class="storefront-page__heading"><h1>Каталог</h1><p>Техника, экипировка и детали для вашей зимы</p></div>
     <div class="catalog-page">

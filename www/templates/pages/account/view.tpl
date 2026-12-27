@@ -36,7 +36,7 @@ $pageDescription = 'Личный кабинет покупателя NORDSHIFT.'
                     <?php foreach ($order['items'] as $item): ?>
                         <li>
                             <?= e($item['product_title']) ?><?php if ($item['variant_label'] !== ''): ?>, <?= e($item['variant_label']) ?><?php endif; ?>
-                            · <?= (int)$item['quantity'] ?>&nbsp;шт.
+                            · <?= (int)$item['quantity'] ?>&nbsp;шт.<?= $item['is_preorder'] ? ' · Предзаказ' : '' ?>
                         </li>
                     <?php endforeach; ?>
                 </ul>

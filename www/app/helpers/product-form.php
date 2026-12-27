@@ -24,6 +24,7 @@ function productFormInput(): array
     $input['size_chart'] = ($category['slug'] ?? '') === 'equipment' && is_string($_POST['size_chart'] ?? null)
         ? postText('size_chart') : '';
     $input['variants'] = productVariantInput($_POST['variants'] ?? []);
+    $input['preorder_enabled'] = (int)(($_POST['preorder_enabled'] ?? null) === '1');
     $input['collections'] = [];
     if (($category['slug'] ?? '') === 'snowmobiles' && is_array($_POST['collections'] ?? null)) {
         $input['collections'] = array_values(array_filter(array_keys(getManualSnowmobileCollections()),
@@ -84,7 +85,7 @@ function renderProductForm(?array $product): void
     $input = $product === null ? [
         'title' => '', 'slug' => '', 'price' => '', 'description' => '', 'status' => 'draft',
         'category_id' => 0, 'brand_id' => 0, 'specifications' => [], 'collections' => [],
-        'variants' => [], 'stock' => '', 'size_chart' => '', 'video_url' => '',
+        'variants' => [], 'stock' => '', 'size_chart' => '', 'video_url' => '', 'preorder_enabled' => 0,
     ] : $product;
     if ($product !== null) {
         $input['specifications'] = json_decode($product['specifications'], true) ?: [];

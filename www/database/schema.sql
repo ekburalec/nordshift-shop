@@ -104,7 +104,7 @@ CREATE TABLE order_items (
     quantity INTEGER NOT NULL CHECK (quantity > 0),
     line_total INTEGER NOT NULL CHECK (line_total = unit_price * quantity)
     , stock_reservation_state TEXT
-    CHECK (stock_reservation_state IN ('active', 'released', 'consumed')));
+    CHECK (stock_reservation_state IN ('active', 'released', 'consumed')), is_preorder INTEGER NOT NULL DEFAULT 0 CHECK (is_preorder IN (0, 1)));
 
 CREATE INDEX idx_order_items_active_reservations
     ON order_items(product_id, variant_id)
@@ -212,7 +212,7 @@ CREATE TABLE product_variants (
     color TEXT NOT NULL DEFAULT '',
     configuration TEXT NOT NULL DEFAULT '',
     price INTEGER NOT NULL CHECK (price >= 0),
-    stock INTEGER NOT NULL CHECK (stock >= 0),
+    stock INTEGER NOT NULL CHECK (stock >= 0), preorder_enabled INTEGER NOT NULL DEFAULT 0 CHECK (preorder_enabled IN (0, 1)),
     CHECK (size <> '' OR color <> '' OR configuration <> ''),
     UNIQUE (product_id, size, color, configuration)
 );
@@ -229,7 +229,7 @@ CREATE TABLE products (
     status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published')),
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-    , collections TEXT NOT NULL DEFAULT '[]', stock INTEGER CHECK (stock >= 0), size_chart TEXT NOT NULL DEFAULT '', video_url TEXT NOT NULL DEFAULT '');
+    , collections TEXT NOT NULL DEFAULT '[]', stock INTEGER CHECK (stock >= 0), size_chart TEXT NOT NULL DEFAULT '', video_url TEXT NOT NULL DEFAULT '', preorder_enabled INTEGER NOT NULL DEFAULT 0 CHECK (preorder_enabled IN (0, 1)));
 
 CREATE INDEX idx_products_brand ON products(brand_id);
 

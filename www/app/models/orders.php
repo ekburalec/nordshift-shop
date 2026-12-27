@@ -3,7 +3,8 @@
 function getOrders(?string $number, string $status): array
 {
     $stmt = getDB()->prepare(
-        'SELECT id, created_at, customer_name, payment_method, status, items_total
+        'SELECT id, created_at, customer_name, payment_method, status, items_total,
+                EXISTS (SELECT 1 FROM order_items WHERE order_id = orders.id AND is_preorder = 1) AS has_preorder
          FROM orders
          WHERE (:number IS NULL OR id = :number)
            AND (:status = \'\' OR status = :status)
@@ -30,7 +31,7 @@ function getCustomerOrders(int $customerUserId): array
 {
     $stmt = getDB()->prepare(
         'SELECT orders.id, orders.created_at, orders.status, orders.items_total,
-                order_items.product_title, order_items.variant_label, order_items.quantity
+                order_items.product_title, order_items.variant_label, order_items.quantity, order_items.is_preorder
          FROM orders
          LEFT JOIN order_items ON order_items.order_id = orders.id
          WHERE orders.customer_user_id = :customer_user_id
@@ -53,6 +54,7 @@ function getCustomerOrders(int $customerUserId): array
                 'product_title' => $row['product_title'],
                 'variant_label' => $row['variant_label'],
                 'quantity' => $row['quantity'],
+                'is_preorder' => $row['is_preorder'],
             ];
         }
     }
@@ -63,7 +65,7 @@ function getCustomerOrders(int $customerUserId): array
 function getOrderItems(int $orderId): array
 {
     $stmt = getDB()->prepare(
-        'SELECT product_title, variant_label, unit_price, quantity, line_total
+        'SELECT product_title, variant_label, unit_price, quantity, line_total, is_preorder
          FROM order_items WHERE order_id = :order_id ORDER BY id'
     );
     $stmt->execute(['order_id' => $orderId]);
@@ -82,22 +84,24 @@ function getOrderStatusHistory(int $orderId): array
     return $stmt->fetchAll();
 }
 
-function getOrderStockItems(int $orderId, string $state): array
+function getOrderStockItems(int $orderId, ?string $state): array
 {
     $stmt = getDB()->prepare(
         'SELECT product_id, variant_id, quantity FROM order_items
-         WHERE order_id = :order_id AND stock_reservation_state = :state ORDER BY id'
+         WHERE order_id = :order_id AND stock_reservation_state IS :state
+           AND (:state IS NOT NULL OR is_preorder = 1) ORDER BY id'
     );
     $stmt->execute(['order_id' => $orderId, 'state' => $state]);
 
     return $stmt->fetchAll();
 }
 
-function updateOrderStockState(int $orderId, string $fromState, string $toState): void
+function updateOrderStockState(int $orderId, ?string $fromState, string $toState): void
 {
     $stmt = getDB()->prepare(
         'UPDATE order_items SET stock_reservation_state = :to_state
-         WHERE order_id = :order_id AND stock_reservation_state = :from_state'
+         WHERE order_id = :order_id AND stock_reservation_state IS :from_state
+           AND (:from_state IS NOT NULL OR is_preorder = 1)'
     );
     $stmt->execute(['order_id' => $orderId, 'from_state' => $fromState, 'to_state' => $toState]);
 }
@@ -193,9 +197,9 @@ function insertOrderItems(int $orderId, array $items): void
 {
     $stmt = getDB()->prepare(
         'INSERT INTO order_items (order_id, product_id, variant_id, product_title, variant_label, unit_price, quantity,
-                                  line_total, stock_reservation_state)
+                                  line_total, stock_reservation_state, is_preorder)
          VALUES (:order_id, :product_id, :variant_id, :product_title, :variant_label, :unit_price, :quantity,
-                 :line_total, :stock_reservation_state)'
+                 :line_total, :stock_reservation_state, :is_preorder)'
     );
     foreach ($items as $item) {
         $stmt->execute([
@@ -207,7 +211,8 @@ function insertOrderItems(int $orderId, array $items): void
             'unit_price' => $item['price'],
             'quantity' => $item['quantity'],
             'line_total' => $item['subtotal'],
-            'stock_reservation_state' => $item['stock'] === null ? null : 'active',
+            'stock_reservation_state' => $item['is_preorder'] || $item['stock'] === null ? null : 'active',
+            'is_preorder' => (int)$item['is_preorder'],
         ]);
     }
 }

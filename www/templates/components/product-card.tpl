@@ -1,5 +1,6 @@
 <?php
 $cardStock = $product['variant_available_stock'] ?? $product['available_stock'];
+$cardPreorder = productCanPreorder($cardStock, (bool)($product['variant_preorder'] ?? $product['preorder_enabled']));
 $cardPhotoLimit = 4;
 $cardPhotos = array_slice($product['photos'], 0, $cardPhotoLimit);
 $cardPhotoCount = count($cardPhotos);
@@ -48,7 +49,7 @@ $cardPhotoCount = count($cardPhotos);
         </h2>
         <div class="product-card__meta">
             <span class="product-card__availability" data-part="availability">
-                <span class="product-card__availability-mark" aria-hidden="true"></span><?= e(productStockLabel($cardStock)) ?>
+                <span class="product-card__availability-mark" aria-hidden="true"></span><?= e(productStockLabel($cardStock, $cardPreorder)) ?>
             </span>
             <p class="product-card__review-count" data-part="review_count">Нет оценок</p>
         </div>
@@ -72,7 +73,7 @@ $cardPhotoCount = count($cardPhotos);
                     <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
                     <input type="hidden" name="variant_id" value="0">
                     <button class="btn btn--secondary product-card__purchase-action" data-part="purchase_action"
-                        type="submit" name="operation" value="add" <?= $product['available_stock'] === 0 ? 'disabled' : '' ?>>В корзину</button>
+                        type="submit" name="operation" value="add" <?= $cardStock === 0 && !$cardPreorder ? 'disabled' : '' ?>><?= $cardPreorder ? 'Предзаказать' : 'В корзину' ?></button>
                 </form>
             <?php endif; ?>
         </div>

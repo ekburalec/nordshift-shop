@@ -14,10 +14,15 @@ function sendOrderConfirmation(int $orderId): void
 
         $subject = APP_NAME . ': заказ №' . $orderId . ' оформлен';
         $lines = ['Ваш заказ №' . $orderId . ' оформлен.', '', 'Состав заказа:'];
+        $hasPreorder = false;
         foreach (getOrderItems($orderId) as $item) {
             $title = $item['product_title'];
             if ($item['variant_label'] !== '') {
                 $title .= ' (' . $item['variant_label'] . ')';
+            }
+            if ($item['is_preorder']) {
+                $title .= ' · Предзаказ';
+                $hasPreorder = true;
             }
             $lines[] = $title . ' — ' . $item['quantity'] . ' шт. × ' . formatPrice($item['unit_price'])
                 . ' = ' . formatPrice($item['line_total']);
@@ -28,6 +33,9 @@ function sendOrderConfirmation(int $orderId): void
         $lines[] = 'Сумма товаров: ' . formatPrice($order['items_total']);
         $lines[] = 'Способ получения: ' . ($isTransport ? 'Транспортная компания' : 'Самовывоз');
         $lines[] = 'Способ оплаты: ' . orderPaymentLabels()[$order['payment_method']];
+        if ($hasPreorder) {
+            $lines[] = 'Заказ будет готов целиком после поступления позиций под предзаказ. Срок уточнит менеджер.';
+        }
         if ($isTransport) {
             $lines[] = 'Стоимость доставки: По согласованию';
         }

@@ -12,9 +12,15 @@
     <button class="btn btn--ghost" type="button" data-variant-remove hidden aria-label="Удалить вариант">
         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#trash"></use></svg>
     </button>
-    <?php if ($savedVariant !== null): ?>
-        <p class="field__hint" id="variant-stock-<?= (int)$variantIndex ?>">
+    <p class="field__hint"<?= $savedVariant !== null ? ' id="variant-stock-' . (int)$variantIndex . '"' : '' ?>>
+        <label class="field__control">
+            <input type="checkbox" name="variants[<?= e((string)$variantIndex) ?>][preorder_enabled]" value="1"
+                <?= !empty($variant['preorder_enabled']) ? 'checked' : '' ?>>
+            Разрешить предзаказ варианта
+        </label>
+        <?php if ($savedVariant !== null): ?>
+            <br>
             На складе <?= (int)$savedVariant['stock'] ?>, в резерве <?= (int)$savedVariant['reserved_stock'] ?>, доступно <?= (int)$savedVariant['available_stock'] ?>.
-        </p>
-    <?php endif; ?>
+        <?php endif; ?>
+    </p>
 </div>

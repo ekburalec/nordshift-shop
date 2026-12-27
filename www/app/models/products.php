@@ -29,13 +29,15 @@ function getPublishedProducts(string $category = '', string $brand = '', string 
             FROM product_variants v LEFT JOIN reservations r ON r.product_id = v.product_id AND r.variant_id = v.id
          ), variants AS (
             SELECT product_id, COUNT(*) AS variant_count, CAST(TOTAL(available_stock) AS INTEGER) AS variant_available_stock,
+                   MAX(CASE WHEN available_stock = 0 THEN preorder_enabled ELSE 0 END) AS variant_preorder,
                    COALESCE(MIN(CASE WHEN available_stock > 0 THEN price END), MIN(price)) AS variant_price,
                    json_group_array(DISTINCT size) AS variant_sizes,
                    json_group_array(DISTINCT color) AS variant_colors
             FROM variant_inventory GROUP BY product_id
          ) SELECT products.*, categories.title AS category_title, categories.slug AS category_slug, tree.root_slug AS root_slug,
                 CASE WHEN products.stock IS NOT NULL THEN MAX(0, products.stock - COALESCE(r.quantity, 0)) END AS available_stock,
-                variants.variant_count, variants.variant_available_stock, variants.variant_price, variants.variant_sizes, variants.variant_colors,
+                variants.variant_count, variants.variant_available_stock, variants.variant_preorder,
+                variants.variant_price, variants.variant_sizes, variants.variant_colors,
                 brands.title AS brand_title, brands.slug AS brand_slug
          FROM products JOIN categories ON categories.id = products.category_id
          JOIN brands ON brands.id = products.brand_id JOIN tree ON tree.id=categories.id
@@ -172,11 +174,11 @@ function createProduct(array $data): int
     $pdo = getDB();
     $stmt = $pdo->prepare(
         'INSERT INTO products (category_id, brand_id, title, slug, price, description, specifications, status, collections,
-                               stock, size_chart, video_url)
+                               stock, size_chart, video_url, preorder_enabled)
          VALUES (:category_id, :brand_id, :title, :slug, :price, :description, :specifications, :status, :collections,
-                 :stock, :size_chart, :video_url)'
+                 :stock, :size_chart, :video_url, :preorder_enabled)'
     );
-    $stmt->execute($data + ['collections' => '[]', 'stock' => null, 'size_chart' => '', 'video_url' => '']);
+    $stmt->execute($data + ['collections' => '[]', 'stock' => null, 'size_chart' => '', 'video_url' => '', 'preorder_enabled' => 0]);
     return (int)$pdo->lastInsertId();
 }
 
@@ -187,9 +189,10 @@ function updateProduct(int $id, array $data): void
          slug = :slug, price = :price, description = :description, specifications = :specifications,
          status = :status, collections = COALESCE(:collections, collections), stock = :stock,
          size_chart = :size_chart, video_url = COALESCE(:video_url, video_url),
+         preorder_enabled = COALESCE(:preorder_enabled, preorder_enabled),
          updated_at = datetime(\'now\') WHERE id = :id'
     );
-    $stmt->execute($data + ['id' => $id, 'collections' => null, 'stock' => null, 'size_chart' => '', 'video_url' => null]);
+    $stmt->execute($data + ['id' => $id, 'collections' => null, 'stock' => null, 'size_chart' => '', 'video_url' => null, 'preorder_enabled' => null]);
     if ($stmt->rowCount() === 0) {
         throw new DomainException('Товар уже удалён.');
     }
@@ -202,7 +205,8 @@ function deleteProduct(int $id): bool
              SELECT 1 FROM order_items AS item JOIN orders AS shop_order ON shop_order.id = item.order_id
              WHERE item.product_id = products.id
                AND (item.stock_reservation_state = 'active'
-                    OR (item.stock_reservation_state = 'consumed' AND shop_order.status <> 'completed'))
+                    OR (item.stock_reservation_state = 'consumed' AND shop_order.status <> 'completed')
+                    OR (item.is_preorder = 1 AND item.stock_reservation_state IS NULL))
          )"
     );
     $stmt->execute(['id' => $id]);

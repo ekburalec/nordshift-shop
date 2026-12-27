@@ -15,6 +15,7 @@ function currentCartOffer(int $productId, int $variantId): ?array
     }
     $offer['price'] = (int)($offer['variant_price'] ?? $offer['price']);
     $offer['variant'] = $variantId === 0 ? '' : productVariantLabel($offer);
+    $offer['is_preorder'] = productCanPreorder($offer['available_stock'], (bool)$offer['preorder_enabled']);
     return $offer;
 }
 
@@ -37,8 +38,11 @@ function changeCart(int $productId, int $variantId, string $operation): ?string
     if ($offer === null) {
         return 'Этот товар или вариант сейчас недоступен.';
     }
+    if ($line !== null && (bool)($line['is_preorder'] ?? false) !== $offer['is_preorder']) {
+        return 'Условия покупки изменились. Удалите позицию и добавьте её заново.';
+    }
     $quantity = ($line['quantity'] ?? 0) + 1;
-    if ($offer['available_stock'] !== null && $quantity > $offer['available_stock']) {
+    if (!$offer['is_preorder'] && $offer['available_stock'] !== null && $quantity > $offer['available_stock']) {
         return 'Доступно ' . $offer['available_stock'] . ' шт.';
     }
     if ($quantity > CART_QUANTITY_LIMIT || ($line === null && count($_SESSION['cart'] ?? []) >= CART_LINE_LIMIT)) {
@@ -46,6 +50,7 @@ function changeCart(int $productId, int $variantId, string $operation): ?string
     }
     $_SESSION['cart'][$key] = [
         'product_id' => $productId, 'variant_id' => $variantId, 'quantity' => $quantity,
+        'is_preorder' => $offer['is_preorder'],
         'title' => $offer['title'], 'variant' => $offer['variant'], 'price' => $line['price'] ?? $offer['price'],
     ];
     return null;
@@ -56,16 +61,20 @@ function getCartView(): array
     $items = [];
     $total = 0;
     $hasUnavailable = false;
+    $hasPreorder = false;
     $photos = [];
     foreach ($_SESSION['cart'] ?? [] as $line) {
         $productId = $line['product_id'];
         $offer = currentCartOffer($productId, $line['variant_id']);
         $stock = $offer['available_stock'] ?? null;
+        $preorder = (bool)($line['is_preorder'] ?? false);
+        $hasPreorder = $hasPreorder || $preorder;
         $quantity = $line['quantity'];
         $price = $offer['price'] ?? null;
         $error = match (true) {
             $offer === null => 'Товар или выбранный вариант больше недоступен.',
-            $stock !== null && $quantity > $stock => 'Доступно ' . $stock . ' шт. Уменьшите количество.',
+            $preorder !== $offer['is_preorder'] => 'Условия покупки изменились. Удалите позицию и добавьте её заново.',
+            !$preorder && $stock !== null && $quantity > $stock => 'Доступно ' . $stock . ' шт. Уменьшите количество.',
             $price !== null && $price > intdiv(PHP_INT_MAX - $total, $quantity) => 'Уменьшите количество для расчёта суммы.',
             default => '',
         };
@@ -79,10 +88,10 @@ function getCartView(): array
             'title' => $offer['title'] ?? $line['title'], 'variant' => $offer['variant'] ?? $line['variant'],
             'slug' => $offer['slug'] ?? null,
             'photo' => $photos[$productId] ?? null, 'price' => $price, 'subtotal' => $subtotal, 'error' => $error,
-            'stock' => $stock,
+            'stock' => $stock, 'is_preorder' => $preorder,
             'price_changed' => $price !== null && $price !== $line['price'],
-            'can_increase' => $error === '' && $quantity < min($stock ?? CART_QUANTITY_LIMIT, CART_QUANTITY_LIMIT),
+            'can_increase' => $error === '' && $quantity < min($preorder ? CART_QUANTITY_LIMIT : ($stock ?? CART_QUANTITY_LIMIT), CART_QUANTITY_LIMIT),
         ]);
     }
-    return ['items' => $items, 'total' => $total, 'has_unavailable' => $hasUnavailable];
+    return ['items' => $items, 'total' => $total, 'has_unavailable' => $hasUnavailable, 'has_preorder' => $hasPreorder];
 }
