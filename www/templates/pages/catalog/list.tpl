@@ -66,7 +66,7 @@
                 <a class="btn btn--link" href="<?= e($resetUrl) ?>">Сбросить фильтры</a>
             </form>
         </aside>
-        <section id="catalog-results" class="product-collection product-collection--grid" aria-label="Товары">
+        <section id="catalog-results" class="product-collection product-collection--grid" aria-label="Товары" data-product-view="grid">
             <div class="catalog-toolbar">
                 <p class="visually-hidden catalog-toolbar__result-count" role="status">Найдено: <?= (int)$resultCount ?>. Показано: <?= count($products) ?></p>
                 <form class="catalog-toolbar__sort" method="get" action="<?= HOST ?>catalog#catalog-results" data-sort-form>
@@ -94,10 +94,12 @@
                 </form>
                 <div class="catalog-toolbar__view-mode" role="group" aria-label="Вид каталога">
                     <?php foreach (['grid'=>'Плитка','list'=>'Список','table'=>'Таблица'] as $layout => $label): ?>
-                        <button class="catalog-toolbar__view-button<?= $layout === 'grid' ? ' catalog-toolbar__view-button--active' : '' ?>" type="button" aria-label="<?= e($label) ?>" title="<?= e($label) ?>" aria-pressed="<?= $layout === 'grid' ? 'true' : 'false' ?>" <?= $layout === 'grid' ? 'aria-disabled="true"' : 'disabled' ?>><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#<?= e($layout) ?>"></use></svg></button>
+                        <button class="catalog-toolbar__view-button<?= $layout === 'grid' ? ' catalog-toolbar__view-button--active' : '' ?>" type="button" data-catalog-layout="<?= e($layout) ?>" aria-label="<?= e($label) ?>" title="<?= e($label) ?>" aria-pressed="<?= $layout === 'grid' ? 'true' : 'false' ?>" aria-controls="catalog-results" disabled><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#<?= e($layout) ?>"></use></svg></button>
                     <?php endforeach; ?>
                 </div>
+                <?php include ROOT . 'templates/components/product-comparison-link.tpl'; ?>
             </div>
+            <p class="visually-hidden" data-view-feedback role="status"></p>
             <div class="catalog-page__selection">
                 <p><?= e($title) ?><?= $brandTitle ? ' — ' . e($brandTitle) : '' ?><?= $collectionTitle ? ' — ' . e($collectionTitle) : '' ?><?php if ($searchQuery !== ''): ?> / Поиск «<?= e($searchQuery) ?>»<?php endif; ?></p>
                 <button class="btn btn--link" type="button" disabled>Сохранить поиск</button>

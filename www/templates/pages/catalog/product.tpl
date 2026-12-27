@@ -58,6 +58,7 @@ $summarySpecs = array_intersect_key($specifications, array_flip([
                 </dl>
             <?php endif; ?>
             <?php include ROOT . 'templates/components/product-purchase.tpl'; ?>
+            <?php include ROOT . 'templates/components/product-comparison-link.tpl'; ?>
         </section>
     </div>
     <div class="product-page__details">

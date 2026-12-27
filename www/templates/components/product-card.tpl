@@ -77,4 +77,11 @@ $cardPhotoCount = count($cardPhotos);
             <?php endif; ?>
         </div>
     </div>
+    <?php if ($product['root_slug'] === 'snowmobiles'): ?>
+        <div class="product-card__actions product-card__actions--comparison">
+            <?php $comparisonButtonClass = 'btn btn--ghost product-card__action product-card__compare'; ?>
+            <?php $comparisonIconOnly = true; ?>
+            <?php include ROOT . 'templates/components/product-comparison-button.tpl'; ?>
+        </div>
+    <?php endif; ?>
 </article>

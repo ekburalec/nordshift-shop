@@ -387,6 +387,20 @@
 	display: none;
 }
 
+.product-card--grid .product-card__actions--comparison {
+	grid-area: info;
+	place-self: end end;
+	display: flex;
+}
+
+.product-card--grid:has(.product-card__actions--comparison) .product-card__meta {
+	padding-inline-end: var(--control-hit);
+}
+
+.product-card__compare[aria-pressed="true"] {
+	border-color: currentColor;
+}
+
 .product-card--grid .product-card__star:not(:first-child) {
 	display: none;
 }

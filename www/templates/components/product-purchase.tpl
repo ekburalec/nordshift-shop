@@ -31,6 +31,11 @@
             </svg>
             <span data-favorite-label>В избранное</span>
         </button>
+        <?php if ($canCompare): ?>
+            <?php $comparisonButtonClass = 'btn btn--secondary product-page__compare'; ?>
+            <?php $comparisonIconOnly = false; ?>
+            <?php include ROOT . 'templates/components/product-comparison-button.tpl'; ?>
+        <?php endif; ?>
         <?php if ($sizeChart): ?>
             <button class="btn btn--secondary" type="button" data-modal="size-chart-dialog">Таблица размеров</button>
         <?php endif; ?>

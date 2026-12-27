@@ -39,6 +39,7 @@ import { initProductGallery } from './modules/product-gallery.js';
 import { initProductPurchase } from './modules/product-purchase.js';
 import { initCartDrawer } from './modules/cart-drawer.js';
 import { initFavorites } from './modules/favorites.js';
+import { initProductComparison } from './modules/product-comparison.js';
 import { initCheckoutForm } from './modules/checkout-form.js';
 import { initTestDrive } from './modules/test-drive.js';
 import { initPrototypeNewsletter as initNewsletter } from './modules/prototype-newsletter.js';
@@ -74,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initProductPurchase();
 	initCartDrawer();
 	initFavorites();
+	initProductComparison();
 	initCheckoutForm();
 	initTestDrive();
 	initNewsletter();
