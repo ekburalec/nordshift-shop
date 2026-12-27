@@ -60,7 +60,7 @@
                         <span class="store-header__count" data-favorite-count>0</span>
                     </span>
                 </button>
-                <span class="btn store-header__shop-action" role="link" aria-disabled="true">
+                <a class="btn btn--ghost store-header__shop-action" href="<?= HOST ?>catalog/compare" data-comparison-link>
                     <span class="visually-hidden">Сравнение, товаров:</span>
                     <span class="store-header__shop-icon">
                         <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -68,7 +68,7 @@
                         </svg>
                         <span class="store-header__count" data-comparison-count>0</span>
                     </span>
-                </span>
+                </a>
                 <a class="btn btn--ghost store-header__shop-action" href="<?= HOST ?>cart" data-cart-trigger>
                     <span class="visually-hidden">Корзина, товаров:</span>
                     <span class="store-header__shop-icon">

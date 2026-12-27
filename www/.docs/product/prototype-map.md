@@ -289,13 +289,14 @@
 | `home.html` | `templates/pages/home.tpl` | Phase 1, `/` |
 | `catalog.html` | `templates/pages/catalog/list.tpl` | Phase 1, `/catalog` |
 | `product.html` | `templates/pages/catalog/product.tpl` | Phase 1, `/product/{slug}` |
+| `ui/app-components.html#comparison-table` | `templates/pages/catalog/compare.tpl` | Phase 11, таблица и переключатель «Только различия» на `/catalog/compare` |
 | `cart.html` | `templates/pages/cart/index.tpl` + компоненты оформления | Запланирован |
 | `admin/products.html` | `templates/admin/pages/products/list.tpl` | Phase 1, `/admin/products` |
 | `admin/product-form.html` | `templates/admin/pages/products/form.tpl` | Phase 1, создание и редактирование |
 | `admin/orders.html` | `templates/admin/pages/orders/list.tpl` | Запланирован |
 | `admin/order.html` | `templates/admin/pages/orders/show.tpl` | Запланирован |
 
-Отдельное сравнение, гараж как страница, самостоятельные страницы брендов
+Гараж как страница, самостоятельные страницы брендов
 и дашборд отложены. В первой фазе снимок `prototypes/assets/`
 перенесён в `assets/` с сохранением существующих модулей приложения. Рабочие страницы используют данные SQLite и подключают только активные модули. Функции прототипов вне Phase 1 остаются в статических прототипах.
 
@@ -339,7 +340,7 @@
 | `blocks/check-group.css` | `.check-group` | Группа проверок целостности | Шаблоны: `admin/pages/system.tpl`, `admin/pages/files/check.tpl` |
 | `blocks/checkout-form.css` | `.checkout-form` | Форма заказа | `cart.html`, `ui/app-components.html` |
 | `blocks/chip.css` | `.chip` | Чип фильтра | `ui/app-components.html`, `ui/general.html` |
-| `blocks/comparison-table.css` | `.comparison-table` | Сравнение товаров | `ui/app-components.html` |
+| `blocks/comparison-table.css` | `.comparison-table` | Сравнение товаров | `ui/app-components.html#comparison-table`, рабочая страница `/catalog/compare` |
 | `blocks/compatibility-panel.css` | `.compatibility-panel` | Проверка совместимости | `ui/app-components.html` |
 | `blocks/component-feedback.css` | `.component-feedback` | Сообщение о состоянии компонента | `ui/app-components.html` |
 | `blocks/copy-field.css` | `.copy-field` | Поле с копированием | Шаблоны: `admin/pages/pages/form.tpl` |

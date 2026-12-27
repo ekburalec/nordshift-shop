@@ -8,6 +8,11 @@ if (($segments[1] ?? '') === 'favorites') {
     return;
 }
 
+if (($segments[1] ?? '') === 'compare') {
+    require ROOT . 'app/controllers/catalog/compare.php';
+    return;
+}
+
 if (isset($segments[1])) {
     abort404();
 }
