@@ -26,7 +26,7 @@ function checkoutOrderInput(array $post): array
     foreach ([
         'customer_first_name' => ORDER_NAME_PART_LIMIT, 'customer_last_name' => ORDER_NAME_PART_LIMIT,
         'customer_phone' => 24, 'customer_email' => 254,
-        'delivery_method' => 9, 'delivery_city' => 120, 'delivery_address' => 300,
+        'delivery_method' => 9, 'delivery_city' => 120, 'delivery_address' => 300, 'delivery_quote' => 32,
         'payment_method' => 10, 'customer_comment' => 1000,
     ] as $field => $limit) {
         $value = $post[$field] ?? '';
@@ -35,6 +35,20 @@ function checkoutOrderInput(array $post): array
             : '';
     }
     return $input;
+}
+
+function checkoutDeliveryAddressErrors(array $input): array
+{
+    $errors = [];
+    $city = $input['delivery_city'] ?? '';
+    $address = $input['delivery_address'] ?? '';
+    if ($city === '' || mb_strlen($city) > 120) {
+        $errors['delivery_city'] = 'Введите населённый пункт, до 120 символов.';
+    }
+    if ($address === '' || mb_strlen($address) > 300) {
+        $errors['delivery_address'] = 'Введите адрес, до 300 символов.';
+    }
+    return $errors;
 }
 
 function validateOrderData(array $input): array
@@ -70,14 +84,7 @@ function validateOrderData(array $input): array
     }
 
     if ($delivery === 'transport') {
-        $city = $input['delivery_city'] ?? '';
-        $address = $input['delivery_address'] ?? '';
-        if ($city === '' || mb_strlen($city) > 120) {
-            $errors['delivery_city'] = 'Введите населённый пункт, до 120 символов.';
-        }
-        if ($address === '' || mb_strlen($address) > 300) {
-            $errors['delivery_address'] = 'Введите адрес, до 300 символов.';
-        }
+        $errors += checkoutDeliveryAddressErrors($input);
     }
 
     if (!in_array($input['payment_method'] ?? '', ['invoice', 'on-receipt'], true)) {

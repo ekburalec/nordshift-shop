@@ -17,6 +17,28 @@ if ($checkout) {
     }
 }
 
+$checkoutInput = $retry['input'] ?? [
+    'delivery_method' => 'pickup',
+    'payment_method' => $cart['has_preorder'] ? 'on-receipt' : 'invoice',
+];
+$deliveryQuoteToken = '';
+$deliveryLabel = formatPrice(0);
+if ($checkoutInput['delivery_method'] === 'transport') {
+    $deliveryLabel = 'Укажите адрес доставки';
+    if ($checkoutKey !== null && checkoutDeliveryAddressErrors($checkoutInput) === []) {
+        $terms = checkoutDeliveryTerms($_SESSION['checkout_form'], $checkoutInput);
+        if ($terms === null) {
+            // После отправки без расчёта показываем условия, которые можно подтвердить.
+            $deliveryQuoteToken = rememberCheckoutDelivery($checkoutInput, null);
+        } else {
+            $deliveryQuoteToken = $checkoutInput['delivery_quote'];
+        }
+        $deliveryLabel = ($terms['status'] ?? null) === 'quoted'
+            ? formatPekDeliveryQuote($terms['cost_kopecks'], $terms['days_min'], $terms['days_max'])
+            : 'По согласованию';
+    }
+}
+
 renderTemplate('pages/cart.tpl', [
     'storefront' => true,
     'catalogNavigation' => getCategoryTree(),
@@ -26,8 +48,7 @@ renderTemplate('pages/cart.tpl', [
     'checkoutKey' => $checkoutKey,
     'consentPage' => $consentPage,
     'checkoutErrors' => $retry['errors'] ?? [],
-    'checkoutInput' => $retry['input'] ?? [
-        'delivery_method' => 'pickup',
-        'payment_method' => $cart['has_preorder'] ? 'on-receipt' : 'invoice',
-    ],
+    'checkoutInput' => $checkoutInput,
+    'deliveryLabel' => $deliveryLabel,
+    'deliveryQuoteToken' => $deliveryQuoteToken,
 ]);

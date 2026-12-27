@@ -153,6 +153,14 @@ return function (PDO $pdo): void {
 
 ### `orders`, `order_items`, `order_status_history` — заказы
 
+Миграция `2026_12_27_210000_add_order_delivery_terms.sql` добавляет снимок
+условий получения в `orders`. `delivery_status` принимает `pickup`, `quoted`
+или `manual`; у старых заказов сохраняется `NULL`. `delivery_cost_kopecks`
+хранит 0 для самовывоза и рассчитанную сумму для тарифа ПЭК. Для тарифа
+`delivery_days_min` и `delivery_days_max` хранят срок в сутках. При
+согласовании цена и срок остаются `NULL`. Адрес и способ получения по-прежнему
+хранятся в `delivery_city`, `delivery_address` и `delivery_method`.
+
 Миграция `2026_12_27_183000_add_preorders.sql` добавляет `preorder_enabled`
 для `products` и `product_variants`, а также `is_preorder` для `order_items`.
 Все три поля принимают `0` или `1`, значение по умолчанию — `0`.

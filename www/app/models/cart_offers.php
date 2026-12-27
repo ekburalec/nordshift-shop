@@ -3,7 +3,7 @@
 function getCartOffer(int $productId, int $variantId): array|false
 {
     $stmt = getDB()->prepare(
-        "SELECT p.title, p.slug, p.price, v.id AS variant_id, v.size, v.color, v.configuration,
+        "SELECT p.title, p.slug, p.price, p.category_id, v.id AS variant_id, v.size, v.color, v.configuration,
                 v.price AS variant_price, COALESCE(v.preorder_enabled, p.preorder_enabled) AS preorder_enabled,
                 MAX(0, COALESCE(v.stock, p.stock) - (
                     SELECT COALESCE(SUM(quantity), 0) FROM order_items

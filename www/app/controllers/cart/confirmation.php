@@ -16,6 +16,8 @@ renderTemplate('pages/cart-confirmation.tpl', [
     'items' => getOrderItems($orderId),
     'canCancel' => canGuestCancelOrder($order['status']),
     'isTransport' => $order['delivery_method'] === 'transport',
+    'deliveryLabel' => orderDeliveryTermsLabel($order),
+    'deliveryNote' => orderDeliveryPreorderNote($order),
     'statusLabel' => $order['status'] === 'completed' ? 'Получен' : orderStatusLabels()[$order['status']],
     'paymentLabel' => orderPaymentLabels()[$order['payment_method']],
     'cancelError' => getFlash('guest_order_cancel_error_' . $orderId),

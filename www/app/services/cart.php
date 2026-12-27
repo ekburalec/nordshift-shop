@@ -87,6 +87,7 @@ function getCartView(): array
         $items[] = array_replace($line, [
             'title' => $offer['title'] ?? $line['title'], 'variant' => $offer['variant'] ?? $line['variant'],
             'slug' => $offer['slug'] ?? null,
+            'category_id' => $offer['category_id'] ?? null,
             'photo' => $photos[$productId] ?? null, 'price' => $price, 'subtotal' => $subtotal, 'error' => $error,
             'stock' => $stock, 'is_preorder' => $preorder,
             'price_changed' => $price !== null && $price !== $line['price'],

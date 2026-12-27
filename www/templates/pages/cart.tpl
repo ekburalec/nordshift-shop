@@ -17,7 +17,7 @@
         <?php endif; ?>
     </nav>
     <div class="storefront-page__heading"><h1>Корзина</h1></div>
-    <div class="cart-page__layout">
+    <div class="cart-page__layout"<?= $checkout ? ' data-checkout-layout' : '' ?>>
         <?php if ($checkoutKey !== null): ?>
             <?php include ROOT . 'templates/components/checkout-form.tpl'; ?>
         <?php else: ?>
@@ -48,7 +48,10 @@
                                 <dd><?= e(formatPrice($item['subtotal'])) ?></dd>
                             </div>
                         <?php endforeach; ?>
-                        <div><dt>Доставка</dt><dd>По согласованию</dd></div>
+                        <div>
+                            <dt>Доставка</dt>
+                            <dd data-summary-delivery aria-live="polite"><?= e($deliveryLabel) ?></dd>
+                        </div>
                     <?php endif; ?>
                     <div class="cart-page__total">
                         <dt><?= $cart['has_unavailable'] ? 'Доступные товары' : 'Итого за товары' ?></dt>
@@ -58,8 +61,8 @@
                 <?php if ($checkoutKey !== null): ?>
                     <?php if ($cart['has_preorder']): ?>
                         <p class="field__hint">Заказ будет готов целиком после поступления позиций под предзаказ. Срок уточнит менеджер.</p>
+                        <p class="field__hint" data-delivery-preorder<?= $checkoutInput['delivery_method'] === 'transport' ? '' : ' hidden' ?>><?= e(ORDER_DELIVERY_PREORDER_NOTE) ?></p>
                     <?php endif; ?>
-                    <p class="field__hint">Стоимость и сроки доставки транспортной компанией согласуем отдельно.</p>
                 <?php endif; ?>
                 <?php if (!$checkout): ?>
                     <?php if ($consentPage === null): ?>

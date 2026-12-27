@@ -54,6 +54,12 @@
                                         <dd>По согласованию</dd>
                                     </div>
                                 <?php endif; ?>
+                                <?php if ($deliveryLabel !== null): ?>
+                                    <div>
+                                        <dt>Доставка</dt>
+                                        <dd><?= e($deliveryLabel) ?><?php if ($deliveryNote !== null): ?><br><?= e($deliveryNote) ?><?php endif; ?></dd>
+                                    </div>
+                                <?php endif; ?>
                             </dl>
                         </section>
                         <section class="order-page__section">

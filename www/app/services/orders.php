@@ -18,7 +18,7 @@ function checkoutSnapshot(array $cart, array $consentPage): array
     return [
         'items' => array_map(static fn(array $item): array => [
             $item['product_id'], $item['variant_id'], $item['quantity'], $item['price'],
-            $item['title'], $item['variant'], $item['is_preorder'],
+            $item['title'], $item['variant'], $item['is_preorder'], $item['category_id'],
         ], $cart['items']),
         'consent' => hash('sha256', serialize([$consentPage['id'], $consentPage['title'], $consentPage['content']])),
     ];
@@ -31,6 +31,36 @@ function checkoutFormKey(array $cart, array $consentPage): string
         $_SESSION['checkout_form'] = ['key' => bin2hex(random_bytes(32)), 'snapshot' => $snapshot];
     }
     return $_SESSION['checkout_form']['key'];
+}
+
+function rememberCheckoutDelivery(array $input, ?array $quote): string
+{
+    $token = bin2hex(random_bytes(16));
+    $quotes = &$_SESSION['checkout_form']['delivery_quotes'];
+    $quotes ??= [];
+    $quotes[$token] = [
+        'city' => $input['delivery_city'],
+        'address' => $input['delivery_address'],
+        'terms' => $quote === null ? ['status' => 'manual'] : ['status' => 'quoted'] + $quote,
+    ];
+    $quotes = array_slice($quotes, -16, preserve_keys: true);
+
+    return $token;
+}
+
+function checkoutDeliveryTerms(array $form, array $input): ?array
+{
+    if ($input['delivery_method'] === 'pickup') {
+        return ['status' => 'pickup', 'cost_kopecks' => 0];
+    }
+
+    $token = $input['delivery_quote'] ?? '';
+    $quote = $form['delivery_quotes'][$token] ?? null;
+    if ($quote === null || $quote['city'] !== $input['delivery_city'] || $quote['address'] !== $input['delivery_address']) {
+        return null;
+    }
+
+    return $quote['terms'];
 }
 
 function submitOrder(string $key, array $input, ?int $customerUserId): array
@@ -82,7 +112,12 @@ function submitOrder(string $key, array $input, ?int $customerUserId): array
                 $pdo->exec('ROLLBACK');
                 return $errors;
             }
-            $orderId = saveOrder($key, $input, $cart, $customerUserId);
+            $delivery = checkoutDeliveryTerms($form, $input);
+            if ($delivery === null) {
+                $pdo->exec('ROLLBACK');
+                return ['delivery_quote' => 'Проверьте актуальные условия доставки и подтвердите заказ ещё раз.'];
+            }
+            $orderId = saveOrder($key, $input, $cart, $delivery, $customerUserId);
             $createdOrder = true;
         }
         $pdo->exec('COMMIT');
@@ -252,7 +287,7 @@ function adjustOrderStock(array $items, bool $returning): void
 Принимает актуальный снимок из getCartView().
 Вызывающий код проверяет остатки и сохраняет заказ в одной транзакции записи.
 */
-function saveOrder(string $checkoutKey, array $customer, array $cart, ?int $customerUserId): int
+function saveOrder(string $checkoutKey, array $customer, array $cart, array $delivery, ?int $customerUserId): int
 {
     if ($checkoutKey === '' || validateOrderData($customer) !== [] || $cart['items'] === [] || $cart['has_unavailable']) {
         throw new InvalidArgumentException('Данные заказа или состав корзины некорректны.');
@@ -267,7 +302,7 @@ function saveOrder(string $checkoutKey, array $customer, array $cart, ?int $cust
         $customer['delivery_address'] = '';
     }
 
-    $orderId = insertOrder($checkoutKey, $customer, $cart['total'], $customerUserId);
+    $orderId = insertOrder($checkoutKey, $customer, $cart['total'], $delivery, $customerUserId);
     if ($orderId === null) {
         throw new RuntimeException('Заказ с этим ключом уже существует.');
     }
