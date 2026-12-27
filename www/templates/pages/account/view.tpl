@@ -37,6 +37,9 @@ $pageDescription = 'Личный кабинет покупателя NORDSHIFT.'
                         <li>
                             <?= e($item['product_title']) ?><?php if ($item['variant_label'] !== ''): ?>, <?= e($item['variant_label']) ?><?php endif; ?>
                             · <?= (int)$item['quantity'] ?>&nbsp;шт.<?= $item['is_preorder'] ? ' · Предзаказ' : '' ?>
+                            <?php if ($item['review_product_slug'] !== null): ?>
+                                <a href="<?= HOST ?>product/<?= e($item['review_product_slug']) ?>?reviews=1#reviews-panel">Отзывы о товаре</a>
+                            <?php endif; ?>
                         </li>
                     <?php endforeach; ?>
                 </ul>

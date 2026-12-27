@@ -51,7 +51,9 @@ $cardPhotoCount = count($cardPhotos);
             <span class="product-card__availability" data-part="availability">
                 <span class="product-card__availability-mark" aria-hidden="true"></span><?= e(productStockLabel($cardStock, $cardPreorder)) ?>
             </span>
-            <p class="product-card__review-count" data-part="review_count">Нет оценок</p>
+            <p class="product-card__review-count" data-part="review_count"><?= e(productReviewRatingLabel(
+                $product['review_count'] ?? 0, $product['review_average'] ?? null
+            )) ?></p>
         </div>
     </div>
     <div class="product-card__purchase">

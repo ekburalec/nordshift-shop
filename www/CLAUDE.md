@@ -169,6 +169,7 @@ NORDSHIFT — мультибрендовый интернет-магазин с�
 | Настройка почты из админки: раздел `/admin/smtp`, пресеты, тестовое письмо | `.docs/product/logic/mail-settings.md` |
 | Статические страницы: раздел `pages`, адрес страницы, список на сайте | `.docs/product/logic/static-pages.md` |
 | Каталог, управление товарами и публикация | `.docs/product/logic/catalog.md` |
+| Отзывы о полученных товарах, модерация и рейтинг | `.docs/product/logic/product-reviews.md` |
 | Избранное на странице товара и в шапке витрины | `.docs/product/logic/favorites.md` |
 | Выбор снегоходов и сравнение цены, наличия и характеристик | `.docs/product/logic/comparison.md` |
 | Гостевая корзина, пересчёт цены и проверка остатка | `.docs/product/logic/cart.md` |

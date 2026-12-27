@@ -73,9 +73,11 @@ $summarySpecs = array_intersect_key($specifications, array_flip([
     </div>
     <div class="tabs product-page__details" data-tabs>
         <div class="tabs__list" role="tablist" aria-label="Информация о товаре" hidden>
-            <button class="tabs__tab tabs__tab--active" type="button" id="tab-description" role="tab" aria-selected="true" aria-controls="description-panel">О товаре</button>
+            <button class="tabs__tab<?= $showReviews ? '' : ' tabs__tab--active' ?>" type="button" id="tab-description" role="tab"
+                aria-selected="<?= $showReviews ? 'false' : 'true' ?>" aria-controls="description-panel"<?= $showReviews ? ' tabindex="-1"' : '' ?>>О товаре</button>
             <button class="tabs__tab" type="button" id="tab-specs" role="tab" aria-selected="false" aria-controls="specs-panel" tabindex="-1">Характеристики</button>
-            <button class="tabs__tab" type="button" id="tab-reviews" role="tab" aria-selected="false" aria-controls="reviews-panel" tabindex="-1">Отзывы</button>
+            <button class="tabs__tab<?= $showReviews ? ' tabs__tab--active' : '' ?>" type="button" id="tab-reviews" role="tab"
+                aria-selected="<?= $showReviews ? 'true' : 'false' ?>" aria-controls="reviews-panel"<?= $showReviews ? '' : ' tabindex="-1"' ?>>Отзывы<?= $reviewSummary['review_count'] ? ' (' . (int)$reviewSummary['review_count'] . ')' : '' ?></button>
             <button class="tabs__tab" type="button" id="tab-payment" role="tab" aria-selected="false" aria-controls="payment-panel" tabindex="-1">Оплата</button>
             <button class="tabs__tab" type="button" id="tab-delivery" role="tab" aria-selected="false" aria-controls="delivery-panel" tabindex="-1">Доставка</button>
             <button class="tabs__tab" type="button" id="tab-warranty" role="tab" aria-selected="false" aria-controls="warranty-panel" tabindex="-1">Гарантия</button>
@@ -113,16 +115,7 @@ $summarySpecs = array_intersect_key($specifications, array_flip([
             </dl>
         </section>
         <section id="reviews-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0">
-            <h2>Отзывы о товаре</h2>
-            <?php if ($productReviews === []): ?>
-                <p>Отзывов пока нет.</p>
-            <?php endif; ?>
-            <?php foreach ($productReviews as $review): ?>
-                <figure class="product-page__review">
-                    <blockquote><p><?= e($review['quote']) ?></p></blockquote>
-                    <figcaption><?= !empty($review['editorial']) ? 'Редакционная история' : e($review['author'] ?? '') ?></figcaption>
-                </figure>
-            <?php endforeach; ?>
+            <?php include ROOT . 'templates/components/product-reviews.tpl'; ?>
         </section>
         <section id="payment-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-payment" tabindex="0">
             <h2>Способы оплаты</h2>
