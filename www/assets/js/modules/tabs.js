@@ -5,6 +5,7 @@ export function initTabs() {
 	groups.forEach(group => {
 		const tabs = [...group.querySelectorAll('[role="tab"]')];
 		const panels = [...group.querySelectorAll('[role="tabpanel"]')];
+		const tabList = group.querySelector('[role="tablist"]');
 		const activate = selected => {
 			tabs.forEach(tab => {
 				const active = tab === selected;
@@ -28,5 +29,12 @@ export function initTabs() {
 				tabs[next].focus();
 			});
 		});
+
+		if (tabList?.hidden) {
+			const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+			if (!selected) return;
+			activate(selected);
+			tabList.hidden = false;
+		}
 	});
 }

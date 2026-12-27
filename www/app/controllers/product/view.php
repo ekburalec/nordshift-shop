@@ -31,7 +31,9 @@ $brandCatalogUrl = $product['brand_slug'] === UNSPECIFIED_BRAND_SLUG ? null : HO
 ]);
 $sizeChart = ($categoryPath[0]['slug'] ?? '') === 'equipment' ? parseProductSizeChart($product['size_chart']) : [];
 $canCompare = ($categoryPath[0]['slug'] ?? '') === 'snowmobiles';
+$riderReviews = require ROOT . 'config/rider-reviews.php';
+$productReviews = array_filter($riderReviews, static fn(array $review): bool => ($review['productSlug'] ?? '') === $slug);
 renderTemplate('pages/catalog/product.tpl', compact(
     'product', 'photos', 'specifications', 'catalogNavigation', 'categoryPath', 'brandCatalogUrl', 'compatibleVehicles',
-    'variants', 'availableStock', 'startingPrice', 'sizeChart', 'canCompare'
+    'variants', 'availableStock', 'startingPrice', 'sizeChart', 'canCompare', 'productReviews'
 ) + ['storefront' => true]);

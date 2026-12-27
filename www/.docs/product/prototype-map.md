@@ -95,7 +95,9 @@
 
 - `.product-page`, `.product-gallery`, `.product-page__zoom` — изображения и увеличение.
 - `.product-purchase-panel`, `.product-page__price`, `.product-page__buy`, `.product-page__actions` — цена, варианты и действия.
-- `.tabs`, `.product-page__details`, `.product-page__specs`, `.product-page__compatibility` — описание, состояние и документы, характеристики, отзывы, подбор совместимости.
+- `.tabs`, `.product-page__details`, `.product-page__specs` — вкладки «О товаре», «Характеристики», «Отзывы», «Оплата», «Доставка» и «Гарантия». Состояние и документы показаны во вкладке «О товаре» для б/у техники.
+- `.product-page__options`, `.product-page__delivery-map` — варианты оплаты и получения, статичная иллюстрация карты и условия гарантии.
+- `.product-page__compatibility` — подбор совместимости.
 - `.product-collection`, `.product-card` — сопутствующие товары.
 
 **Переходы:**

@@ -217,7 +217,7 @@
 			<div class="tabs product-page__details" data-tabs>
 				<div class="tabs__list" role="tablist" aria-label="Информация о товаре">
 					<button class="tabs__tab tabs__tab--active" type="button" id="tab-description" role="tab" aria-selected="true" aria-controls="description-panel">
-						Описание
+						О товаре
 					</button>
 					<button class="tabs__tab" type="button" id="tab-specs" role="tab" aria-selected="false" aria-controls="specs-panel" tabindex="-1">
 						Характеристики
@@ -225,8 +225,17 @@
 					<button class="tabs__tab" type="button" id="tab-reviews" role="tab" aria-selected="false" aria-controls="reviews-panel" tabindex="-1">
 						Отзывы
 					</button>
+					<button class="tabs__tab" type="button" id="tab-payment" role="tab" aria-selected="false" aria-controls="payment-panel" tabindex="-1">
+						Оплата
+					</button>
+					<button class="tabs__tab" type="button" id="tab-delivery" role="tab" aria-selected="false" aria-controls="delivery-panel" tabindex="-1">
+						Доставка
+					</button>
+					<button class="tabs__tab" type="button" id="tab-warranty" role="tab" aria-selected="false" aria-controls="warranty-panel" tabindex="-1">
+						Гарантия
+					</button>
 				</div>
-				<section id="description-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-description">
+				<section id="description-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-description" tabindex="0">
 					<h2>
 						О товаре
 					</h2>
@@ -242,7 +251,7 @@
 						</p>
 					</div>
 				</section>
-				<section id="specs-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-specs" hidden>
+				<section id="specs-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-specs" tabindex="0" hidden>
 					<h2>
 						Характеристики
 					</h2>
@@ -276,13 +285,44 @@
 						Характеристики — демонстрационный набор, не технический паспорт.
 					</p>
 				</section>
-				<section id="reviews-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-reviews" hidden>
+				<section id="reviews-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" hidden>
 					<h2>
-						Отзывы покупателей
+						Отзывы о товаре
 					</h2>
 					<p>
-						Отзывов пока нет. После покупки здесь можно будет поделиться опытом.
+						Отзывов пока нет.
 					</p>
+				</section>
+				<section id="payment-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-payment" tabindex="0" hidden>
+					<h2>Способы оплаты</h2>
+					<dl class="product-page__options">
+						<div><dt>По счёту</dt><dd>Выберите этот способ, если хотите оплатить заказ по выставленному счёту.</dd></div>
+						<div><dt>При получении</dt><dd>Выберите оплату при передаче заказа.</dd></div>
+					</dl>
+				</section>
+				<section id="delivery-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-delivery" tabindex="0" hidden>
+					<h2>Варианты доставки</h2>
+					<dl class="product-page__options">
+						<div>
+							<dt><svg class="icon" width="24" height="24" aria-hidden="true"><use href="assets/img/icons/sprite.svg#box"></use></svg> Самовывоз</dt>
+							<dd>Выберите самовывоз при оформлении. Место и время получения уточняются по заказу.</dd>
+						</div>
+						<div>
+							<dt><svg class="icon" width="24" height="24" aria-hidden="true"><use href="assets/img/icons/sprite.svg#truck"></use></svg> Транспортная компания</dt>
+							<dd>Укажите город и адрес. Стоимость и сроки перевозки согласовываются отдельно.</dd>
+						</div>
+					</dl>
+					<figure class="product-page__delivery-map">
+						<img src="../assets/img/delivery-map.webp" alt="" width="1200" height="460" loading="lazy" decoding="async">
+						<figcaption>Иллюстрация. Адреса и пункты выдачи уточняются по заказу.</figcaption>
+					</figure>
+				</section>
+				<section id="warranty-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-warranty" tabindex="0" hidden>
+					<h2>Гарантия</h2>
+					<dl class="product-page__options product-page__options--stacked">
+						<div><dt>Срок и условия</dt><dd>При оформлении уточните, действует ли гарантия для выбранного товара, какой у неё срок и что она покрывает.</dd></div>
+						<div><dt>Как обратиться</dt><dd>Если с товаром возникла проблема, подготовьте номер заказа, описание неисправности и фото, если они помогут её показать.</dd></div>
+					</dl>
 				</section>
 			</div>
 			<section class="product-page__compatibility" data-product-compatibility hidden>

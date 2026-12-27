@@ -123,6 +123,12 @@
 	margin-top: var(--space-12);
 }
 
+.product-page__details .tabs__tab {
+	@media (max-width: 599px) {
+		padding-inline: var(--space-2);
+	}
+}
+
 .product-page__details section {
 	display: grid;
 	gap: var(--space-5);
@@ -131,20 +137,77 @@
 
 .product-page__specs {
 	display: grid;
-	gap: var(--space-3);
-	max-width: 720px;
+	max-width: 900px;
 }
 
 .product-page__specs div {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--space-4);
-	padding-bottom: var(--space-3);
-	border-bottom: var(--border-width) solid var(--color-border);
+	padding: var(--space-2) var(--space-3);
+	overflow-wrap: anywhere;
+
+	&:nth-child(odd) {
+		background: var(--color-background-muted);
+	}
 }
 
 .product-page__specs dt {
 	color: var(--color-text-muted);
+}
+
+.product-page__options {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-4) var(--space-8);
+	max-width: 900px;
+
+	@media (max-width: 599px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.product-page__options--stacked {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 72ch;
+}
+
+.product-page__options div {
+	display: grid;
+	gap: var(--space-2);
+	align-content: start;
+	padding-block-start: var(--space-3);
+	border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.product-page__options dt {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-weight: var(--weight-semibold);
+}
+
+.product-page__delivery-map, .product-page__review {
+	display: grid;
+	gap: var(--space-2);
+	max-width: 900px;
+}
+
+.product-page__delivery-map img {
+	width: 100%;
+	height: auto;
+	border: var(--border-width) solid var(--color-border);
+	border-radius: var(--radius-md);
+
+	@media (max-width: 599px) {
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+}
+
+.product-page__delivery-map figcaption, .product-page__review figcaption {
+	color: var(--color-text-muted);
+	font-size: var(--text-sm);
 }
 
 .product-page__compatibility {
@@ -156,4 +219,3 @@
 
 .product-gallery__empty { aspect-ratio: 4 / 3; min-height: 180px; }
 .product-page__details p { max-width: 72ch; overflow-wrap: anywhere; }
-.product-page__specs dd { overflow-wrap: anywhere; }

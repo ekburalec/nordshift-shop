@@ -15,6 +15,7 @@ require ROOT . 'app/models/products.php';
 
 $categories = array_column(getCategoryTree(), 'id', 'slug');
 $products = require ROOT . 'database/seeds/demo-catalog.php';
+$productDetails = require ROOT . 'database/seeds/catalog-product-details.php';
 $db = getDB();
 $db->beginTransaction();
 
@@ -33,14 +34,20 @@ try {
         $categoryId = $categories[$product['category']] ?? throw new RuntimeException(
             'Категория не найдена: ' . $product['category']
         );
+        $details = $productDetails[$product['slug']] ?? [];
+        $description = 'Демонстрационная карточка для проверки фильтров каталога.';
+        if (isset($details['description'])) {
+            $description .= "\n\n" . $details['description'];
+        }
+        $specifications = $product['specifications'] + ($details['specifications'] ?? []);
         createProduct([
             'category_id' => $categoryId,
             'brand_id' => $brandId,
             'title' => $product['title'] . ' (демо)',
             'slug' => $product['slug'],
             'price' => $product['price'],
-            'description' => 'Демонстрационная карточка для проверки фильтров каталога.',
-            'specifications' => json_encode($product['specifications'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            'description' => $description,
+            'specifications' => json_encode($specifications, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
             'status' => 'published',
             'stock' => 0,
         ]);

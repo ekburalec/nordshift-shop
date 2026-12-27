@@ -14,7 +14,10 @@ function productSpecificationFields(): array
             'Температурный режим', 'Влагозащита мембраны, мм',
             'Паропроницаемость мембраны, г/м²/24 ч', 'Утеплитель',
         ],
-        'spare_parts' => ['Артикул', PART_OEM_FIELD, 'Назначение', 'Узел техники', PART_COMPATIBILITY_FIELD],
+        'spare_parts' => [
+            'Артикул', PART_OEM_FIELD, 'Назначение', 'Узел техники', 'Ширина, мм', 'Объём, л',
+            'Количество в комплекте, шт.', PART_COMPATIBILITY_FIELD,
+        ],
     ];
 }
 

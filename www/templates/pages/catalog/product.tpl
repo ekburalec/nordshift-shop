@@ -71,10 +71,25 @@ $summarySpecs = array_intersect_key($specifications, array_flip([
             <?php include ROOT . 'templates/components/product-comparison-link.tpl'; ?>
         </section>
     </div>
-    <div class="product-page__details">
-        <section aria-labelledby="description-heading"><h2 id="description-heading">Описание</h2><?php if ($product['description'] !== ''): ?><p><?= nl2br(e($product['description'])) ?></p><?php else: ?><p>Описание пока не добавлено.</p><?php endif; ?></section>
-        <section aria-labelledby="specifications-heading">
-            <h2 id="specifications-heading">Характеристики</h2>
+    <div class="tabs product-page__details" data-tabs>
+        <div class="tabs__list" role="tablist" aria-label="Информация о товаре" hidden>
+            <button class="tabs__tab tabs__tab--active" type="button" id="tab-description" role="tab" aria-selected="true" aria-controls="description-panel">О товаре</button>
+            <button class="tabs__tab" type="button" id="tab-specs" role="tab" aria-selected="false" aria-controls="specs-panel" tabindex="-1">Характеристики</button>
+            <button class="tabs__tab" type="button" id="tab-reviews" role="tab" aria-selected="false" aria-controls="reviews-panel" tabindex="-1">Отзывы</button>
+            <button class="tabs__tab" type="button" id="tab-payment" role="tab" aria-selected="false" aria-controls="payment-panel" tabindex="-1">Оплата</button>
+            <button class="tabs__tab" type="button" id="tab-delivery" role="tab" aria-selected="false" aria-controls="delivery-panel" tabindex="-1">Доставка</button>
+            <button class="tabs__tab" type="button" id="tab-warranty" role="tab" aria-selected="false" aria-controls="warranty-panel" tabindex="-1">Гарантия</button>
+        </div>
+        <section id="description-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-description" tabindex="0">
+            <h2>О товаре</h2>
+            <?php if ($product['description'] !== ''): ?>
+                <p><?= nl2br(e($product['description'])) ?></p>
+            <?php else: ?>
+                <p>Описание пока не добавлено.</p>
+            <?php endif; ?>
+        </section>
+        <section id="specs-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-specs" tabindex="0">
+            <h2>Характеристики</h2>
             <dl class="product-page__specs">
                 <div><dt>Раздел</dt><dd><?= e($categoryPath[0]['title'] ?? $product['category_title']) ?></dd></div>
                 <?php if (count($categoryPath) > 1): ?>
@@ -94,6 +109,52 @@ $summarySpecs = array_intersect_key($specifications, array_flip([
                             <?php endforeach; ?>
                         </dd>
                     </div>
+                <?php endif; ?>
+            </dl>
+        </section>
+        <section id="reviews-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0">
+            <h2>Отзывы о товаре</h2>
+            <?php if ($productReviews === []): ?>
+                <p>Отзывов пока нет.</p>
+            <?php endif; ?>
+            <?php foreach ($productReviews as $review): ?>
+                <figure class="product-page__review">
+                    <blockquote><p><?= e($review['quote']) ?></p></blockquote>
+                    <figcaption><?= !empty($review['editorial']) ? 'Редакционная история' : e($review['author'] ?? '') ?></figcaption>
+                </figure>
+            <?php endforeach; ?>
+        </section>
+        <section id="payment-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-payment" tabindex="0">
+            <h2>Способы оплаты</h2>
+            <dl class="product-page__options">
+                <div><dt>По счёту</dt><dd>Выберите этот способ, если хотите оплатить заказ по выставленному счёту.</dd></div>
+                <div><dt>При получении</dt><dd>Выберите оплату при передаче заказа.</dd></div>
+            </dl>
+        </section>
+        <section id="delivery-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-delivery" tabindex="0">
+            <h2>Варианты доставки</h2>
+            <dl class="product-page__options">
+                <div>
+                    <dt><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#box"></use></svg> Самовывоз</dt>
+                    <dd>Выберите самовывоз при оформлении. Место и время получения уточняются по заказу.</dd>
+                </div>
+                <div>
+                    <dt><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#truck"></use></svg> Транспортная компания</dt>
+                    <dd>Укажите город и адрес. Стоимость и сроки перевозки согласовываются отдельно.</dd>
+                </div>
+            </dl>
+            <figure class="product-page__delivery-map">
+                <img src="<?= asset('assets/img/delivery-map.webp') ?>" alt="" width="1200" height="460" loading="lazy" decoding="async">
+                <figcaption>Иллюстрация. Адреса и пункты выдачи уточняются по заказу.</figcaption>
+            </figure>
+        </section>
+        <section id="warranty-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-warranty" tabindex="0">
+            <h2>Гарантия</h2>
+            <dl class="product-page__options product-page__options--stacked">
+                <div><dt>Срок и условия</dt><dd>При оформлении уточните, действует ли гарантия для выбранного товара, какой у неё срок и что она покрывает.</dd></div>
+                <div><dt>Как обратиться</dt><dd>Если с товаром возникла проблема, подготовьте номер заказа, описание неисправности и фото, если они помогут её показать.</dd></div>
+                <?php if (($specifications['Состояние'] ?? '') === 'С пробегом'): ?>
+                    <div><dt>Техника с пробегом</dt><dd>Запросите условия для конкретного экземпляра и уточните, какие документы передаются вместе с ним.</dd></div>
                 <?php endif; ?>
             </dl>
         </section>
