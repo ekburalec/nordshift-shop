@@ -63,3 +63,12 @@ function updateUserEmail(int $id, string $email): void
         ':id'    => $id,
     ]);
 }
+
+function updateCustomerProfile(int $id, array $data): void
+{
+    $stmt = getDB()->prepare(
+        "UPDATE users SET profile_name = :name, profile_phone = :phone, updated_at = datetime('now')
+         WHERE id = :id AND role = 'user'"
+    );
+    $stmt->execute(['id' => $id, 'name' => $data['name'], 'phone' => $data['phone']]);
+}

@@ -263,10 +263,22 @@ return function (PDO $pdo): void {
 | `updated_at` | TEXT NOT NULL | |
 | `registration_consent_at` | TEXT NULL | Момент согласия на обработку данных при регистрации, UTC |
 | `registration_consent_snapshot` | TEXT NULL | JSON с псевдонимом, заголовком и текстом принятой редакции согласия |
+| `profile_name` | TEXT NOT NULL DEFAULT '' | Имя покупателя, до 120 символов |
+| `profile_phone` | TEXT NOT NULL DEFAULT '' | Контактный телефон покупателя, необязательный |
 
 Миграция `2026_12_26_160348_add_customer_registration_consent.sql` добавляет два
 поля согласия. Обе колонки остаются `NULL` у ранее созданных записей. Новая
 регистрация записывает согласие вместе с аккаунтом одним запросом.
+
+### `customer_addresses` — адресная книга покупателя
+
+| Колонка | Тип | Описание |
+|---|---|---|
+| `id` | INTEGER PK AUTOINCREMENT | Идентификатор адреса |
+| `user_id` | INTEGER NOT NULL | → `users.id`, `ON DELETE CASCADE` |
+| `address` | TEXT NOT NULL | Полный адрес, от 1 до 300 символов |
+
+Индекс `idx_customer_addresses_user` покрывает выборку адресов владельца.
 
 ### `password_resets` — ссылки сброса пароля
 

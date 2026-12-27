@@ -44,6 +44,14 @@ CREATE TRIGGER categories_validate_move BEFORE UPDATE OF parent_id ON categories
     );
     END;
 
+CREATE TABLE customer_addresses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    address TEXT NOT NULL CHECK (length(address) BETWEEN 1 AND 300)
+);
+
+CREATE INDEX idx_customer_addresses_user ON customer_addresses(user_id, id);
+
 CREATE TABLE files (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     module        TEXT    NOT NULL,
@@ -262,5 +270,5 @@ CREATE TABLE users (
     role          TEXT    NOT NULL DEFAULT 'admin' CHECK (role IN ('admin', 'user')),
     created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
     updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
-    , registration_consent_at TEXT, registration_consent_snapshot TEXT);
+    , registration_consent_at TEXT, registration_consent_snapshot TEXT, profile_name TEXT NOT NULL DEFAULT '', profile_phone TEXT NOT NULL DEFAULT '');
 
