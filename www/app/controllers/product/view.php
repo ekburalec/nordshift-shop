@@ -11,6 +11,7 @@ require_once ROOT . 'app/validators/ProductReviewValidator.php';
 require_once ROOT . 'app/models/product_reviews.php';
 require_once ROOT . 'app/helpers/product-review-display.php';
 require_once ROOT . 'app/helpers/catalog-results.php';
+require_once ROOT . 'app/helpers/used-snowmobile-report.php';
 
 $product = getProductBySlug($slug);
 if (!$product || $product['status'] !== 'published') {
@@ -38,6 +39,9 @@ $canCompare = ($categoryPath[0]['slug'] ?? '') === 'snowmobiles';
 $riderReviews = require ROOT . 'config/rider-reviews.php';
 $editorialReviews = array_filter($riderReviews, static fn(array $review): bool => ($review['productSlug'] ?? '') === $slug);
 $productId = (int)$product['id'];
+$showUsedReport = isUsedSnowmobile($categoryPath[0]['slug'] ?? '', $specifications);
+$usedReport = $showUsedReport ? getUsedSnowmobileReport($productId) : [];
+$defectPhotos = ($usedReport['defects_status'] ?? '') === 'found' ? getDefectPhotoVariants($productId, 'full') : [];
 $reviewSummary = getProductReviewSummary($productId);
 $reviewPageSize = 10;
 $reviewPageCount = max(1, (int)ceil($reviewSummary['review_count'] / $reviewPageSize));
@@ -59,7 +63,7 @@ if (isCustomer()) {
 $showReviews = ($_GET['reviews'] ?? null) === '1';
 renderTemplate('pages/catalog/product.tpl', compact(
     'product', 'photos', 'specifications', 'catalogNavigation', 'categoryPath', 'brandCatalogUrl', 'compatibleVehicles',
-    'variants', 'availableStock', 'startingPrice', 'sizeChart', 'canCompare',
+    'variants', 'availableStock', 'startingPrice', 'sizeChart', 'canCompare', 'showUsedReport', 'usedReport', 'defectPhotos',
     'productReviews', 'editorialReviews', 'reviewSummary', 'reviewPage', 'reviewPageCount',
     'reviewStatus', 'reviewFeedback', 'reviewMessage', 'canReview', 'showReviews'
 ) + ['storefront' => true]);

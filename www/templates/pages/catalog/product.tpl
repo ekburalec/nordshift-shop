@@ -89,6 +89,9 @@ $summarySpecs = array_intersect_key($specifications, array_flip([
             <?php else: ?>
                 <p>Описание пока не добавлено.</p>
             <?php endif; ?>
+            <?php if ($showUsedReport): ?>
+                <?php include ROOT . 'templates/components/used-snowmobile-report.tpl'; ?>
+            <?php endif; ?>
         </section>
         <section id="specs-panel" class="tabs__panel" role="tabpanel" aria-labelledby="tab-specs" tabindex="0">
             <h2>Характеристики</h2>
