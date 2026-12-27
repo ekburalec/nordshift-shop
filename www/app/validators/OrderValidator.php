@@ -37,6 +37,20 @@ function checkoutOrderInput(array $post): array
     return $input;
 }
 
+function checkoutDeliveryAddressErrors(array $input): array
+{
+    $errors = [];
+    $city = $input['delivery_city'] ?? '';
+    $address = $input['delivery_address'] ?? '';
+    if ($city === '' || mb_strlen($city) > 120) {
+        $errors['delivery_city'] = 'Введите населённый пункт, до 120 символов.';
+    }
+    if ($address === '' || mb_strlen($address) > 300) {
+        $errors['delivery_address'] = 'Введите адрес, до 300 символов.';
+    }
+    return $errors;
+}
+
 function validateOrderData(array $input): array
 {
     $errors = [];
@@ -70,14 +84,7 @@ function validateOrderData(array $input): array
     }
 
     if ($delivery === 'transport') {
-        $city = $input['delivery_city'] ?? '';
-        $address = $input['delivery_address'] ?? '';
-        if ($city === '' || mb_strlen($city) > 120) {
-            $errors['delivery_city'] = 'Введите населённый пункт, до 120 символов.';
-        }
-        if ($address === '' || mb_strlen($address) > 300) {
-            $errors['delivery_address'] = 'Введите адрес, до 300 символов.';
-        }
+        $errors += checkoutDeliveryAddressErrors($input);
     }
 
     if (!in_array($input['payment_method'] ?? '', ['invoice', 'on-receipt'], true)) {

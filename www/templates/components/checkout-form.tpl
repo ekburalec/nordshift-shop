@@ -8,7 +8,8 @@ $fieldErrorAttributes = static fn(string $field): string => isset($checkoutError
     <?php if ($checkoutErrors !== []): ?>
         <p class="alert alert--error" role="alert"><?= e($checkoutErrors['form'] ?? 'Проверьте отмеченные поля.') ?></p>
     <?php endif; ?>
-    <form class="checkout-form" action="<?= HOST ?>cart/checkout" method="post" data-checkout-form>
+    <form class="checkout-form" action="<?= HOST ?>cart/checkout" method="post" data-checkout-form
+        data-delivery-quote-url="<?= HOST ?>cart/delivery-quote">
         <?= csrfField() ?>
         <input type="hidden" name="checkout_key" value="<?= e($checkoutKey) ?>">
         <fieldset>

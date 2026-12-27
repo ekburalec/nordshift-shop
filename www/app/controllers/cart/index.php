@@ -20,6 +20,10 @@ if (!isset($segments[2])) {
         require ROOT . 'app/controllers/cart/checkout.php';
         return;
     }
+    if ($action === 'delivery-quote' && isPost()) {
+        require ROOT . 'app/controllers/cart/delivery-quote.php';
+        return;
+    }
     if ($action === 'confirmation' && isGet()) {
         require ROOT . 'app/controllers/cart/confirmation.php';
         return;

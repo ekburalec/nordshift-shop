@@ -10,6 +10,12 @@
 // Подписка на рассылку. Включить после согласования документов, SMTP и отправителя.
 // define('NEWSLETTER_ENABLED', true);
 
+// Адресный расчёт ПЭК. Включение и формат упаковки описаны в .docs/integrations/pek.md.
+// define('PEK_API_LOGIN', '');
+// define('PEK_API_KEY', '');
+// define('PEK_SENDER_WAREHOUSE_ID', '');
+// define('PEK_PARCEL_PACKAGES', []);
+
 /*
 Шаблон локальных настроек. Скопировать в config/local.php и заполнить:
 
