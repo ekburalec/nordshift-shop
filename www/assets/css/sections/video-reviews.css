@@ -57,7 +57,6 @@
 .video-reviews__next .icon, .video-reviews__watch .icon { transform: rotate(-90deg); }
 .video-reviews__status { font-size: var(--text-sm); color: var(--color-text-muted); }
 .video-reviews__dialog-title { overflow-wrap: anywhere; min-width: 0; }
-.video-reviews__preview-note { margin-top: var(--space-3); color: var(--color-text-muted); }
 .video-reviews__player {
 	margin-bottom: var(--space-4);
 

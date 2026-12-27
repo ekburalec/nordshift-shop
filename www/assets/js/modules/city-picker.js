@@ -1,60 +1,41 @@
-import { readState, writeState } from './prototype-state.js';
-
-const CITY_CENTERS = {
-	'Москва': [55.76, 37.62],
-	'Самара': [53.20, 50.15],
-	'Саратов': [51.53, 46.03],
-	'Екатеринбург': [56.84, 60.61],
-	'Уфа': [54.74, 55.97],
-	'Казань': [55.79, 49.12],
-	'Воронеж': [51.67, 39.18],
-	'Нижний Новгород': [56.33, 44.00],
-	'Пермь': [58.01, 56.25],
-	'Челябинск': [55.16, 61.40],
-	'Ижевск': [56.85, 53.20],
-	'Санкт-Петербург': [59.93, 30.34],
-	'Ульяновск': [54.32, 48.40]
-};
 const CITY_RADIUS_KM = 60;
-const CITY_CONFIRMATION_KEY = 'nordshift-prototype-v1-city-confirmation-shown';
+const CITY_CONFIRMATION_KEY = 'nordshift-city-confirmation-shown';
+const CITY_STORAGE_KEY = 'nordshift-city';
 
-/** Select a city locally and display it throughout the storefront prototype. */
-export function initPrototypeCity() {
+/** Select a city locally and display it throughout the storefront. */
+export function initCityPicker() {
 	const trigger = document.querySelector('[data-modal="city-dialog"]');
 	if (!trigger) return;
 	const label = trigger.querySelector('[data-current-city]');
 	const fallbackCity = label.textContent.trim();
-	const savedCity = readState('city');
-	let city = Object.hasOwn(CITY_CENTERS, savedCity) ? savedCity : '';
+	const centers = JSON.parse(trigger.dataset.cityCenters);
+	const savedCity = readCity();
+	const driveCity = document.getElementById('drive-city');
+	let city = Object.hasOwn(centers, savedCity) ? savedCity : '';
+	let allowDrivePrefill = driveCity?.value === '';
+	driveCity?.addEventListener('change', () => { allowDrivePrefill = false; });
 	label.textContent = city || 'Выберите город';
+	const prefillDriveCity = () => {
+		if (!allowDrivePrefill) return;
+		driveCity.value = Array.from(driveCity.options).some(option => option.value === city) ? city : '';
+	};
 	const selectCity = name => {
 		city = name;
-		writeState('city', city);
+		try {
+			localStorage.setItem(CITY_STORAGE_KEY, city);
+		} catch {
+			// The selection stays available for the lifetime of the page.
+		}
 		label.textContent = city;
+		prefillDriveCity();
 	};
-
-	document.body.insertAdjacentHTML('beforeend', `
-		<dialog class="modal city-picker" id="city-dialog" data-dialog aria-labelledby="city-dialog-title">
-			<div class="modal__header">
-				<h2 id="city-dialog-title">Выберите город</h2>
-				<button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
-					<svg class="icon" width="24" height="24" aria-hidden="true"><use href="assets/img/icons/sprite.svg#close"></use></svg>
-				</button>
-			</div>
-			<div class="modal__body city-picker__body">
-				<label class="sr-only" for="city-search">Поиск по городам</label>
-				<input class="input" id="city-search" type="search" placeholder="Введите название города" autocomplete="off" autofocus>
-				<ul class="city-picker__list" data-city-options></ul>
-				<p data-city-empty role="status" hidden>Города не найдены.</p>
-			</div>
-		</dialog>
-	`);
+	prefillDriveCity();
 
 	const dialog = document.getElementById('city-dialog');
 	const search = dialog.querySelector('input');
 	const list = dialog.querySelector('[data-city-options]');
 	const empty = dialog.querySelector('[data-city-empty]');
-	const choices = Object.keys(CITY_CENTERS).map(name => {
+	const choices = Object.keys(centers).map(name => {
 		const item = document.createElement('li');
 		const button = document.createElement('button');
 		const pin = trigger.querySelector('svg').cloneNode(true);
@@ -90,7 +71,15 @@ export function initPrototypeCity() {
 		if (matches.length === 1) matches[0].button.click();
 	});
 	trigger.disabled = false;
-	if (!city && shouldShowCityConfirmation()) initCityConfirmation(trigger, fallbackCity, selectCity);
+	if (!city && shouldShowCityConfirmation()) initCityConfirmation(trigger, fallbackCity, selectCity, centers);
+}
+
+function readCity() {
+	try {
+		return localStorage.getItem(CITY_STORAGE_KEY);
+	} catch {
+		return null;
+	}
 }
 
 function shouldShowCityConfirmation() {
@@ -103,21 +92,10 @@ function shouldShowCityConfirmation() {
 	return true;
 }
 
-function initCityConfirmation(trigger, fallbackCity, selectCity) {
-	const location = document.createElement('div');
-	location.className = 'store-header__location';
-	trigger.before(location);
-	location.append(trigger);
-	location.insertAdjacentHTML('beforeend', `
-		<div class="city-confirmation" data-city-confirmation role="group" aria-labelledby="city-confirmation-question">
-			<p id="city-confirmation-question" aria-live="polite">Ваш город — <strong></strong>?</p>
-			<div class="city-confirmation__actions">
-				<button class="btn btn--primary btn--small" type="button" data-city-confirm>Да</button>
-				<button class="btn btn--secondary btn--small" type="button" data-city-manual>Нет</button>
-			</div>
-		</div>
-	`);
+function initCityConfirmation(trigger, fallbackCity, selectCity, centers) {
+	const location = trigger.parentElement;
 	const prompt = location.querySelector('[data-city-confirmation]');
+	prompt.hidden = false;
 	const suggestedName = prompt.querySelector('strong');
 	let suggestedCity = fallbackCity;
 	suggestedName.textContent = suggestedCity;
@@ -146,7 +124,7 @@ function initCityConfirmation(trigger, fallbackCity, selectCity) {
 
 	navigator.geolocation?.getCurrentPosition(({ coords }) => {
 		if (prompt.hidden) return;
-		const nearest = findNearbyCity(coords);
+		const nearest = findNearbyCity(coords, centers);
 		if (!nearest) return;
 		suggestedCity = nearest;
 		suggestedName.textContent = nearest;
@@ -155,11 +133,11 @@ function initCityConfirmation(trigger, fallbackCity, selectCity) {
 	}, { timeout: 6000, maximumAge: 300000 });
 }
 
-function findNearbyCity({ latitude, longitude }) {
+function findNearbyCity({ latitude, longitude }, centers) {
 	const toRadians = Math.PI / 180;
 	let nearest = '';
 	let shortestDistance = CITY_RADIUS_KM;
-	for (const [name, [cityLatitude, cityLongitude]] of Object.entries(CITY_CENTERS)) {
+	for (const [name, [cityLatitude, cityLongitude]] of Object.entries(centers)) {
 		const deltaLat = (cityLatitude - latitude) * toRadians;
 		const deltaLon = (cityLongitude - longitude) * toRadians;
 		const chord = Math.sin(deltaLat / 2) ** 2

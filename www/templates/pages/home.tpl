@@ -93,7 +93,7 @@
     </section>
     <?php if ($riderReviews !== []): ?>
         <section class="storefront-page__section home-page__reviews" id="rider-reviews" aria-labelledby="rider-reviews-title">
-            <h2 class="storefront-page__section-title" id="rider-reviews-title">Отзывы райдеров</h2>
+            <h2 class="storefront-page__section-title" id="rider-reviews-title">Истории райдеров</h2>
             <ul class="home-page__review-list">
                 <?php foreach ($riderReviews as $review): ?>
                     <li>
@@ -107,7 +107,9 @@
                                 <p><?= e($review['quote']) ?></p>
                             </blockquote>
                             <figcaption>
-                                <?php if (!empty($review['author'])): ?>
+                                <?php if (!empty($review['editorial'])): ?>
+                                    <strong>Редакционная история</strong>
+                                <?php elseif (!empty($review['author'])): ?>
                                     <strong><?= e($review['author']) ?></strong>
                                 <?php endif; ?>
                                 <span><?= e($review['product']) ?></span>

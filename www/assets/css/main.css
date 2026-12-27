@@ -17,6 +17,7 @@
 @import "./blocks/alert.css";
 @import "./blocks/site-header.css";
 @import "./blocks/header-location.css";
+@import "./blocks/city-picker.css";
 @import "./blocks/site-footer.css";
 @import "./blocks/theme-toggle.css";
 @import "./blocks/post.css";

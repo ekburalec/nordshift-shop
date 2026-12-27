@@ -3,7 +3,8 @@
 // Тест-драйв. Названия для списков, адрес менеджера и документы согласуются до запуска.
 // define('TEST_DRIVE_ENABLED', true);
 // define('TEST_DRIVE_MODELS', []);
-// define('TEST_DRIVE_CITIES', []);
+// При необходимости ограничить список из config/storefront-cities.php.
+// define('TEST_DRIVE_CITIES', ['Екатеринбург']);
 // define('TEST_DRIVE_MANAGER_EMAIL', '');
 
 // Подписка на рассылку. Включить после согласования документов, SMTP и отправителя.

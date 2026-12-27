@@ -53,11 +53,9 @@ function initVideoCarousel(root) {
 function initVideoDialog(root) {
 	const dialog = document.getElementById('video-review-dialog');
 	const title = dialog?.querySelector('[data-video-dialog-title]');
-	const preview = dialog?.querySelector('[data-video-dialog-preview]');
-	const cover = dialog?.querySelector('[data-video-dialog-cover]');
 	const player = dialog?.querySelector('[data-video-player]');
 	const original = dialog?.querySelector('[data-video-original]');
-	if (!(dialog instanceof HTMLDialogElement) || !title || !preview || !cover || !player || !original) return;
+	if (!(dialog instanceof HTMLDialogElement) || !title || !player || !original) return;
 
 	let trigger;
 	root.addEventListener('click', event => {
@@ -68,14 +66,8 @@ function initVideoDialog(root) {
 		event.preventDefault();
 		trigger = watch;
 		title.textContent = watch.dataset.videoTitle;
-		const isPreview = watch instanceof HTMLButtonElement;
-		preview.hidden = !isPreview;
-		original.hidden = isPreview;
-		if (isPreview) {
-			cover.src = watch.dataset.videoCover;
-		} else {
-			original.href = watch.href;
-		}
+		original.hidden = false;
+		original.href = watch.href;
 		player.hidden = !watch.dataset.videoEmbed;
 		if (!player.hidden) {
 			const iframe = document.createElement('iframe');

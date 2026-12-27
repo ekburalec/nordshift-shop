@@ -14,17 +14,8 @@
                         <img class="video-reviews__preview" src="<?= e(asset($review['cover'])) ?>"
                             alt="" width="400" height="225" loading="lazy">
                         <h3 class="video-reviews__title"><?= e($review['title']) ?></h3>
-                        <div class="video-reviews__meta">
-                            <?php if ($isPreview): ?>
-                                <button class="btn btn--ghost video-reviews__watch" type="button" aria-haspopup="dialog"
-                                    data-video-title="<?= e($review['title']) ?>"
-                                    data-video-cover="<?= e(asset($review['cover'])) ?>" aria-label="Смотреть <?= e($review['title']) ?>">
-                                    Смотреть
-                                    <svg class="icon" width="24" height="24" aria-hidden="true" focusable="false">
-                                        <use href="<?= asset('assets/img/icons/sprite.svg') ?>#chevron"></use>
-                                    </svg>
-                                </button>
-                            <?php else: ?>
+                        <?php if (!$isPreview): ?>
+                            <div class="video-reviews__meta">
                                 <time class="video-reviews__date" datetime="<?= e($review['published_at']) ?>">
                                     <?= e($review['formatted_date']) ?>
                                 </time>
@@ -36,8 +27,8 @@
                                         <use href="<?= asset('assets/img/icons/sprite.svg') ?>#chevron"></use>
                                     </svg>
                                 </a>
-                            <?php endif; ?>
-                        </div>
+                            </div>
+                        <?php endif; ?>
                     </article>
                 </li>
             <?php endforeach; ?>
@@ -59,19 +50,17 @@
         </button>
     </div>
 </section>
+<?php if ($hasPublishedVideoReviews): ?>
 <dialog class="modal" id="video-review-dialog" data-dialog aria-labelledby="video-review-dialog-title">
     <div class="modal__header">
         <h2 class="video-reviews__dialog-title" id="video-review-dialog-title" data-video-dialog-title></h2>
         <button class="btn btn--ghost" type="button" data-modal-close autofocus>Закрыть</button>
     </div>
     <div class="modal__body">
-        <div data-video-dialog-preview hidden>
-            <img class="video-reviews__preview" data-video-dialog-cover alt="" width="960" height="540">
-            <p class="video-reviews__preview-note">Видео готовится к публикации</p>
-        </div>
         <div class="video-reviews__player" data-video-player hidden></div>
         <a class="btn btn--secondary" data-video-original target="_blank" rel="noopener noreferrer" hidden>
             Открыть на видеоплощадке
         </a>
     </div>
 </dialog>
+<?php endif; ?>

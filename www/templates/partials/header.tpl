@@ -2,7 +2,22 @@
 <a class="skip-link" href="#main">К содержимому</a>
 <header class="store-header store-header--page dark-mode">
     <div class="store-header__service-row">
-        <span class="header-location"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#pin"></use></svg><span class="visually-hidden">Город: </span>Екатеринбург</span>
+        <div class="store-header__location">
+            <?php $cityCenters = require ROOT . 'config/storefront-cities.php'; ?>
+            <button class="header-location store-header__city" type="button" data-modal="city-dialog"
+                data-city-centers="<?= e(json_encode($cityCenters, JSON_UNESCAPED_UNICODE)) ?>" aria-haspopup="dialog" disabled>
+                <svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#pin"></use></svg>
+                <span class="visually-hidden">Город: </span>
+                <span class="header-location__city" data-current-city>Екатеринбург</span>
+            </button>
+            <div class="city-confirmation" data-city-confirmation role="group" aria-labelledby="city-confirmation-question" hidden>
+                <p id="city-confirmation-question" aria-live="polite">Ваш город — <strong></strong>?</p>
+                <div class="city-confirmation__actions">
+                    <button class="btn btn--primary btn--small" type="button" data-city-confirm>Да</button>
+                    <button class="btn btn--secondary btn--small" type="button" data-city-manual>Нет</button>
+                </div>
+            </div>
+        </div>
         <span class="store-header__service-message">Техника, экипировка и детали для зимних маршрутов</span>
     </div>
     <div class="store-header__row">
@@ -48,6 +63,20 @@
         </div>
     </div>
 </header>
+<dialog class="modal city-picker" id="city-dialog" data-dialog aria-labelledby="city-dialog-title">
+    <div class="modal__header">
+        <h2 id="city-dialog-title">Выберите город</h2>
+        <button class="btn btn--ghost" type="button" data-modal-close aria-label="Закрыть окно">
+            <svg class="icon" width="24" height="24" aria-hidden="true"><use href="<?= asset('assets/img/icons/sprite.svg') ?>#close"></use></svg>
+        </button>
+    </div>
+    <div class="modal__body city-picker__body">
+        <label class="visually-hidden" for="city-search">Поиск по городам</label>
+        <input class="input" id="city-search" type="search" placeholder="Введите название города" autocomplete="off" autofocus>
+        <ul class="city-picker__list" data-city-options></ul>
+        <p data-city-empty role="status" hidden>Города не найдены.</p>
+    </div>
+</dialog>
 <?php include ROOT . 'templates/components/favorites-dialog.tpl'; ?>
 <?php if (!isset($cart)): ?>
 <dialog class="modal cart-drawer" id="cart-drawer" data-cart-drawer data-cart-url="<?= HOST ?>cart/drawer" aria-labelledby="cart-drawer-title">

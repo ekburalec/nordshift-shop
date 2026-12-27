@@ -10,7 +10,9 @@ function testDriveSettings(): ?array
     }
 
     $models = defined('TEST_DRIVE_MODELS') ? TEST_DRIVE_MODELS : [];
-    $cities = defined('TEST_DRIVE_CITIES') ? TEST_DRIVE_CITIES : [];
+    $cities = defined('TEST_DRIVE_CITIES')
+        ? TEST_DRIVE_CITIES
+        : array_keys(require ROOT . 'config/storefront-cities.php');
     $recipient = defined('TEST_DRIVE_MANAGER_EMAIL') ? TEST_DRIVE_MANAGER_EMAIL : '';
     if ($models === [] || $cities === [] || !filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
         return null;

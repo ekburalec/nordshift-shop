@@ -18,6 +18,7 @@ import { initCopyLink } from './modules/copy-link.js';
 import { initSmtpForm } from './modules/smtp-form.js';
 import { initNavCurrent } from './modules/nav-current.js';
 
+import { initCityPicker } from './modules/city-picker.js';
 import { initModal } from './modules/modal.js';
 import { initTabs } from './modules/tabs.js';
 import { initAccordion } from './modules/accordion.js';
@@ -53,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initSmtpForm();
 	initNavCurrent();
 	initModal();
+	initCityPicker();
 	initTabs();
 	initAccordion();
 	initDsSidebar();
