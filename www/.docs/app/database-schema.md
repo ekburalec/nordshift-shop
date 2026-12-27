@@ -133,6 +133,15 @@ return function (PDO $pdo): void {
 `Размер | Мерки`). Старые товары получают прежнюю цену, пустую таблицу
 размеров и неучитываемый остаток. Корзина хранится в PHP-сессии.
 
+### `product_reviews` — отзывы о товарах
+
+Одна запись на пару `product_id` и `customer_id`. При удалении товара
+или аккаунта связанные отзывы удаляются. Отзыв хранит `rating` от 1 до 5,
+`body` до 2000 символов, `status` (`pending`, `published`, `rejected`),
+`created_at`, `moderated_at` и `moderated_by` (ссылка на пользователя).
+Индекс `idx_product_reviews_published` поддерживает выборку и расчёт рейтинга
+опубликованных отзывов, `idx_product_reviews_status` — фильтрацию модерации.
+
 ### `orders`, `order_items`, `order_status_history` — заказы
 
 Миграция `2026_12_27_183000_add_preorders.sql` добавляет `preorder_enabled`

@@ -1,6 +1,7 @@
 <?php
 
 require_once ROOT . 'app/helpers/catalog-collections.php';
+require_once ROOT . 'app/helpers/product-review-display.php';
 
 function getAllProducts(): array
 {
@@ -34,14 +35,19 @@ function getPublishedProducts(string $category = '', string $brand = '', string 
                    json_group_array(DISTINCT size) AS variant_sizes,
                    json_group_array(DISTINCT color) AS variant_colors
             FROM variant_inventory GROUP BY product_id
+         ), review_stats AS (
+            SELECT product_id, COUNT(*) AS review_count, AVG(rating) AS review_average
+            FROM product_reviews WHERE status = \'published\' GROUP BY product_id
          ) SELECT products.*, categories.title AS category_title, categories.slug AS category_slug, tree.root_slug AS root_slug,
                 CASE WHEN products.stock IS NOT NULL THEN MAX(0, products.stock - COALESCE(r.quantity, 0)) END AS available_stock,
                 variants.variant_count, variants.variant_available_stock, variants.variant_preorder,
                 variants.variant_price, variants.variant_sizes, variants.variant_colors,
+                COALESCE(review_stats.review_count, 0) AS review_count, review_stats.review_average,
                 brands.title AS brand_title, brands.slug AS brand_slug
          FROM products JOIN categories ON categories.id = products.category_id
          JOIN brands ON brands.id = products.brand_id JOIN tree ON tree.id=categories.id
          LEFT JOIN variants ON variants.product_id = products.id
+         LEFT JOIN review_stats ON review_stats.product_id = products.id
          LEFT JOIN reservations r ON r.product_id = products.id AND r.variant_id IS NULL
          WHERE products.status = :status AND (:category = \'\' OR products.category_id IN (SELECT id FROM selected))
            AND (:brand = \'\' OR brands.slug = :brand)

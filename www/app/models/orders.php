@@ -31,9 +31,12 @@ function getCustomerOrders(int $customerUserId): array
 {
     $stmt = getDB()->prepare(
         'SELECT orders.id, orders.created_at, orders.status, orders.items_total,
-                order_items.product_title, order_items.variant_label, order_items.quantity, order_items.is_preorder
+                order_items.product_title, order_items.variant_label, order_items.quantity, order_items.is_preorder,
+                products.slug AS review_product_slug
          FROM orders
          LEFT JOIN order_items ON order_items.order_id = orders.id
+         LEFT JOIN products ON products.id = order_items.product_id AND products.status = \'published\'
+            AND orders.status = \'completed\'
          WHERE orders.customer_user_id = :customer_user_id
          ORDER BY orders.id DESC, order_items.id'
     );
@@ -55,6 +58,7 @@ function getCustomerOrders(int $customerUserId): array
                 'variant_label' => $row['variant_label'],
                 'quantity' => $row['quantity'],
                 'is_preorder' => $row['is_preorder'],
+                'review_product_slug' => $row['review_product_slug'],
             ];
         }
     }
